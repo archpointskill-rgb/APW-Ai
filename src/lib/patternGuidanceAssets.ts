@@ -1,0 +1,396 @@
+import type { PatternCode } from '../types/ekasa.ts';
+
+export interface PatternReferenceAsset {
+  code: PatternCode;
+  imageUrl: string;
+  transformCss?: string;
+  pptSlideRef: string;
+  coreCountLabel: string;
+  deltaCountLabel: string;
+  howToIdentify: string[];
+  handOrientationNote: string;
+  lookalikes: PatternCode[];
+  sampleCore: { x: number; y: number };
+  sampleDeltas: Array<{ x: number; y: number; label: string }>;
+}
+
+// High-resolution 500-DPI optical/inked reference scans generated for EKASA pattern families
+const IMG_WHORL_CONCENTRIC = '/src/assets/images/pattern_whorl_concentric_1796024862282.jpg';
+const IMG_WHORL_SPIRAL = '/src/assets/images/pattern_whorl_spiral_1796024862551.jpg';
+const IMG_DOUBLE_LOOP = '/src/assets/images/pattern_double_loop_1796024863576.jpg';
+const IMG_PEACOCK_EYE = '/src/assets/images/pattern_peacock_eye_1796024863790.jpg';
+const IMG_LOOP_ULNAR = '/src/assets/images/pattern_loop_ulnar_1796024864539.jpg';
+const IMG_ARCH_TENTED = '/src/assets/images/pattern_arch_tented_1796024864692.jpg';
+
+export const PATTERN_GUIDANCE_ASSETS: Record<PatternCode, PatternReferenceAsset> = {
+  W1: {
+    code: 'W1',
+    imageUrl: IMG_WHORL_CONCENTRIC,
+    pptSlideRef: 'PPT Slides 6–8 · Concentric Whorls',
+    coreCountLabel: '1 Bullseye Center (Core)',
+    deltaCountLabel: '2 Deltas (Left & Right)',
+    howToIdentify: [
+      'Complete closed circular/oval rings around a crisp central dot.',
+      'No spiralling break — each ring closes back onto itself.',
+      'Two clear triradius deltas sit near bottom-left and bottom-right.',
+    ],
+    handOrientationNote: 'Symmetric on both hands; count higher RC from Center to nearest Delta.',
+    lookalikes: ['W2', 'W3', 'W8'],
+    sampleCore: { x: 50, y: 50 },
+    sampleDeltas: [
+      { x: 21, y: 69, label: 'Δ1' },
+      { x: 80, y: 68, label: 'Δ2' },
+    ],
+  },
+  W2: {
+    code: 'W2',
+    imageUrl: IMG_WHORL_SPIRAL,
+    pptSlideRef: 'PPT Slides 9–10 · Spiral Whorls',
+    coreCountLabel: '1 Spiral Center (Core)',
+    deltaCountLabel: '2 Deltas (Left & Right)',
+    howToIdentify: [
+      'Trace the central ridge: it unwinds continuously outward in a spiral.',
+      'At least one complete 360° spiral turn before meeting outer recurves.',
+      'Two lateral deltas at lower left and lower right shoulders.',
+    ],
+    handOrientationNote: 'Clockwise or counter-clockwise spiral; count ridges from Center to both Deltas.',
+    lookalikes: ['W1', 'W4', 'W9'],
+    sampleCore: { x: 52, y: 49 },
+    sampleDeltas: [
+      { x: 21, y: 69, label: 'Δ1' },
+      { x: 80, y: 69, label: 'Δ2' },
+    ],
+  },
+  W3: {
+    code: 'W3',
+    imageUrl: IMG_WHORL_CONCENTRIC,
+    transformCss: 'scaleX(0.78) scaleY(1.14)',
+    pptSlideRef: 'PPT Slide 11 · Elongated Target Centric',
+    coreCountLabel: '1 Tall Elliptical Center',
+    deltaCountLabel: '2 Deltas (Left & Right)',
+    howToIdentify: [
+      'Closed concentric rings stretched vertically (>1.5× height vs width).',
+      'Core is an elongated vertical oval/line inside closed loops.',
+      'Two deltas sit lower and closer to the vertical axis than W1.',
+    ],
+    handOrientationNote: 'Multiplier ×1.04 — distinguish carefully from round W1.',
+    lookalikes: ['W1', 'W4', 'W8'],
+    sampleCore: { x: 50, y: 49 },
+    sampleDeltas: [
+      { x: 25, y: 70, label: 'Δ1' },
+      { x: 75, y: 70, label: 'Δ2' },
+    ],
+  },
+  W4: {
+    code: 'W4',
+    imageUrl: IMG_WHORL_SPIRAL,
+    transformCss: 'scaleX(0.78) scaleY(1.14)',
+    pptSlideRef: 'PPT Slide 12 · Elongated Spiral Whorl',
+    coreCountLabel: '1 Tall Spiral Center',
+    deltaCountLabel: '2 Deltas (Left & Right)',
+    howToIdentify: [
+      'Vertically stretched oval spiral unwinding from a tall central axis.',
+      'Tighter lateral curvature than W2 with narrow horizontal diameter.',
+      'Two distinct deltas flanking the lower sides.',
+    ],
+    handOrientationNote: 'Check height-to-width ratio before choosing W4 over W2.',
+    lookalikes: ['W2', 'W3', 'W5'],
+    sampleCore: { x: 51, y: 49 },
+    sampleDeltas: [
+      { x: 25, y: 70, label: 'Δ1' },
+      { x: 76, y: 70, label: 'Δ2' },
+    ],
+  },
+  W5: {
+    code: 'W5',
+    imageUrl: IMG_DOUBLE_LOOP,
+    pptSlideRef: 'PPT Slides 13–14 · Double Loop (Twin Loop)',
+    coreCountLabel: '2 Interlocked Loop Centers',
+    deltaCountLabel: '2 Opposing Deltas',
+    howToIdentify: [
+      'Two separate S-shaped loop shoulders curving around each other like yin-yang.',
+      'Both loops open toward opposite sides (one left, one right).',
+      'Two clear deltas on lower left and lower right margins.',
+    ],
+    handOrientationNote: 'Compliant (Owl) group — mark the central S-junction as Center of Finger.',
+    lookalikes: ['W6', 'W7', 'W2'],
+    sampleCore: { x: 53, y: 47 },
+    sampleDeltas: [
+      { x: 20, y: 72, label: 'Δ1' },
+      { x: 80, y: 72, label: 'Δ2' },
+    ],
+  },
+  W6: {
+    code: 'W6',
+    imageUrl: IMG_DOUBLE_LOOP,
+    transformCss: 'scale(1.08) rotate(8deg)',
+    pptSlideRef: 'PPT Slide 15 · Imploding Whorl',
+    coreCountLabel: '2 Tight Inward Centers',
+    deltaCountLabel: '2 Deltas (Tightly Enclosed)',
+    howToIdentify: [
+      'Twin loops curl tightly inward into a compact central spiral pocket.',
+      'Ridges appear compressed at the middle without sweeping outward exits.',
+      'Two deltas remain visible on the lower flanks.',
+    ],
+    handOrientationNote: 'Compare with W5: W6 shoulders collapse inward rather than exiting wide.',
+    lookalikes: ['W5', 'W7', 'W2'],
+    sampleCore: { x: 52, y: 48 },
+    sampleDeltas: [
+      { x: 20, y: 72, label: 'Δ1' },
+      { x: 80, y: 72, label: 'Δ2' },
+    ],
+  },
+  W7: {
+    code: 'W7',
+    imageUrl: IMG_DOUBLE_LOOP,
+    transformCss: 'scaleX(-1)',
+    pptSlideRef: 'PPT Slide 16 · Composite Whorl',
+    coreCountLabel: '2+ Mixed Cores',
+    deltaCountLabel: '2–3 Deltas',
+    howToIdentify: [
+      'Hybrid central zone mixing a loop pocket and a concentric/spiral cap.',
+      'At least two distinct pattern formations inside the pattern area.',
+      'Two or more deltas separating the pattern area from type lines.',
+    ],
+    handOrientationNote: 'Compliant (Owl) — use most prominent inner core as Center of Finger.',
+    lookalikes: ['W5', 'W6', 'W'],
+    sampleCore: { x: 48, y: 48 },
+    sampleDeltas: [
+      { x: 20, y: 72, label: 'Δ1' },
+      { x: 80, y: 72, label: 'Δ2' },
+    ],
+  },
+  W8: {
+    code: 'W8',
+    imageUrl: IMG_PEACOCK_EYE,
+    pptSlideRef: 'PPT Slides 17–18 · Target Ulnar Peacock Eye',
+    coreCountLabel: '1 Small Closed Eye Core',
+    deltaCountLabel: '2 Asymmetric Deltas (1 Near, 1 Far)',
+    howToIdentify: [
+      'Tiny closed circular pocket ("peacock eye") nested inside an ulnar loop.',
+      'At least one closed circuit inside the eye before sweeping loop shoulders.',
+      'One delta sits very close to the eye pocket; second delta sits further out.',
+    ],
+    handOrientationNote: 'Outer loop opens toward pinky (ulnar side). Check near-delta RC carefully.',
+    lookalikes: ['W9', 'W10', 'L'],
+    sampleCore: { x: 51, y: 48 },
+    sampleDeltas: [
+      { x: 24, y: 66, label: 'Δ1' },
+      { x: 78, y: 66, label: 'Δ2' },
+    ],
+  },
+  W9: {
+    code: 'W9',
+    imageUrl: IMG_WHORL_SPIRAL,
+    transformCss: 'scale(0.95)',
+    pptSlideRef: 'PPT Slide 19 · Spiral Ulnar Peacock Eye',
+    coreCountLabel: '1 Small Spiral Eye Core',
+    deltaCountLabel: '2 Asymmetric Deltas',
+    howToIdentify: [
+      'Small spiral pocket inside overarching ulnar loop ridges.',
+      'Distinguished from W8 by the spiral center instead of a closed bullseye.',
+      'Outer ridges flow toward the little-finger (ulnar) margin.',
+    ],
+    handOrientationNote: 'Ulnar flow direction: Left hand exits left; Right hand exits right.',
+    lookalikes: ['W8', 'W11', 'W2'],
+    sampleCore: { x: 52, y: 49 },
+    sampleDeltas: [
+      { x: 23, y: 68, label: 'Δ1' },
+      { x: 79, y: 68, label: 'Δ2' },
+    ],
+  },
+  W10: {
+    code: 'W10',
+    imageUrl: IMG_PEACOCK_EYE,
+    transformCss: 'scaleX(-1)',
+    pptSlideRef: 'PPT Slide 20 · Target Radial Peacock Eye',
+    coreCountLabel: '1 Small Closed Eye Core',
+    deltaCountLabel: '2 Asymmetric Deltas (Thumb Flow)',
+    howToIdentify: [
+      'Closed concentric peacock eye surrounded by radial-flowing loop ridges.',
+      'Outer loop shoulders slant and exit toward the thumb side of that hand.',
+      'Two deltas: one close to the eye, one on the opposite side.',
+    ],
+    handOrientationNote: 'Radial direction = exits toward thumb (opposite of Ulnar W8).',
+    lookalikes: ['W11', 'W8', 'R'],
+    sampleCore: { x: 49, y: 48 },
+    sampleDeltas: [
+      { x: 22, y: 66, label: 'Δ1' },
+      { x: 76, y: 66, label: 'Δ2' },
+    ],
+  },
+  W11: {
+    code: 'W11',
+    imageUrl: IMG_WHORL_SPIRAL,
+    transformCss: 'scaleX(-1)',
+    pptSlideRef: 'PPT Slide 21 · Spiral Radial Peacock Eye',
+    coreCountLabel: '1 Small Spiral Eye Core',
+    deltaCountLabel: '2 Asymmetric Deltas (Thumb Flow)',
+    howToIdentify: [
+      'Small spiral eye wrapped inside a loop opening toward the thumb.',
+      'Count ridges from spiral eye center to the outer delta.',
+      'Check hand side carefully before picking W11 vs W9.',
+    ],
+    handOrientationNote: 'Radial direction = exits toward thumb side.',
+    lookalikes: ['W10', 'W9', 'R'],
+    sampleCore: { x: 48, y: 49 },
+    sampleDeltas: [
+      { x: 21, y: 68, label: 'Δ1' },
+      { x: 77, y: 68, label: 'Δ2' },
+    ],
+  },
+  L: {
+    code: 'L',
+    imageUrl: IMG_LOOP_ULNAR,
+    pptSlideRef: 'PPT Slides 22–24 · Ulnar Loop',
+    coreCountLabel: '1 Loop Center (Core Rod)',
+    deltaCountLabel: '1 Delta (Opposite Open Side)',
+    howToIdentify: [
+      'Parallel hairpin ridges enter from one side, recurve around a core rod, and exit the same side.',
+      'Ridges open toward the pinky (ulnar) edge of the hand.',
+      'Exactly 1 triangular delta sits opposite the open loop exit.',
+    ],
+    handOrientationNote: 'Left hand: opens Left = L. Right hand: opens Right = L.',
+    lookalikes: ['R', 'L1', 'W8'],
+    sampleCore: { x: 52, y: 46 },
+    sampleDeltas: [{ x: 28, y: 74, label: 'Δ' }],
+  },
+  R: {
+    code: 'R',
+    imageUrl: IMG_LOOP_ULNAR,
+    transformCss: 'scaleX(-1)',
+    pptSlideRef: 'PPT Slides 25–26 · Radial Loop',
+    coreCountLabel: '1 Loop Center (Core Rod)',
+    deltaCountLabel: '1 Delta (Thumb-Opposite Side)',
+    howToIdentify: [
+      'Hairpin loop ridges enter and exit toward the thumb (radial) edge.',
+      'Most common on index fingers (L2 / R2); rare on other fingers.',
+      'Exactly 1 delta on the pinky side of the core.',
+    ],
+    handOrientationNote: 'Left hand: opens Right = R. Right hand: opens Left = R.',
+    lookalikes: ['L', 'R1', 'W10'],
+    sampleCore: { x: 48, y: 46 },
+    sampleDeltas: [{ x: 72, y: 74, label: 'Δ' }],
+  },
+  L1: {
+    code: 'L1',
+    imageUrl: IMG_LOOP_ULNAR,
+    transformCss: 'rotate(16deg) scale(0.96)',
+    pptSlideRef: 'PPT Slide 27 · Ulnar Falling Loop',
+    coreCountLabel: '1 Steeply Tilted Core (>45°)',
+    deltaCountLabel: '1 Low Lateral Delta',
+    howToIdentify: [
+      'Loop core drops steeply (>45° downward slant) toward the ulnar margin.',
+      'Lower shoulder curves down sharply instead of rising vertically.',
+      '1 core + 1 delta; verify ridge count along the slanted axis.',
+    ],
+    handOrientationNote: 'Droops toward pinky side. Multiplier ×0.82.',
+    lookalikes: ['L', 'R1', 'X3'],
+    sampleCore: { x: 53, y: 48 },
+    sampleDeltas: [{ x: 26, y: 73, label: 'Δ' }],
+  },
+  R1: {
+    code: 'R1',
+    imageUrl: IMG_LOOP_ULNAR,
+    transformCss: 'scaleX(-1) rotate(16deg) scale(0.96)',
+    pptSlideRef: 'PPT Slide 28 · Radial Falling Loop',
+    coreCountLabel: '1 Steeply Tilted Core (>45°)',
+    deltaCountLabel: '1 Low Lateral Delta',
+    howToIdentify: [
+      'Steeply downward-slanting loop opening toward the thumb side.',
+      'Axis tilts >45° away from vertical.',
+      '1 core + 1 delta opposite the thumb exit.',
+    ],
+    handOrientationNote: 'Droops toward thumb side. Multiplier ×0.825.',
+    lookalikes: ['R', 'L1', 'X4'],
+    sampleCore: { x: 47, y: 48 },
+    sampleDeltas: [{ x: 74, y: 73, label: 'Δ' }],
+  },
+  X1: {
+    code: 'X1',
+    imageUrl: IMG_ARCH_TENTED,
+    transformCss: 'scaleY(0.76)',
+    pptSlideRef: 'PPT Slides 29–30 · Plain Arch',
+    coreCountLabel: '0 Cores',
+    deltaCountLabel: '0 Deltas (RC = 0)',
+    howToIdentify: [
+      'Smooth gentle wave-like ridges entering one side and exiting the other.',
+      'No upward tent spike, no recurving loop head, no triradius delta.',
+      'Ridge Count is always 0 (SoftInput uses avgRC or 14 fallback).',
+    ],
+    handOrientationNote: 'Symmetric; confirm zero recurving ridges before choosing X1 over L.',
+    lookalikes: ['X2', 'X3', 'L'],
+    sampleCore: { x: 50, y: 52 },
+    sampleDeltas: [],
+  },
+  X2: {
+    code: 'X2',
+    imageUrl: IMG_ARCH_TENTED,
+    pptSlideRef: 'PPT Slides 31–32 · Tented Arch',
+    coreCountLabel: '0 Recurving Cores (Central Spine)',
+    deltaCountLabel: '0 External Deltas (RC = 0)',
+    howToIdentify: [
+      'Ridges near the center push sharply upward like a tent pole / vertical spike.',
+      'Angle between left and right slopes is steep (≤90°).',
+      'No true recurving loop enclosing a delta; Ridge Count = 0.',
+    ],
+    handOrientationNote: 'Check central spine: if no full recurving ridge exits cleanly, mark X2.',
+    lookalikes: ['X1', 'X3', 'L'],
+    sampleCore: { x: 50, y: 48 },
+    sampleDeltas: [],
+  },
+  X3: {
+    code: 'X3',
+    imageUrl: IMG_ARCH_TENTED,
+    transformCss: 'skewX(-6deg)',
+    pptSlideRef: 'PPT Slide 33 · Tented Arch with Ulnar Loop',
+    coreCountLabel: '1 Emerging Ulnar Hook',
+    deltaCountLabel: '0–1 Near Spine Delta',
+    howToIdentify: [
+      'Vertical tented upthrust ridge whose tip hooks into a small ulnar loop.',
+      'Short ridge count (typically 1–4 ridges) between nascent core and spine delta.',
+      'Opens slightly toward the pinky (ulnar) side.',
+    ],
+    handOrientationNote: 'High multiplier (×1.05) — check carefully vs plain X2 or small L.',
+    lookalikes: ['X2', 'L', 'X4'],
+    sampleCore: { x: 52, y: 47 },
+    sampleDeltas: [{ x: 45, y: 66, label: 'Δ' }],
+  },
+  X4: {
+    code: 'X4',
+    imageUrl: IMG_ARCH_TENTED,
+    transformCss: 'scaleX(-1) skewX(-6deg)',
+    pptSlideRef: 'PPT Slide 33 · Tented Arch with Radial Loop',
+    coreCountLabel: '1 Emerging Radial Hook',
+    deltaCountLabel: '0–1 Near Spine Delta',
+    howToIdentify: [
+      'Tented arch spine turning slightly into a miniature radial loop toward thumb.',
+      'Very small pattern core resting directly above tent base.',
+      'Verify thumb-side hook direction against X3.',
+    ],
+    handOrientationNote: 'Opens toward thumb side. Multiplier ×1.04.',
+    lookalikes: ['X2', 'R', 'X3'],
+    sampleCore: { x: 48, y: 47 },
+    sampleDeltas: [{ x: 55, y: 66, label: 'Δ' }],
+  },
+  W: {
+    code: 'W',
+    imageUrl: IMG_WHORL_CONCENTRIC,
+    transformCss: 'rotate(-14deg)',
+    pptSlideRef: 'PPT Slide 34 · Accidental Whorl',
+    coreCountLabel: '2+ Combined Pattern Cores',
+    deltaCountLabel: '2–3 Deltas',
+    howToIdentify: [
+      'Rare irregular combination of two unrelated patterns (e.g. loop + tented arch or whorl + loop).',
+      'Does not fit standard concentric (W1), spiral (W2), or twin loop (W5) shapes.',
+      'Usually presents 2 or 3 distinct triradius deltas.',
+    ],
+    handOrientationNote: 'Mark primary Center and outermost Deltas for ridge count.',
+    lookalikes: ['W7', 'W5', 'W1'],
+    sampleCore: { x: 48, y: 49 },
+    sampleDeltas: [
+      { x: 22, y: 70, label: 'Δ1' },
+      { x: 78, y: 68, label: 'Δ2' },
+    ],
+  },
+};

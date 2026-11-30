@@ -1,0 +1,502 @@
+# BUILD PROMPT: EKASA Assessment & Member Platform
+
+> Paste this whole prompt into your AI builder (Claude Code, Lovable, Cursor, Bolt) or hand it to a developer.
+> Attach these files from the package along with it: `SoftInput_1.1.xlsx`, `FinalReport_5.1.xlsx`, `SoftInput_formula_map.csv`, `DMIT_Advance_Info_v3.pptx`, `All_EKASA_Members_Tracker_export.txt`, `EKASA_Platform_SRS_v1.0.docx`, `EKASA_Software_Flow.png`, plus the EKASA logo and the current EKASA Seed report PDF/Canva export.
+> Build in the phases in section 13. Finish and show each phase before starting the next.
+
+---
+
+## 1. Who you are and what you are building
+
+You are a senior full-stack engineer and product designer. Build a production web app called **EKASA Assessment & Member Platform** for **Arch Point Wellness Pvt. Ltd. (EKASA)**, Jaipur. EKASA is a self-discovery and wellness brand. Its tagline is *"Science, Soul & Self in Harmony"*, and its Hindi line is *"Sabka apna path, sabki apni manzil"*.
+
+The app replaces a chain of manual tools with one system:
+
+**Today (to be replaced):**
+1. A Google Form collects client details.
+2. Fingerprints are scanned, then a Windows tool (RidgeCounter.exe) is used to mark core and delta and count ridges.
+3. Pattern codes and ridge counts are typed into `SoftInput.xlsx`, whose formulas compute the DMIT results.
+4. `FinalReport.xlsx` builds the DMIT report.
+5. The EKASA Seed/Flower report is designed by hand in Canva.
+6. Each member is tracked by hand in a Google Sheet with 7 tabs (Member Tracker, Dashboard, APW Account, EKASA Prospects, Thursday Overview, All EKASA Member till Oct'26, All EKASA Member from Oct'26).
+
+**New (what you build):** one form takes every input once. The user uploads the fingerprints. AI predicts each finger's pattern and ridge count and shows reference pattern images beside it. The operator confirms. The DMIT engine runs automatically, and the **DMIT report + EKASA Seed report** come out as PDFs from templates. Astrology, numerology and handwriting analysis are added to the same record. Every member is saved in one database, and their whole journey is tracked: turnaround time, counselling, BrainTap, follow-ups, payments. Every data set has a **table view and a dashboard view**.
+
+An existing prototype runs at `https://ekasa-assessments.vercel.app/` (hash-routed React SPA on Vercel). Extend it, or rebuild it with the stack below and keep it on Vercel.
+
+---
+
+## 2. Tech stack
+
+- **Frontend:** Next.js 14+ (App Router, TypeScript), Tailwind CSS, shadcn/ui (re-themed to EKASA tokens), lucide-react icons, Recharts for charts, TanStack Table for tables, React Hook Form + Zod for forms.
+- **Backend:** Supabase (Postgres, Auth, Row Level Security, private Storage buckets, Edge Functions, pg_cron).
+- **Fingerprint image service:** Python FastAPI with OpenCV + scikit-image + NumPy (Vercel Python functions, Render or Railway).
+- **AI vision:** Claude vision model through the Anthropic API for pattern classification and a second opinion on core/delta. Design the service so a fine-tuned CNN can replace it later.
+- **DMIT engine:** a pure TypeScript package `packages/dmit-engine` with no side effects and full unit tests.
+- **Astrology:** Swiss Ephemeris (`pyswisseph`), Lahiri ayanamsa, Vimshottari dasha.
+- **Numerology:** a TypeScript module (Chaldean + Pythagorean).
+- **PDF reports:** HTML/CSS templates rendered with Playwright (headless Chromium), A4, stored in Supabase Storage.
+- **Messaging:** WhatsApp Business API (existing approved templates) + email (Resend). Outgoing webhooks to Make.com / n8n.
+- **Code:** monorepo (`apps/web`, `packages/dmit-engine`, `services/fingerprint`, `services/astro`), ESLint + Prettier, Vitest, Playwright e2e, GitHub Actions CI, separate staging and production.
+
+---
+
+## 3. EKASA brand and design system (use these exact tokens)
+
+### 3.1 Colour palette
+
+| Token | Hex | Use |
+|---|---|---|
+| `--color-maroon` (brand) | **#6B1E24** | Primary buttons, links, active nav item, selected states, the one highlighted card per screen, chart series 1 |
+| `--color-maroon-deep` | **#4F1519** | Hover/pressed on primary buttons, sidebar background |
+| `--color-maroon-tint` | **#F3E6E4** | Selected row, icon tiles, secondary-button hover |
+| `--color-gold` | **#C9A227** | Accent fill only: badges, progress bars, star ratings, KPI underline, chart series 2. **Never use as text on light backgrounds.** Text on gold is #1A1A1A |
+| `--color-gold-tint` | **#F6ECC9** | Soft highlight behind "pending / needs attention" chips |
+| `--color-cream` | **#FAF6EF** | App page background |
+| `--color-parchment` | **#F3ECDD** | Alternate panels, table header, filter bar, side panel |
+| `--color-white` | **#FFFFFF** | Cards, modals, inputs |
+| `--color-black` (ink) | **#1A1A1A** | Headings and body text |
+| `--color-muted` | **#6E655C** | Secondary text, captions, placeholders |
+| `--color-border` | **#E7DFCF** | Hairline dividers and card outlines (decorative only) |
+| `--color-border-strong` | **#8A7F72** | Input, select, checkbox and outline-button borders |
+| `--color-danger` | **#B42318** | Errors and destructive actions (always with icon + text) |
+| `--color-success` | **#2E7D4F** | Done / On time / Confirmed |
+| `--color-warning` | **#B7791F** | Due soon / low AI confidence |
+
+Gold text may appear only on maroon backgrounds. Status is never shown by colour alone: always pair it with an icon and a word.
+
+### 3.2 Typography
+- **Display / headings:** "Fraunces" (fallback "Cormorant Garamond", Georgia, serif), weight 400–500. Use it for page titles, KPI numbers and report headings. One italic emphasis word in maroon is allowed in page titles.
+- **UI / body:** "DM Sans" (fallback system-ui), 400/500/600.
+- **Scale:** page title 28/34, section 22/30, card title 18/26, body 16/26, table and small text 14/22, label 14/20 semibold, eyebrow 12/16 uppercase semibold with letter-spacing.
+- No text smaller than 13px anywhere.
+
+### 3.3 Shape, spacing, elevation
+- **Radius:** 8 (badges), 14 (inputs, tiles), 20 (cards), 28 (large panels), pill (buttons, chips).
+- **Spacing:** 4-pt scale (4, 8, 12, 16, 24, 32, 40, 48, 64).
+- **Shadows (soft and warm):** card `0 1px 2px rgba(107,30,36,.05), 0 8px 24px rgba(26,26,26,.06)`; floating `0 2px 4px rgba(107,30,36,.06), 0 12px 32px rgba(26,26,26,.10)`.
+- **Focus ring:** `0 0 0 2px #FAF6EF, 0 0 0 4px #6B1E24` on every interactive element.
+- **Max content width:** 1280px. Sidebar 248px, collapsible to 72px icons.
+
+### 3.4 Brand assets
+- EKASA logo at the top of the sidebar and on every report cover.
+- Report footer contacts: www.ekasa.life · contact@ekasa.in · +91 96943 00555 · Instagram @ekasa.life. Office: 92/64, Patel Marg, Ward 27, Sector 9, Mansarovar, Jaipur, Rajasthan 302020.
+- Report subtitle: "Arch Point Wellness Pvt. Ltd."
+
+---
+
+## 4. UX principles (simple, usable, easy to understand)
+
+The users are counsellors, front-desk staff and assessment operators, not tech people. Design for them:
+
+1. **One clear next step on every screen.** One maroon primary button. Everything else is secondary (outline) or tertiary (text).
+2. **Plain words, no jargon in the UI.** Write "Ridge count", not "RC". Write "Report given", not "Delivered". Show a small (i) tooltip for terms like TFRC, ATD and DISC.
+3. **Show progress.** Every member has a visible **journey stepper**: Enquiry → Intake → Prints captured → Prints confirmed → Report ready → Report given → Counselling → Follow-ups.
+4. **Recent first, always.** Every list is sorted newest first, with a page-size selector of **10 / 20 / 50** (default 10), a total count, search, filters and CSV/Excel export.
+5. **Table ⇄ Dashboard toggle** at the top of every data section (segmented control with two icons). Remember each user's choice.
+6. **Forgiving forms.** Autosave drafts, inline validation in plain words ("Mobile number needs 10 digits"), no data lost on refresh, confirmation before anything destructive, Undo toast for 5 seconds.
+7. **Large touch targets** (min 44px) so the assessment desk works on a 10-inch tablet.
+8. **Empty states that teach.** Each empty list says what goes there and offers the button to add the first one.
+9. **Speed.** Skeleton loaders; no full-page spinners; optimistic updates.
+10. **Keyboard shortcuts on finger review:** ← → move between fingers, Enter confirms, 1–3 picks the AI suggestion, E edits the ridge count.
+11. **Accessibility:** WCAG 2.1 AA contrast (the tokens above already meet it), labelled inputs, focus ring, screen-reader text on icons.
+12. **Indian formats:** dates as DD-MMM-YYYY (e.g. 30-Nov-2026), currency ₹ with Indian grouping (1,33,000), mobile numbers as +91 XXXXX XXXXX, timezone Asia/Kolkata.
+
+---
+
+## 5. App layout and navigation
+
+**Left sidebar** (maroon-deep #4F1519 background, cream text; the active item gets a gold left bar and a maroon-tint pill):
+- Home
+- Members
+- Assessments
+- Reports
+- Tasks & Follow-ups
+- Prospects
+- Payments
+- Weekly Overview
+- Settings (admin only)
+
+**Top bar** (white): global search (name, member ID, mobile) · "+ New Member" button (maroon) · notifications bell (due follow-ups) · user avatar menu.
+
+**Page background:** cream #FAF6EF, with white cards on it.
+
+---
+
+## 6. Screens
+
+### 6.1 Home dashboard
+- **KPI cards row** (Fraunces numbers, gold underline). Same metrics as the current sheet dashboard: Members · Counselling sessions · BrainTap sessions · EKASA Dost sessions · Online counselling · Offline counselling · Payment ₹ · Avg report TAT (days) · Reports before time / on time / delayed.
+- **Filters:** date From/To and Service, plus a note "X members with no date (not counted)".
+- **"Due today" panel:** follow-ups and sessions due today and overdue (overdue in danger colour with an icon).
+- **Recent members:** 10/20/50 per page, newest first.
+- **Charts:** members per month (line), services mix (bar), personality mix Eagle/Peacock/Dove/Owl (bar), referral sources (bar).
+
+### 6.2 Members
+- **Table view columns:** Member ID · Name · Service · Personality · Mobile · City · First session · Report given · TAT chip · Next follow-up · Status. Users can show or hide columns.
+- **Dashboard view:** members by month, service, city, referral, personality; conversion from prospects.
+- **Member page:**
+  - Header card: photo, name, member ID, service chips, journey stepper, quick actions (Call, WhatsApp, Log activity, Generate report).
+  - Tabs: **Overview · Assessment · Reports · Timeline · Payments · Notes**.
+
+### 6.3 Intake form (public link + desk mode)
+- Multi-step with a progress bar: **About you → Birth details → Work/Study → Service & consent**.
+- **Fields:** full name, gender, father's name, mother's name, current address, city, contact number, email, date of birth, time of birth (with an "I don't know" option), place of birth (city autocomplete that stores lat/long/timezone), current role (Student / Professional / Entrepreneur / Homemaker / Other), class/grade if student, designation if professional, medical issues (optional), service(s) (EKASA Seed, Flower, Blossom, Elite, EKASA Dost, BrainTap, Holistic Wellness Report, workshops), referred by, mode of enquiry, photo upload.
+- **Consent:** checkboxes for personal data and fingerprint processing (DPDP Act 2023). Parent/guardian consent is required if the person is under 18.
+- **On submit:**
+  - Check for duplicates on mobile + DOB.
+  - Create the member with the next ID in the format **APG/####**. Continue from the highest existing ID; never reuse one.
+  - Log an "Intake" activity.
+  - Send the WhatsApp confirmation.
+
+### 6.4 Fingerprint capture
+- Show two hand diagrams side by side with 5 finger slots each, labelled in words: "Left thumb (L1)" … "Right little (R5)". Add two palm slots for ATD.
+- Each slot accepts drag-drop, file picker, scanner import or tablet camera.
+- **Quality check on upload:** blur, contrast, resolution ≥ 500 dpi equivalent, finger fully visible. A failed slot shows a red outline and a "Retake" message in plain words.
+- An "Analyse all" button sends the images to the fingerprint service, with a progress bar per finger.
+
+### 6.5 Finger review (the most important screen)
+Use a three-column layout for one finger at a time, with a finger strip at the top showing all 10 as status dots (grey = pending, amber = needs check, green = confirmed):
+- **Left: image viewer.**
+  - Original/enhanced toggle, zoom and pan.
+  - **Draggable core (●) and delta (▲) markers.**
+  - The core–delta line is drawn with ridge crossings ticked.
+  - The ridge count updates live when a marker moves.
+- **Middle: AI result.**
+  - Top 3 pattern predictions with confidence bars, e.g. "Spiral Whorl (W2) 82%", "Target Centric Whorl (W1) 11%".
+  - Ridge count (editable number input with − / + buttons).
+  - Plain-language rule hint, e.g. "2 deltas + connected centre = Spiral Whorl".
+  - A **Confirm** button (maroon) and a "Mark for expert review" link.
+- **Right: reference panel.**
+  - 3–4 example images of the predicted pattern, then the 2 nearest alternatives, each with its name, code and a one-line "how to identify" rule (taken from DMIT_Advance_Info_v3.pptx slides 6–34).
+  - Clicking an example selects that pattern.
+- Confidence below 0.70, or a rule conflict, shows an amber banner: "Please check this finger carefully."
+- **ATD step:** place the a, t and d points on each palm; the angle is calculated automatically. A manual number is also allowed.
+- **Lock inputs** is enabled only when all 10 fingers and both ATDs are confirmed. Locking runs the engine.
+- **Store for training:** every AI prediction and every human correction (prediction, final value, user, time).
+
+### 6.6 Results preview
+Charts before the report:
+- brain dominance (left/right donut)
+- 5 lobes (bar)
+- 8 multiple intelligences (radar)
+- quotients IQ/EQ/CQ/AQ (bars)
+- learning style VAK (donut)
+- personality primary/secondary (animal cards: Eagle, Peacock, Dove, Owl)
+- TFRC with band
+- ATD with band
+- Holland RIASEC (bar)
+- stream Science/Commerce/Arts (bar)
+- career-area stars
+
+### 6.7 Report studio
+- **Left:** live PDF preview.
+- **Right:** counsellor notes, editable summary paragraphs, and a checklist.
+- **Status flow:** Draft → In review → Approved → Sent. Every version is kept.
+- **"Send report"** opens a dialog to email/WhatsApp the PDF and sets the **Report Given Date** automatically.
+
+### 6.8 Tasks & follow-ups
+- Calendar and list of due items: counselling 1–3, BrainTap 1–3, and follow-ups at **7, 15, 21, 30, 60, 90 and 120 days** after the Report Given Date (created automatically).
+- One-click "Done" with a remark. Overdue items float to the top.
+
+### 6.9 Prospects
+- **Table:** name, mobile, organisation/location, interested in, type, notes, next follow-up.
+- **Dashboard:** funnel and follow-ups due.
+- **"Convert to member"** prefills the intake.
+
+### 6.10 Payments (APW Account)
+- **Table:** date, member, service, amount, mode (Cash/UPI/Cheque/Card), remark/referral, status, referral payout done ☑.
+- **Dashboard:** revenue by month, service and mode; pending; referral payouts.
+
+### 6.11 Weekly Overview (every Thursday)
+- One row per Thursday.
+- **Auto-filled columns:** client visits, EKASA done, amount ₹, DOST done, school visits, corporate visits, workshops in/out, brain-tech demos, individual and group enquiries.
+- **Manual columns:** branding meetings, Instagram followers and growth, testimonials.
+
+### 6.12 Settings (admin)
+- Users and roles; counsellor list; services and prices.
+- Follow-up schedule days; TAT promise **5 days** and target **3 days**.
+- Report templates (upload, preview, activate); WhatsApp/email templates.
+- AI confidence threshold; audit log viewer.
+
+---
+
+## 7. DMIT engine: port it exactly from SoftInput.xlsx
+
+Use `SoftInput_formula_map.csv` (every cell and formula) as the source of truth. The engine is a pure function `runDmit(inputs, engineVersion) → results` and must reproduce the Excel results to **0.0001** on golden test clients.
+
+### 7.1 Pattern codes, multipliers, personality group
+
+| Code | Pattern | Mult. | DISC |
+|---|---|---|---|
+| W1 | Target Centric Whorl | 1.00 | Dominant (Eagle) |
+| W2 | Spiral Whorl | 0.97 | Dominant |
+| W3 | Elongated Target Centric | 1.04 | Dominant |
+| W4 | Elongated Spiral | 0.98 | Dominant |
+| W5 | Double Loop | 0.95 | Compliant (Owl) |
+| W6 | Imploding | 0.92 | Compliant |
+| W7 | Composite | 0.91 | Compliant |
+| W8 | Target Centric Ulnar Peacock's Eye | 0.89 | Dominant |
+| W9 | Spiral Ulnar Peacock's Eye | 0.88 | Dominant |
+| W10 | Target Centric Radial Peacock's Eye | 0.885 | Dominant |
+| W11 | Spiral Radial Peacock's Eye | 0.87 | Dominant |
+| L | Ulnar Loop | 0.85 | Steady (Dove) |
+| R | Radial Loop | 0.84 | Steady |
+| L1 | Ulnar Falling Loop | 0.82 | Steady |
+| R1 | Radial Falling Loop | 0.825 | Steady |
+| X1 | Plain Arch | 0.68 | Influential (Peacock) |
+| X2 | Tented Arch | 0.72 | Influential |
+| X3 | Tented Arch with Ulnar Loop | 1.05 | Influential |
+| X4 | Tented Arch with Radial Loop | 1.04 | Influential |
+| W | Accidental Whorl | 1.00 | Dominant |
+
+### 7.2 Finger → area and gender base weight
+
+| Finger | Area | Female | Male |
+|---|---|---|---|
+| L1 thumb | Interpersonal | 1.36 | 1.35 |
+| L2 index | Imagination | 1.35 | 1.36 |
+| L3 middle | Gross motor | 1.33 | 1.38 |
+| L4 ring | Music | 1.40 | 1.31 |
+| L5 little | Visual | 1.38 | 1.33 |
+| R1 thumb | Intrapersonal | 1.32 | 1.39 |
+| R2 index | Logic | 1.31 | 1.40 |
+| R3 middle | Fine motor | 1.37 | 1.34 |
+| R4 ring | Linguistic | 1.39 | 1.32 |
+| R5 little | Naturalist | 1.34 | 1.37 |
+
+### 7.3 Steps
+1. **TFRC** = sum of the 10 ridge counts. Arch count K = number of fingers with RC 0. Average RC = TFRC / (10 − K); if TFRC = 0, use 14.
+2. **Finger score:** `S(f) = (RC(f) || avgRC) × base(f, gender) × mult(pattern(f))`.
+3. **Finger %:** `F(f) = S(f) / ΣS`. Right brain = Σ left-hand F. Left brain = Σ right-hand F.
+4. **Lobes:**
+   - Prefrontal = L1+R1
+   - Frontal = L2+R2
+   - Parietal = L3+R3
+   - Temporal = L4+R4
+   - Occipital = L5+R5
+5. **8 MI** (normalise to 100%):
+   - Inter = L1
+   - Visual = (L2+L5)/2
+   - Kinesthetic = (L3+R3)/2
+   - Musical = L4
+   - Intra = R1
+   - Logical = R2
+   - Linguistic = R4
+   - Naturalist = R5
+6. **Quotients** (normalise):
+   - IQ = R2+R4
+   - EQ = L1+R1
+   - CQ = avg(L2,L5)+L4
+   - AQ = avg(L3,R3)+R5
+
+   ⚠ The Excel "Values" sheet prints CQ and AQ swapped. Follow the calculation sheet, put the mapping in config, and flag it for expert confirmation.
+7. **VAK** (normalise): K = (L3+R3)/2, A = (L4+R4)/2, V = (L5+R5)/2.
+8. **Thinking process:** Action = L1+R1, Thinking = L2+R2, Tactile = L3+R3, Auditory = L4+R4, Visual = L5+R5.
+9. **Personality:** primary from the L1 pattern group, secondary from the R1 pattern group.
+10. **Acquiring method** (count × 10%):
+    - Whorls (W, W1–W4, W8–W11) → Cognitive
+    - L / L1 → Affective
+    - R / R1 → Critical (reverse thinker)
+    - Arches → Reflective
+    - W5–W7 → Integrated
+11. **TFRC band:** <100 Adequate · 101–140 Normal · 141–180 High · 181–220 Excellent.
+12. **ATD:** final = (left + right)/2. <35° Very high perception · 35–40 High · 41–45 Quick · >45 Slow.
+13. **Port exactly from the formula map** (calculation sheet rows 45–200): Holland RIASEC, McKenzie, 19 sub-intelligences, 5 senses, stream (Science/Commerce/Arts), leadership style (object/concept, executor/thinker, task/relationship), extra-curricular and the career graph.
+14. **Career stars:** ≥11% ★★★★★, ≥10% ★★★★, ≥9% ★★★, ≥8% ★★, else ★.
+15. **Drop the Excel licence/expiry check.** Version the engine; store the engine version with every result.
+
+---
+
+## 8. AI fingerprint pipeline (services/fingerprint)
+
+1. Pre-process the image:
+   1. grayscale
+   2. CLAHE contrast
+   3. normalise
+   4. segment the finger area
+   5. orientation field
+   6. Gabor enhancement
+   7. binarise
+   8. skeletonise
+2. Detect singular points with the Poincaré index: core (loop/whorl centre) and deltas (triradii).
+3. **Classify** with rules plus AI:
+   - Rule check: 0 deltas → arch family, 1 delta → loop or tented-arch-with-loop, 2+ deltas → whorl family.
+   - Ulnar vs radial depends on hand side and the side the flow exits (left hand flowing left = ulnar; left hand flowing right = radial; mirrored for the right hand).
+   - Send the enhanced image and the rule hints to the vision model, which returns top-3 codes with confidence as JSON.
+4. **Ridge count:** count skeleton ridge crossings on the straight core–delta segment, excluding core and delta.
+   - Arches: RC = 0.
+   - Whorls: compute both deltas and use the agreed rule (default: the higher count, configurable).
+5. Return `{ pattern_top3, confidence, core_xy, delta_xy[], rc, enhanced_image_url, warnings[] }`.
+6. Save every prediction and the operator's final answer so the model can be trained on confirmed data later.
+
+---
+
+## 9. Reports
+
+### 9.1 DMIT report
+- Rebuild the content structure of `FinalReport_5.1.xlsx`: the rText library of ~2,390 rows with a language column (English now, Hindi later), personality text blocks per Eagle/Peacock/Owl/Dove, personality-vs-personality comparisons, headings and quotes.
+- Remove the franchise fields ("BRAIN SHAPER", Ghaziabad) and use EKASA branding and counsellor details.
+- **Pending decision:** text reuse needs written permission. Otherwise use EKASA's own rewritten text (keep the text in a `report_texts` table so it can be swapped).
+
+### 9.2 EKASA Seed report
+- Recreate the current Seed design (EKASA maroon/gold/cream, same layout). Cover with the member's name and photo.
+- **Sections:**
+  - About EKASA
+  - Your profile
+  - Brain dominance
+  - 5 lobes
+  - 8 multiple intelligences + sub-intelligences
+  - Quotients
+  - Learning style
+  - Personality (DISC animal)
+  - TFRC (learning potential)
+  - ATD (perception)
+  - Thinking process
+  - Holland
+  - McKenzie
+  - Stream tendency
+  - Extra-curricular strengths
+  - Broad career directions
+  - (Phase 3) astrology, numerology and handwriting insights
+  - Counsellor note
+  - Next steps
+- **Strict content rule:** never name specific exams or specific careers. Map results to broad directions only (technical, business, creative, people-oriented, research, skills-based). Enforce this with a banned-terms check before approval.
+- **Every report includes:**
+  - a report number and a QR code to verify it;
+  - a disclaimer: "This report is guidance for self-discovery, not a medical or psychological diagnosis or a guarantee of outcomes."
+
+### 9.3 Flower report (Phase 3)
+For adults. Same engine, plus a fuller astrology, numerology and handwriting section.
+
+---
+
+## 10. Data model (Supabase / Postgres)
+
+- `members`: id, member_code (APG/####, unique), name, gender, dob, tob, tob_known, pob, pob_lat, pob_lng, pob_tz, father_name, mother_name, mobile, email, address, city, role, class_grade, designation, medical_notes, mode_of_inquiry, referred_by, date_of_inquiry, photo_path, status, created_at, updated_at
+- `services_taken`: id, member_id, service, price, taken_on
+- `assessments`: id, member_id, session_date, operator_id, gender, status (draft | locked), atd_left, atd_right, locked_at
+- `finger_inputs`: id, assessment_id, finger (L1..R5), image_path, enhanced_path, ai_top3 (jsonb), ai_confidence, ai_rc, core_xy, delta_xy (jsonb), final_pattern, final_rc, confirmed_by, confirmed_at
+- `dmit_results`: id, assessment_id, engine_version, inputs (jsonb), results (jsonb)
+- `astro_results`, `numerology_results`, `handwriting_results`: id, member_id, version, results (jsonb), confirmed_by
+- `reports`: id, member_id, type (DMIT | SEED | FLOWER), template_version, version_no, status (draft | review | approved | sent), pdf_path, approved_by, given_date, tat_days, tat_remark (BEFORE | ON_TIME | DELAYED)
+- `activities`: id, member_id, type (counselling | braintap | followup | message | visit | dost | workshop), seq_no, due_date, done_date, mode (online | offline), remark, responsible_id, status (pending | done | missed)
+- `payments`: id, member_id, paid_on, service, amount, mode, status, remark, referral_payout_done
+- `prospects`: id, name, mobile, organisation, interested_in, type, notes, next_followup, converted_member_id
+- `weekly_overview`: week_date + one column per metric
+- `report_texts`: key, language, text
+- `users`, `roles`, `settings`, `templates`, `audit_log` (who, what, when, before, after)
+
+Apply RLS on every table by role. Store fingerprint images in private buckets and serve them only through signed URLs that expire within 10 minutes.
+
+---
+
+## 11. Roles
+
+| Role | Can do |
+|---|---|
+| Admin | Everything |
+| Counsellor | Members, confirm prints, approve and send reports, log sessions |
+| Operator | Intake, capture/confirm prints, generate drafts, log activities |
+| Front desk | Prospects, intake, tasks |
+| Accounts | Payments, finance dashboard |
+| Viewer | Dashboards only |
+
+---
+
+## 12. Data migration (import the existing Google Sheet)
+
+Import all 7 tabs from `All_EKASA_Members_Tracker_export.txt` (278 members):
+- **Normalise dates.** The sheet mixes DD-MMM-YYYY, DD.MM.YYYY, "30th Jan 2001", M/D/YY and timestamps. Convert all to ISO.
+- **Normalise mobiles** to +91 + 10 digits; title-case names.
+- **Split personality** "Eagle/Owl" into primary/secondary.
+- **Map the columns:**
+  - Counselling 1–3 → activities (with remark and responsible)
+  - BrainTap 1–3 → activities
+  - 7–120 day follow-ups → activities
+  - TAT Remark → reports.tat_remark
+  - APW Account → payments
+  - Prospects → prospects
+  - Thursday Overview → weekly_overview
+- **Recompute the Dashboard tab** rather than importing it.
+- **Produce an exceptions report before go-live:**
+  - duplicate member ID **APG/0003** (Pratap Khandelwal and Nagendra Saxena)
+  - 63 members with no date
+  - `#REF!` columns
+  - name-only rows
+- Set the APG ID sequence to continue after the highest existing code (currently around APG/0322).
+
+---
+
+## 13. Build phases (finish and demo each one)
+
+1. **Phase 1, assessment core:**
+   - Design system and layout
+   - Auth and roles
+   - Database and migration
+   - Intake form
+   - Fingerprint capture + AI review screen + ATD
+   - DMIT engine with golden tests
+   - Results preview
+   - DMIT PDF + EKASA Seed PDF
+   - Report studio with approval
+2. **Phase 2, member journey:**
+   - Timeline
+   - Tasks & follow-up scheduler (pg_cron)
+   - TAT
+   - Payments
+   - Prospects
+   - Table/dashboard views everywhere
+   - Home dashboard
+   - WhatsApp/email reminders
+3. **Phase 3, holistic:**
+   - Astrology (kundli, dasha, Sade Sati, yogas, lucky colour/number)
+   - Numerology (Moolank, Bhagyank, Naamank Chaldean, Lo Shu grid, personal year)
+   - Handwriting AI draft + counsellor confirm
+   - Flower report
+   - Weekly overview automation
+4. **Phase 4, scale:**
+   - School batch mode (bulk intake, batch report generation)
+   - Hindi reports
+   - Mobile capture PWA
+   - Multi-centre
+
+---
+
+## 14. Acceptance tests (must pass)
+
+- The engine matches SoftInput.xlsx for 20 golden clients on every output.
+- An operator goes from upload to locked inputs for one client in ≤ 15 minutes on a tablet.
+- AI pattern agreement with confirmed answers is shown on a dashboard: ≥ 80% at launch, target ≥ 90%.
+- DMIT and Seed PDFs for 5 sample clients are approved by counsellors for content and look.
+- All 278 members are imported, with the exceptions report reviewed.
+- Follow-ups are created automatically for every report given, and overdue logic is correct.
+- Every list is recent first with 10/20/50 paging, filters and export, and every data set has a table and a dashboard view.
+- Permissions are verified for all 6 roles; the audit log records approvals and exports.
+- Lighthouse accessibility ≥ 95; all colour pairs meet WCAG AA.
+
+---
+
+## 15. Non-functional requirements
+
+- **Privacy (DPDP Act 2023):** explicit consent, purpose shown, data export and delete-on-request, parental consent for minors. Never send fingerprint images by email or WhatsApp.
+- **Security:** 2FA for admins, encryption at rest, signed URLs, rate limiting, input validation (Zod) on every API.
+- **Performance:**
+  - AI analysis of 10 fingers ≤ 60 s
+  - engine ≤ 1 s
+  - PDF ≤ 20 s
+  - lists ≤ 2 s with 10,000 members
+- **Backups:** daily database backups kept 30 days, plus a weekly export to the "Claude Files" folder in Google Drive.
+
+---
+
+## 16. Before you start, list these open questions in your first reply
+
+1. Written rights to reuse the SoftInput/FinalReport formulas and report text?
+2. Confirm the CQ/AQ mapping (the calculation sheet vs the Values sheet).
+3. Fingerprint scanner model and dpi; do we also want phone-camera capture?
+4. Which delta to use for whorl ridge counts?
+5. How is ATD measured today?
+6. Should members get a login to download their own reports?
+
+Then begin Phase 1. After each phase, give a short summary, the Vercel preview link and anything you need from us.

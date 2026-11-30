@@ -1,0 +1,3246 @@
+sheet,cell,content
+server10.18.1.01.2.108,Z1,Final
+server10.18.1.01.2.108,AA1,"=IF(P28=""FEMALE"",AA2,AA3)"
+server10.18.1.01.2.108,AD1,"=IF(P28=""FEMALE"",AD2,AD3)"
+server10.18.1.01.2.108,AG1,"=IF(P28=""FEMALE"",AG2,AG3)"
+server10.18.1.01.2.108,AJ1,"=IF(P28=""FEMALE"",AJ2,AJ3)"
+server10.18.1.01.2.108,AM1,"=IF(P28=""FEMALE"",AM2,AM3)"
+server10.18.1.01.2.108,AP1,"=IF(P28=""FEMALE"",AP2,AP3)"
+server10.18.1.01.2.108,AS1,"=IF(P28=""FEMALE"",AS2,AS3)"
+server10.18.1.01.2.108,AV1,"=IF(P28=""FEMALE"",AV2,AV3)"
+server10.18.1.01.2.108,AY1,"=IF(P28=""FEMALE"",AY2,AY3)"
+server10.18.1.01.2.108,BB1,"=IF(P28=""FEMALE"",BB2,BB3)"
+server10.18.1.01.2.108,Z2,Female
+server10.18.1.01.2.108,AA2,=AJ209
+server10.18.1.01.2.108,AD2,=AJ210
+server10.18.1.01.2.108,AG2,=AJ212
+server10.18.1.01.2.108,AJ2,=AJ205
+server10.18.1.01.2.108,AM2,=AJ207
+server10.18.1.01.2.108,AP2,=AJ213
+server10.18.1.01.2.108,AS2,=AJ214
+server10.18.1.01.2.108,AV2,=AJ208
+server10.18.1.01.2.108,AY2,=AJ206
+server10.18.1.01.2.108,BB2,=AJ211
+server10.18.1.01.2.108,Z3,Male
+server10.18.1.01.2.108,AA3,=AK209
+server10.18.1.01.2.108,AD3,=AK210
+server10.18.1.01.2.108,AG3,=AK212
+server10.18.1.01.2.108,AJ3,=AK205
+server10.18.1.01.2.108,AM3,=AK207
+server10.18.1.01.2.108,AP3,=AK213
+server10.18.1.01.2.108,AS3,=AK214
+server10.18.1.01.2.108,AV3,=AK208
+server10.18.1.01.2.108,AY3,=AK206
+server10.18.1.01.2.108,BB3,=AK211
+server10.18.1.01.2.108,A4,A
+server10.18.1.01.2.108,S4,"=IF(T4>=11%,""*****"",IF(T4>=10%,""****"",IF(T4>=9%,""***"",IF(T4>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T4,=AA38
+server10.18.1.01.2.108,U4,Art
+server10.18.1.01.2.108,V4,"=IF(W4>=11%,""*****"",IF(W4>=10%,""****"",IF(W4>=9%,""***"",IF(W4>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W4,=AC38
+server10.18.1.01.2.108,X4,Literature 
+server10.18.1.01.2.108,BL4, 
+server10.18.1.01.2.108,BM4,√
+server10.18.1.01.2.108,Y5,Inter 
+server10.18.1.01.2.108,AB5,Imagination 
+server10.18.1.01.2.108,AE5,Gross Motors
+server10.18.1.01.2.108,AH5,Music 
+server10.18.1.01.2.108,AK5,Visual 
+server10.18.1.01.2.108,AN5,Intra 
+server10.18.1.01.2.108,AQ5,Logic 
+server10.18.1.01.2.108,AT5,Fine Motors
+server10.18.1.01.2.108,AW5,Languistic 
+server10.18.1.01.2.108,AZ5,Naturalist
+server10.18.1.01.2.108,BD5,Personality 
+server10.18.1.01.2.108,O6,W1
+server10.18.1.01.2.108,P6,Target Centric 
+server10.18.1.01.2.108,S6,"=IF(T6>=11%,""*****"",IF(T6>=10%,""****"",IF(T6>=9%,""***"",IF(T6>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T6,=(AC39+AC36)/2
+server10.18.1.01.2.108,U6,Agriculture 
+server10.18.1.01.2.108,V6,"=IF(W6>=11%,""*****"",IF(W6>=10%,""****"",IF(W6>=9%,""***"",IF(W6>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W6,=AC36
+server10.18.1.01.2.108,X6,Mathematics
+server10.18.1.01.2.108,Y6,"=IFERROR(VLOOKUP(TRIM(D34),$Z$6:$AA$25,2,0),"""")"
+server10.18.1.01.2.108,Z6,W1
+server10.18.1.01.2.108,AA6,=AA1
+server10.18.1.01.2.108,AB6,"=IFERROR(VLOOKUP(TRIM(D36),$AC$6:$AD$25,2,0),"""")"
+server10.18.1.01.2.108,AC6,W1
+server10.18.1.01.2.108,AD6,=AD1
+server10.18.1.01.2.108,AE6,"=IFERROR(VLOOKUP(TRIM(D38),$AF$6:$AG$25,2,0),"""")"
+server10.18.1.01.2.108,AF6,W1
+server10.18.1.01.2.108,AG6,=AG1
+server10.18.1.01.2.108,AH6,"=IFERROR(VLOOKUP(TRIM(D40),$AI$6:$AJ$25,2,0),"""")"
+server10.18.1.01.2.108,AI6,W1
+server10.18.1.01.2.108,AJ6,=AJ1
+server10.18.1.01.2.108,AK6,"=IFERROR(VLOOKUP(TRIM(D42),$AL$6:$AM$25,2,0),"""")"
+server10.18.1.01.2.108,AL6,W1
+server10.18.1.01.2.108,AM6,=AM1
+server10.18.1.01.2.108,AN6,"=IFERROR(VLOOKUP(TRIM(D44),$AO$6:$AP$25,2,0),"""")"
+server10.18.1.01.2.108,AO6,W1
+server10.18.1.01.2.108,AP6,=AP1
+server10.18.1.01.2.108,AQ6,"=IFERROR(VLOOKUP(TRIM(D46),$AR$6:$AS$25,2,0),"""")"
+server10.18.1.01.2.108,AR6,W1
+server10.18.1.01.2.108,AS6,=AS1
+server10.18.1.01.2.108,AT6,"=IFERROR(VLOOKUP(TRIM(D48),$AU$6:$AV$25,2,0),"""")"
+server10.18.1.01.2.108,AU6,W1
+server10.18.1.01.2.108,AV6,=AV1
+server10.18.1.01.2.108,AW6,"=IFERROR(VLOOKUP(TRIM(D50),$AX$6:$AY$25,2,0),"""")"
+server10.18.1.01.2.108,AX6,W1
+server10.18.1.01.2.108,AY6,=AY1
+server10.18.1.01.2.108,AZ6,"=IFERROR(VLOOKUP(TRIM(D52),$BA$6:$BB$25,2,0),"""")"
+server10.18.1.01.2.108,BA6,W1
+server10.18.1.01.2.108,BB6,=BB1
+server10.18.1.01.2.108,BD6,"=IFERROR(VLOOKUP(TRIM(D34),$BE$6:$BF$25,2,0),"""")"
+server10.18.1.01.2.108,BE6,W1
+server10.18.1.01.2.108,BF6,Dominant
+server10.18.1.01.2.108,BG6,Target Centric 
+server10.18.1.01.2.108,BJ6,Dominant
+server10.18.1.01.2.108,BK6,Eagle
+server10.18.1.01.2.108,BL6,"=IF(EXACT(BJ6,$BD$6),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BM6,0.0
+server10.18.1.01.2.108,O7,W2
+server10.18.1.01.2.108,P7,Spiral 
+server10.18.1.01.2.108,Z7,W2
+server10.18.1.01.2.108,AA7,=AA6*97%
+server10.18.1.01.2.108,AC7,W2
+server10.18.1.01.2.108,AD7,=AD6*97%
+server10.18.1.01.2.108,AF7,W2
+server10.18.1.01.2.108,AG7,=AG6*97%
+server10.18.1.01.2.108,AI7,W2
+server10.18.1.01.2.108,AJ7,=AJ6*97%
+server10.18.1.01.2.108,AL7,W2
+server10.18.1.01.2.108,AM7,=AM6*97%
+server10.18.1.01.2.108,AO7,W2
+server10.18.1.01.2.108,AP7,=AP6*97%
+server10.18.1.01.2.108,AR7,W2
+server10.18.1.01.2.108,AS7,=AS6*97%
+server10.18.1.01.2.108,AU7,W2
+server10.18.1.01.2.108,AV7,=AV6*97%
+server10.18.1.01.2.108,AX7,W2
+server10.18.1.01.2.108,AY7,=AY6*97%
+server10.18.1.01.2.108,BA7,W2
+server10.18.1.01.2.108,BB7,=BB6*97%
+server10.18.1.01.2.108,BE7,W2
+server10.18.1.01.2.108,BF7,Dominant
+server10.18.1.01.2.108,BG7,Spiral 
+server10.18.1.01.2.108,BJ7,Compliant
+server10.18.1.01.2.108,BK7,Owl
+server10.18.1.01.2.108,BL7,"=IF(EXACT(BJ7,$BD$6),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BM7,2.0
+server10.18.1.01.2.108,K8,Count 0
+server10.18.1.01.2.108,O8,W3
+server10.18.1.01.2.108,P8,Elongated Target Centric 
+server10.18.1.01.2.108,S8,"=IF(T8>=11%,""*****"",IF(T8>=10%,""****"",IF(T8>=9%,""***"",IF(T8>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T8,=(AA36+AC37)/2
+server10.18.1.01.2.108,U8,Designing
+server10.18.1.01.2.108,V8,"=IF(W8>=11%,""*****"",IF(W8>=10%,""****"",IF(W8>=9%,""***"",IF(W8>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W8,=(AC35+AA35)/2
+server10.18.1.01.2.108,X8,Management
+server10.18.1.01.2.108,Z8,W3
+server10.18.1.01.2.108,AA8,=AA6*104%
+server10.18.1.01.2.108,AC8,W3
+server10.18.1.01.2.108,AD8,=AD6*104%
+server10.18.1.01.2.108,AF8,W3
+server10.18.1.01.2.108,AG8,=AG6*104%
+server10.18.1.01.2.108,AI8,W3
+server10.18.1.01.2.108,AJ8,=AJ6*104%
+server10.18.1.01.2.108,AL8,W3
+server10.18.1.01.2.108,AM8,=AM6*104%
+server10.18.1.01.2.108,AO8,W3
+server10.18.1.01.2.108,AP8,=AP6*104%
+server10.18.1.01.2.108,AR8,W3
+server10.18.1.01.2.108,AS8,=AS6*104%
+server10.18.1.01.2.108,AU8,W3
+server10.18.1.01.2.108,AV8,=AV6*104%
+server10.18.1.01.2.108,AX8,W3
+server10.18.1.01.2.108,AY8,=AY6*104%
+server10.18.1.01.2.108,BA8,W3
+server10.18.1.01.2.108,BB8,=BB6*104%
+server10.18.1.01.2.108,BE8,W3
+server10.18.1.01.2.108,BF8,Dominant
+server10.18.1.01.2.108,BG8,Elongated Target Centric 
+server10.18.1.01.2.108,BJ8,Steady 
+server10.18.1.01.2.108,BK8,Dove
+server10.18.1.01.2.108,BL8,"=IF(EXACT(BJ8,$BD$6),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BM8,3.0
+server10.18.1.01.2.108,K9,"=COUNTIF(D34:D53,""0"")"
+server10.18.1.01.2.108,O9,W4
+server10.18.1.01.2.108,P9,Elongated Spiral 
+server10.18.1.01.2.108,Z9,W4
+server10.18.1.01.2.108,AA9,=AA6*98%
+server10.18.1.01.2.108,AC9,W4
+server10.18.1.01.2.108,AD9,=AD6*98%
+server10.18.1.01.2.108,AF9,W4
+server10.18.1.01.2.108,AG9,=AG6*98%
+server10.18.1.01.2.108,AI9,W4
+server10.18.1.01.2.108,AJ9,=AJ6*98%
+server10.18.1.01.2.108,AL9,W4
+server10.18.1.01.2.108,AM9,=AM6*98%
+server10.18.1.01.2.108,AO9,W4
+server10.18.1.01.2.108,AP9,=AP6*98%
+server10.18.1.01.2.108,AR9,W4
+server10.18.1.01.2.108,AS9,=AS6*98%
+server10.18.1.01.2.108,AU9,W4
+server10.18.1.01.2.108,AV9,=AV6*98%
+server10.18.1.01.2.108,AX9,W4
+server10.18.1.01.2.108,AY9,=AY6*98%
+server10.18.1.01.2.108,BA9,W4
+server10.18.1.01.2.108,BB9,=BB6*98%
+server10.18.1.01.2.108,BE9,W4
+server10.18.1.01.2.108,BF9,Dominant
+server10.18.1.01.2.108,BG9,Elongated Spiral 
+server10.18.1.01.2.108,BJ9,Influential 
+server10.18.1.01.2.108,BK9,Peacock
+server10.18.1.01.2.108,BL9,"=IF(EXACT(BJ9,$BD$6),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BM9,1.0
+server10.18.1.01.2.108,O10,W5
+server10.18.1.01.2.108,P10,Double Loop 
+server10.18.1.01.2.108,S10,"=IF(T10>=11%,""*****"",IF(T10>=10%,""****"",IF(T10>=9%,""***"",IF(T10>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T10,=(AC36+AA37)/2
+server10.18.1.01.2.108,U10,Engineering
+server10.18.1.01.2.108,V10,"=IF(W10>=11%,""*****"",IF(W10>=10%,""****"",IF(W10>=9%,""***"",IF(W10>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W10,=(AA35+AC38)/2
+server10.18.1.01.2.108,X10,Public & Political Affairs
+server10.18.1.01.2.108,Z10,W5
+server10.18.1.01.2.108,AA10,=AA6*95%
+server10.18.1.01.2.108,AC10,W5
+server10.18.1.01.2.108,AD10,=AD6*95%
+server10.18.1.01.2.108,AF10,W5
+server10.18.1.01.2.108,AG10,=AG6*95%
+server10.18.1.01.2.108,AI10,W5
+server10.18.1.01.2.108,AJ10,=AJ6*95%
+server10.18.1.01.2.108,AL10,W5
+server10.18.1.01.2.108,AM10,=AM6*95%
+server10.18.1.01.2.108,AO10,W5
+server10.18.1.01.2.108,AP10,=AP6*95%
+server10.18.1.01.2.108,AR10,W5
+server10.18.1.01.2.108,AS10,=AS6*95%
+server10.18.1.01.2.108,AU10,W5
+server10.18.1.01.2.108,AV10,=AV6*95%
+server10.18.1.01.2.108,AX10,W5
+server10.18.1.01.2.108,AY10,=AY6*95%
+server10.18.1.01.2.108,BA10,W5
+server10.18.1.01.2.108,BB10,=BB6*95%
+server10.18.1.01.2.108,BE10,W5
+server10.18.1.01.2.108,BF10,Compliant
+server10.18.1.01.2.108,BG10,Double Loop 
+server10.18.1.01.2.108,O11,W6
+server10.18.1.01.2.108,P11,Imploding 
+server10.18.1.01.2.108,Z11,W6
+server10.18.1.01.2.108,AA11,=AA6*92%
+server10.18.1.01.2.108,AC11,W6
+server10.18.1.01.2.108,AD11,=AD6*92%
+server10.18.1.01.2.108,AF11,W6
+server10.18.1.01.2.108,AG11,=AG6*92%
+server10.18.1.01.2.108,AI11,W6
+server10.18.1.01.2.108,AJ11,=AJ6*92%
+server10.18.1.01.2.108,AL11,W6
+server10.18.1.01.2.108,AM11,=AM6*92%
+server10.18.1.01.2.108,AO11,W6
+server10.18.1.01.2.108,AP11,=AP6*92%
+server10.18.1.01.2.108,AR11,W6
+server10.18.1.01.2.108,AS11,=AS6*92%
+server10.18.1.01.2.108,AU11,W6
+server10.18.1.01.2.108,AV11,=AV6*92%
+server10.18.1.01.2.108,AX11,W6
+server10.18.1.01.2.108,AY11,=AY6*92%
+server10.18.1.01.2.108,BA11,W6
+server10.18.1.01.2.108,BB11,=BB6*92%
+server10.18.1.01.2.108,BE11,W6
+server10.18.1.01.2.108,BF11,Compliant
+server10.18.1.01.2.108,BG11,Imploding 
+server10.18.1.01.2.108,K12,"=IF(K9=""10"",18,""Avg"")"
+server10.18.1.01.2.108,O12,W7
+server10.18.1.01.2.108,P12,Composite 
+server10.18.1.01.2.108,S12,"=IF(T12>=11%,""*****"",IF(T12>=10%,""****"",IF(T12>=9%,""***"",IF(T12>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T12,=(AC39+AC36)/2
+server10.18.1.01.2.108,U12,Medical
+server10.18.1.01.2.108,V12,"=IF(W12>=11%,""*****"",IF(W12>=10%,""****"",IF(W12>=9%,""***"",IF(W12>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W12,=(AC38+AC36+AC35+AA35)/4
+server10.18.1.01.2.108,X12,Psychology
+server10.18.1.01.2.108,Z12,W7
+server10.18.1.01.2.108,AA12,=AA6*91%
+server10.18.1.01.2.108,AC12,W7
+server10.18.1.01.2.108,AD12,=AD6*91%
+server10.18.1.01.2.108,AF12,W7
+server10.18.1.01.2.108,AG12,=AG6*91%
+server10.18.1.01.2.108,AI12,W7
+server10.18.1.01.2.108,AJ12,=AJ6*91%
+server10.18.1.01.2.108,AL12,W7
+server10.18.1.01.2.108,AM12,=AM6*91%
+server10.18.1.01.2.108,AO12,W7
+server10.18.1.01.2.108,AP12,=AP6*91%
+server10.18.1.01.2.108,AR12,W7
+server10.18.1.01.2.108,AS12,=AS6*91%
+server10.18.1.01.2.108,AU12,W7
+server10.18.1.01.2.108,AV12,=AV6*91%
+server10.18.1.01.2.108,AX12,W7
+server10.18.1.01.2.108,AY12,=AY6*91%
+server10.18.1.01.2.108,BA12,W7
+server10.18.1.01.2.108,BB12,=BB6*91%
+server10.18.1.01.2.108,BE12,W7
+server10.18.1.01.2.108,BF12,Compliant
+server10.18.1.01.2.108,BG12,Composite 
+server10.18.1.01.2.108,BL12,Code
+server10.18.1.01.2.108,BM12,"=VLOOKUP(BD6,BJ6:BM9,4,FALSE)"
+server10.18.1.01.2.108,O13,W8
+server10.18.1.01.2.108,P13,Target Centric Ulnar Peacock's Eye 
+server10.18.1.01.2.108,Y13,"=IF(D35=0,M14,D35)*Y6"
+server10.18.1.01.2.108,Z13,W8
+server10.18.1.01.2.108,AA13,=AA6*89%
+server10.18.1.01.2.108,AB13,"=IF(D37=0,M14,D37)*AB6"
+server10.18.1.01.2.108,AC13,W8
+server10.18.1.01.2.108,AD13,=AD6*89%
+server10.18.1.01.2.108,AE13,"=IF(D39=0,M14,D39)*AE6"
+server10.18.1.01.2.108,AF13,W8
+server10.18.1.01.2.108,AG13,=AG6*89%
+server10.18.1.01.2.108,AH13,"=IF(D41=0,M14,D41)*AH6"
+server10.18.1.01.2.108,AI13,W8
+server10.18.1.01.2.108,AJ13,=AJ6*89%
+server10.18.1.01.2.108,AK13,"=IF(D43=0,M14,D43)*AK6"
+server10.18.1.01.2.108,AL13,W8
+server10.18.1.01.2.108,AM13,=AM6*89%
+server10.18.1.01.2.108,AN13,"=IF(D45=0,M14,D45)*AN6"
+server10.18.1.01.2.108,AO13,W8
+server10.18.1.01.2.108,AP13,=AP6*89%
+server10.18.1.01.2.108,AQ13,"=IF(D47=0,M14,D47)*AQ6"
+server10.18.1.01.2.108,AR13,W8
+server10.18.1.01.2.108,AS13,=AS6*89%
+server10.18.1.01.2.108,AT13,"=IF(D49=0,M14,D49)*AT6"
+server10.18.1.01.2.108,AU13,W8
+server10.18.1.01.2.108,AV13,=AV6*89%
+server10.18.1.01.2.108,AW13,"=IF(D51=0,M14,D51)*AW6"
+server10.18.1.01.2.108,AX13,W8
+server10.18.1.01.2.108,AY13,=AY6*89%
+server10.18.1.01.2.108,AZ13,"=IF(D53=0,M14,D53)*AZ6"
+server10.18.1.01.2.108,BA13,W8
+server10.18.1.01.2.108,BB13,=BB6*89%
+server10.18.1.01.2.108,BE13,W8
+server10.18.1.01.2.108,BF13,Dominant
+server10.18.1.01.2.108,BG13,Target Centric Ulnar Peacock's Eye 
+server10.18.1.01.2.108,K14,Avg Trc
+server10.18.1.01.2.108,M14,"=IF(M18=0,14,M18)"
+server10.18.1.01.2.108,O14,W9
+server10.18.1.01.2.108,P14,Spiral Ulnar Peacock's Eye 
+server10.18.1.01.2.108,S14,"=IF(T14>=11%,""*****"",IF(T14>=10%,""****"",IF(T14>=9%,""***"",IF(T14>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T14,=(AC36+AC39+AC37)/3
+server10.18.1.01.2.108,U14,weather 
+server10.18.1.01.2.108,V14,"=IF(W14>=11%,""*****"",IF(W14>=10%,""****"",IF(W14>=9%,""***"",IF(W14>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W14,=AC38
+server10.18.1.01.2.108,X14,Foreign Language 
+server10.18.1.01.2.108,Z14,W9
+server10.18.1.01.2.108,AA14,=AA6*88%
+server10.18.1.01.2.108,AC14,W9
+server10.18.1.01.2.108,AD14,=AD6*88%
+server10.18.1.01.2.108,AF14,W9
+server10.18.1.01.2.108,AG14,=AG6*88%
+server10.18.1.01.2.108,AI14,W9
+server10.18.1.01.2.108,AJ14,=AJ6*88%
+server10.18.1.01.2.108,AL14,W9
+server10.18.1.01.2.108,AM14,=AM6*88%
+server10.18.1.01.2.108,AO14,W9
+server10.18.1.01.2.108,AP14,=AP6*88%
+server10.18.1.01.2.108,AR14,W9
+server10.18.1.01.2.108,AS14,=AS6*88%
+server10.18.1.01.2.108,AU14,W9
+server10.18.1.01.2.108,AV14,=AV6*88%
+server10.18.1.01.2.108,AX14,W9
+server10.18.1.01.2.108,AY14,=AY6*88%
+server10.18.1.01.2.108,BA14,W9
+server10.18.1.01.2.108,BB14,=BB6*88%
+server10.18.1.01.2.108,BE14,W9
+server10.18.1.01.2.108,BF14,Dominant
+server10.18.1.01.2.108,BG14,Spiral Ulnar Peacock's Eye 
+server10.18.1.01.2.108,BJ14,TFRC
+server10.18.1.01.2.108,BK14,=AG43
+server10.18.1.01.2.108,K15,Total TRC
+server10.18.1.01.2.108,O15,W10
+server10.18.1.01.2.108,P15,Target Centric Radial Peacock's Eye 
+server10.18.1.01.2.108,Z15,W10
+server10.18.1.01.2.108,AA15,=AA6*88.5%
+server10.18.1.01.2.108,AC15,W10
+server10.18.1.01.2.108,AD15,=AD6*88.5%
+server10.18.1.01.2.108,AF15,W10
+server10.18.1.01.2.108,AG15,=AG6*88.5%
+server10.18.1.01.2.108,AI15,W10
+server10.18.1.01.2.108,AJ15,=AJ6*88.5%
+server10.18.1.01.2.108,AL15,W10
+server10.18.1.01.2.108,AM15,=AM6*88.5%
+server10.18.1.01.2.108,AO15,W10
+server10.18.1.01.2.108,AP15,=AP6*88.5%
+server10.18.1.01.2.108,AR15,W10
+server10.18.1.01.2.108,AS15,=AS6*88.5%
+server10.18.1.01.2.108,AU15,W10
+server10.18.1.01.2.108,AV15,=AV6*88.5%
+server10.18.1.01.2.108,AX15,W10
+server10.18.1.01.2.108,AY15,=AY6*88.5%
+server10.18.1.01.2.108,BA15,W10
+server10.18.1.01.2.108,BB15,=BB6*88.5%
+server10.18.1.01.2.108,BE15,W10
+server10.18.1.01.2.108,BF15,Dominant
+server10.18.1.01.2.108,BG15,Target Centric Radial Peacock's Eye 
+server10.18.1.01.2.108,K16,Non Arc Pattern
+server10.18.1.01.2.108,M16,=10-K9
+server10.18.1.01.2.108,O16,W11
+server10.18.1.01.2.108,P16,Spiral RadialPeacock's Eye 
+server10.18.1.01.2.108,S16,"=IF(T16>=11%,""*****"",IF(T16>=10%,""****"",IF(T16>=9%,""***"",IF(T16>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T16,=(AC36+AC38+AA35)/3
+server10.18.1.01.2.108,U16,Education 
+server10.18.1.01.2.108,V16,"=IF(W16>=11%,""*****"",IF(W16>=10%,""****"",IF(W16>=9%,""***"",IF(W16>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W16,=(AC37+AA39+AA35)/3
+server10.18.1.01.2.108,X16,Sports
+server10.18.1.01.2.108,Z16,W11
+server10.18.1.01.2.108,AA16,=AA6*87%
+server10.18.1.01.2.108,AC16,W11
+server10.18.1.01.2.108,AD16,=AD6*87%
+server10.18.1.01.2.108,AF16,W11
+server10.18.1.01.2.108,AG16,=AG6*87%
+server10.18.1.01.2.108,AI16,W11
+server10.18.1.01.2.108,AJ16,=AJ6*87%
+server10.18.1.01.2.108,AL16,W11
+server10.18.1.01.2.108,AM16,=AM6*87%
+server10.18.1.01.2.108,AO16,W11
+server10.18.1.01.2.108,AP16,=AP6*87%
+server10.18.1.01.2.108,AR16,W11
+server10.18.1.01.2.108,AS16,=AS6*87%
+server10.18.1.01.2.108,AU16,W11
+server10.18.1.01.2.108,AV16,=AV6*87%
+server10.18.1.01.2.108,AX16,W11
+server10.18.1.01.2.108,AY16,=AY6*87%
+server10.18.1.01.2.108,BA16,W11
+server10.18.1.01.2.108,BB16,=BB6*87%
+server10.18.1.01.2.108,BE16,W11
+server10.18.1.01.2.108,BF16,Dominant
+server10.18.1.01.2.108,BG16,Spiral RadialPeacock's Eye 
+server10.18.1.01.2.108,BJ16,Adeqate
+server10.18.1.01.2.108,BK16,60-100
+server10.18.1.01.2.108,BL16,"=IF($BK$14<100,$BM$4,$BL$4)"
+server10.18.1.01.2.108,O17,L
+server10.18.1.01.2.108,P17,Ulnar Loop 
+server10.18.1.01.2.108,Z17,L
+server10.18.1.01.2.108,AA17,=AA6*85%
+server10.18.1.01.2.108,AC17,L
+server10.18.1.01.2.108,AD17,=AD6*85%
+server10.18.1.01.2.108,AF17,L
+server10.18.1.01.2.108,AG17,=AG6*85%
+server10.18.1.01.2.108,AI17,L
+server10.18.1.01.2.108,AJ17,=AJ6*85%
+server10.18.1.01.2.108,AL17,L
+server10.18.1.01.2.108,AM17,=AM6*85%
+server10.18.1.01.2.108,AO17,L
+server10.18.1.01.2.108,AP17,=AP6*85%
+server10.18.1.01.2.108,AR17,L
+server10.18.1.01.2.108,AS17,=AS6*85%
+server10.18.1.01.2.108,AU17,L
+server10.18.1.01.2.108,AV17,=AV6*85%
+server10.18.1.01.2.108,AX17,L
+server10.18.1.01.2.108,AY17,=AY6*85%
+server10.18.1.01.2.108,BA17,L
+server10.18.1.01.2.108,BB17,=BB6*85%
+server10.18.1.01.2.108,BE17,L
+server10.18.1.01.2.108,BF17,Steady 
+server10.18.1.01.2.108,BG17,Ulnar Loop 
+server10.18.1.01.2.108,BJ17,Normal
+server10.18.1.01.2.108,BK17,101-140
+server10.18.1.01.2.108,BL17,"=IF((AND($BK$14>=101,$BK$14<=140)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,K18,Before Avr
+server10.18.1.01.2.108,M18,"=IF(BK14=0,0,(BK14/M16))"
+server10.18.1.01.2.108,O18,R
+server10.18.1.01.2.108,P18,Radial Loop 
+server10.18.1.01.2.108,S18,"=IF(T18>=11%,""*****"",IF(T18>=10%,""****"",IF(T18>=9%,""***"",IF(T18>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T18,=AC36
+server10.18.1.01.2.108,U18,Banking & Finance
+server10.18.1.01.2.108,V18,"=IF(W18>=11%,""*****"",IF(W18>=10%,""****"",IF(W18>=9%,""***"",IF(W18>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,W18,=(AC36+AC37)/2
+server10.18.1.01.2.108,X18,Defence 
+server10.18.1.01.2.108,Z18,R
+server10.18.1.01.2.108,AA18,=AA6*84%
+server10.18.1.01.2.108,AC18,R
+server10.18.1.01.2.108,AD18,=AD6*84%
+server10.18.1.01.2.108,AF18,R
+server10.18.1.01.2.108,AG18,=AG6*84%
+server10.18.1.01.2.108,AI18,R
+server10.18.1.01.2.108,AJ18,=AJ6*84%
+server10.18.1.01.2.108,AL18,R
+server10.18.1.01.2.108,AM18,=AM6*84%
+server10.18.1.01.2.108,AO18,R
+server10.18.1.01.2.108,AP18,=AP6*84%
+server10.18.1.01.2.108,AR18,R
+server10.18.1.01.2.108,AS18,=AS6*84%
+server10.18.1.01.2.108,AU18,R
+server10.18.1.01.2.108,AV18,=AV6*84%
+server10.18.1.01.2.108,AX18,R
+server10.18.1.01.2.108,AY18,=AY6*84%
+server10.18.1.01.2.108,BA18,R
+server10.18.1.01.2.108,BB18,=BB6*84%
+server10.18.1.01.2.108,BE18,R
+server10.18.1.01.2.108,BF18,Steady 
+server10.18.1.01.2.108,BG18,Radial Loop 
+server10.18.1.01.2.108,BJ18,High
+server10.18.1.01.2.108,BK18,141-180
+server10.18.1.01.2.108,BL18,"=IF((AND($BK$14>=141,$BK$14<=180)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,O19,L1
+server10.18.1.01.2.108,P19,Ulnar Falling Loop 
+server10.18.1.01.2.108,Z19,L1
+server10.18.1.01.2.108,AA19,=AA6*82%
+server10.18.1.01.2.108,AC19,L1
+server10.18.1.01.2.108,AD19,=AD6*82%
+server10.18.1.01.2.108,AF19,L1
+server10.18.1.01.2.108,AG19,=AG6*82%
+server10.18.1.01.2.108,AI19,L1
+server10.18.1.01.2.108,AJ19,=AJ6*82%
+server10.18.1.01.2.108,AL19,L1
+server10.18.1.01.2.108,AM19,=AM6*82%
+server10.18.1.01.2.108,AO19,L1
+server10.18.1.01.2.108,AP19,=AP6*82%
+server10.18.1.01.2.108,AR19,L1
+server10.18.1.01.2.108,AS19,=AS6*82%
+server10.18.1.01.2.108,AU19,L1
+server10.18.1.01.2.108,AV19,=AV6*82%
+server10.18.1.01.2.108,AX19,L1
+server10.18.1.01.2.108,AY19,=AY6*82%
+server10.18.1.01.2.108,BA19,L1
+server10.18.1.01.2.108,BB19,=BB6*82%
+server10.18.1.01.2.108,BE19,L1
+server10.18.1.01.2.108,BF19,Steady 
+server10.18.1.01.2.108,BG19,Ulnar Falling Loop 
+server10.18.1.01.2.108,BJ19,Excellent
+server10.18.1.01.2.108,BK19,181-220
+server10.18.1.01.2.108,BL19,"=IF((AND($BK$14>=181,$BK$14<=220)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,D20,ATD(LEFT)
+server10.18.1.01.2.108,O20,R1
+server10.18.1.01.2.108,P20,Radial Falling Loop 
+server10.18.1.01.2.108,S20,"=IF(T20>=11%,""*****"",IF(T20>=10%,""****"",IF(T20>=9%,""***"",IF(T20>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,T20,=(AC38+AA35)/2
+server10.18.1.01.2.108,U20,Mass & Media
+server10.18.1.01.2.108,Z20,R1
+server10.18.1.01.2.108,AA20,=AA6*82.5%
+server10.18.1.01.2.108,AC20,R1
+server10.18.1.01.2.108,AD20,=AD6*82.5%
+server10.18.1.01.2.108,AF20,R1
+server10.18.1.01.2.108,AG20,=AG6*82.5%
+server10.18.1.01.2.108,AI20,R1
+server10.18.1.01.2.108,AJ20,=AJ6*82.5%
+server10.18.1.01.2.108,AL20,R1
+server10.18.1.01.2.108,AM20,=AM6*82.5%
+server10.18.1.01.2.108,AO20,R1
+server10.18.1.01.2.108,AP20,=AP6*82.5%
+server10.18.1.01.2.108,AR20,R1
+server10.18.1.01.2.108,AS20,=AS6*82.5%
+server10.18.1.01.2.108,AU20,R1
+server10.18.1.01.2.108,AV20,=AV6*82.5%
+server10.18.1.01.2.108,AX20,R1
+server10.18.1.01.2.108,AY20,=AY6*82.5%
+server10.18.1.01.2.108,BA20,R1
+server10.18.1.01.2.108,BB20,=BB6*82.5%
+server10.18.1.01.2.108,BD20,"=IFERROR(VLOOKUP(TRIM(D44),$BE$6:$BF$25,2,0),"""")"
+server10.18.1.01.2.108,BE20,R1
+server10.18.1.01.2.108,BF20,Steady 
+server10.18.1.01.2.108,BG20,Radial Falling Loop 
+server10.18.1.01.2.108,D21,=TextInput!E12
+server10.18.1.01.2.108,O21,X1
+server10.18.1.01.2.108,P21,Plain Arch 
+server10.18.1.01.2.108,Z21,X1
+server10.18.1.01.2.108,AA21,=AA6*68%
+server10.18.1.01.2.108,AC21,X1
+server10.18.1.01.2.108,AD21,=AD6*68%
+server10.18.1.01.2.108,AF21,X1
+server10.18.1.01.2.108,AG21,=AG6*68%
+server10.18.1.01.2.108,AI21,X1
+server10.18.1.01.2.108,AJ21,=AJ6*68%
+server10.18.1.01.2.108,AL21,X1
+server10.18.1.01.2.108,AM21,=AM6*68%
+server10.18.1.01.2.108,AO21,X1
+server10.18.1.01.2.108,AP21,=AP6*68%
+server10.18.1.01.2.108,AR21,X1
+server10.18.1.01.2.108,AS21,=AS6*68%
+server10.18.1.01.2.108,AU21,X1
+server10.18.1.01.2.108,AV21,=AV6*68%
+server10.18.1.01.2.108,AX21,X1
+server10.18.1.01.2.108,AY21,=AY6*68%
+server10.18.1.01.2.108,BA21,X1
+server10.18.1.01.2.108,BB21,=BB6*68%
+server10.18.1.01.2.108,BE21,X1
+server10.18.1.01.2.108,BF21,Influential 
+server10.18.1.01.2.108,BG21,Plain Arch 
+server10.18.1.01.2.108,D22,ATD(RIGHT)
+server10.18.1.01.2.108,O22,X2
+server10.18.1.01.2.108,P22,Tented Arch 
+server10.18.1.01.2.108,Z22,X2
+server10.18.1.01.2.108,AA22,=AA6*72%
+server10.18.1.01.2.108,AC22,X2
+server10.18.1.01.2.108,AD22,=AD6*72%
+server10.18.1.01.2.108,AF22,X2
+server10.18.1.01.2.108,AG22,=AG6*72%
+server10.18.1.01.2.108,AI22,X2
+server10.18.1.01.2.108,AJ22,=AJ6*72%
+server10.18.1.01.2.108,AL22,X2
+server10.18.1.01.2.108,AM22,=AM6*72%
+server10.18.1.01.2.108,AO22,X2
+server10.18.1.01.2.108,AP22,=AP6*72%
+server10.18.1.01.2.108,AR22,X2
+server10.18.1.01.2.108,AS22,=AS6*72%
+server10.18.1.01.2.108,AU22,X2
+server10.18.1.01.2.108,AV22,=AV6*72%
+server10.18.1.01.2.108,AX22,X2
+server10.18.1.01.2.108,AY22,=AY6*72%
+server10.18.1.01.2.108,BA22,X2
+server10.18.1.01.2.108,BB22,=BB6*72%
+server10.18.1.01.2.108,BE22,X2
+server10.18.1.01.2.108,BF22,Influential 
+server10.18.1.01.2.108,BG22,Tented Arch 
+server10.18.1.01.2.108,BJ22,ATD
+server10.18.1.01.2.108,D23,=TextInput!E13
+server10.18.1.01.2.108,O23,X3
+server10.18.1.01.2.108,P23,Tented Arch with Ulnar Loop 
+server10.18.1.01.2.108,Z23,X3
+server10.18.1.01.2.108,AA23,=AA6*105%
+server10.18.1.01.2.108,AC23,X3
+server10.18.1.01.2.108,AD23,=AD6*105%
+server10.18.1.01.2.108,AF23,X3
+server10.18.1.01.2.108,AG23,=AG6*105%
+server10.18.1.01.2.108,AI23,X3
+server10.18.1.01.2.108,AJ23,=AJ6*105%
+server10.18.1.01.2.108,AL23,X3
+server10.18.1.01.2.108,AM23,=AM6*105%
+server10.18.1.01.2.108,AO23,X3
+server10.18.1.01.2.108,AP23,=AP6*105%
+server10.18.1.01.2.108,AR23,X3
+server10.18.1.01.2.108,AS23,=AS6*105%
+server10.18.1.01.2.108,AU23,X3
+server10.18.1.01.2.108,AV23,=AV6*105%
+server10.18.1.01.2.108,AX23,X3
+server10.18.1.01.2.108,AY23,=AY6*105%
+server10.18.1.01.2.108,BA23,X3
+server10.18.1.01.2.108,BB23,=BB6*105%
+server10.18.1.01.2.108,BE23,X3
+server10.18.1.01.2.108,BF23,Influential 
+server10.18.1.01.2.108,BG23,Tented Arch with Ulnar Loop 
+server10.18.1.01.2.108,BJ23,Left
+server10.18.1.01.2.108,BK23,=D21
+server10.18.1.01.2.108,O24,X4
+server10.18.1.01.2.108,P24,Tented Arch with Radial Loop 
+server10.18.1.01.2.108,Z24,X4
+server10.18.1.01.2.108,AA24,=AA6*104%
+server10.18.1.01.2.108,AC24,X4
+server10.18.1.01.2.108,AD24,=AD6*104%
+server10.18.1.01.2.108,AF24,X4
+server10.18.1.01.2.108,AG24,=AG6*104%
+server10.18.1.01.2.108,AI24,X4
+server10.18.1.01.2.108,AJ24,=AJ6*104%
+server10.18.1.01.2.108,AL24,X4
+server10.18.1.01.2.108,AM24,=AM6*104%
+server10.18.1.01.2.108,AO24,X4
+server10.18.1.01.2.108,AP24,=AP6*104%
+server10.18.1.01.2.108,AR24,X4
+server10.18.1.01.2.108,AS24,=AS6*104%
+server10.18.1.01.2.108,AU24,X4
+server10.18.1.01.2.108,AV24,=AV6*104%
+server10.18.1.01.2.108,AX24,X4
+server10.18.1.01.2.108,AY24,=AY6*104%
+server10.18.1.01.2.108,BA24,X4
+server10.18.1.01.2.108,BB24,=BB6*104%
+server10.18.1.01.2.108,BE24,X4
+server10.18.1.01.2.108,BF24,Influential 
+server10.18.1.01.2.108,BG24,Tented Arch with Radial Loop 
+server10.18.1.01.2.108,BJ24,RIGHT
+server10.18.1.01.2.108,BK24,=D23
+server10.18.1.01.2.108,O25,W
+server10.18.1.01.2.108,P25,Accidental Whorl 
+server10.18.1.01.2.108,Z25,W
+server10.18.1.01.2.108,AA25,=AA6*100%
+server10.18.1.01.2.108,AC25,W
+server10.18.1.01.2.108,AD25,=AD6*100%
+server10.18.1.01.2.108,AF25,W
+server10.18.1.01.2.108,AG25,=AG6*100%
+server10.18.1.01.2.108,AI25,W
+server10.18.1.01.2.108,AJ25,=AJ6*100%
+server10.18.1.01.2.108,AL25,W
+server10.18.1.01.2.108,AM25,=AM6*100%
+server10.18.1.01.2.108,AO25,W
+server10.18.1.01.2.108,AP25,=AP6*100%
+server10.18.1.01.2.108,AR25,W
+server10.18.1.01.2.108,AS25,=AS6*100%
+server10.18.1.01.2.108,AU25,W
+server10.18.1.01.2.108,AV25,=AV6*100%
+server10.18.1.01.2.108,AX25,W
+server10.18.1.01.2.108,AY25,=AY6*100%
+server10.18.1.01.2.108,BA25,W
+server10.18.1.01.2.108,BB25,=BB6*100%
+server10.18.1.01.2.108,BE25,W
+server10.18.1.01.2.108,BF25,Dominant
+server10.18.1.01.2.108,BG25,Accidental Whorl 
+server10.18.1.01.2.108,BJ25,Final
+server10.18.1.01.2.108,BK25,=(BK23+BK24)/2
+server10.18.1.01.2.108,BL25,=(BK23+BK24)/2
+server10.18.1.01.2.108,Y26,=Y13
+server10.18.1.01.2.108,AB26,=(AB13+AK13)/2
+server10.18.1.01.2.108,AE26,=(AE13+AT13)/2
+server10.18.1.01.2.108,AH26,=AH13
+server10.18.1.01.2.108,AN26,=AN13
+server10.18.1.01.2.108,AQ26,=AQ13
+server10.18.1.01.2.108,AW26,=AW13
+server10.18.1.01.2.108,AZ26,=AZ13
+server10.18.1.01.2.108,Y27,Inter 
+server10.18.1.01.2.108,AB27,Imagination 
+server10.18.1.01.2.108,AE27,Gross Motors
+server10.18.1.01.2.108,AH27,Music 
+server10.18.1.01.2.108,AK27,Visual 
+server10.18.1.01.2.108,AN27,Intra 
+server10.18.1.01.2.108,AQ27,Logic 
+server10.18.1.01.2.108,AT27,Fine Motors
+server10.18.1.01.2.108,AW27,Languistic 
+server10.18.1.01.2.108,AZ27,Naturalist
+server10.18.1.01.2.108,BI27,VERY HIGH PERCEPTION
+server10.18.1.01.2.108,BK27,<35
+server10.18.1.01.2.108,BL27,"=IF((AND($BK$25>=0,$BK$25<35)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,N28,=[1]Name!$B$5
+server10.18.1.01.2.108,P28,=UPPER(N28)
+server10.18.1.01.2.108,BI28,HIGH PERCEPTION
+server10.18.1.01.2.108,BK28,35-40
+server10.18.1.01.2.108,BL28,"=IF((AND($BK$25>=35,$BK$25<=40)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BI29,QUICK PERCEPTION 
+server10.18.1.01.2.108,BK29,40-45
+server10.18.1.01.2.108,BL29,"=IF((AND($BK$25>=41,$BK$25<=45)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,BD30,=BD6
+server10.18.1.01.2.108,BE30,=UPPER(BD30)
+server10.18.1.01.2.108,BI30,SLOW PERCEPTION 
+server10.18.1.01.2.108,BK30,>45
+server10.18.1.01.2.108,BL30,"=IF((AND($BK$25>=46,$BK$25<=200)),$BM$4,$BL$4)"
+server10.18.1.01.2.108,Z31,Left Ridge Count - Manifested
+server10.18.1.01.2.108,AA31,Right Ridge Count - Menifested
+server10.18.1.01.2.108,AE31,=AA35+AA38+AC35+AC36+AC38+AC39+(AA36+AA39)/2+(AA37+AC37)/2
+server10.18.1.01.2.108,BD31,=BD20
+server10.18.1.01.2.108,BE31,=UPPER(BD31)
+server10.18.1.01.2.108,Z32,=Y13+AB13+AE13+AH13+AK13
+server10.18.1.01.2.108,AA32,=AN13+AQ13+AT13+AW13+AZ13
+server10.18.1.01.2.108,AB32,=Z32+AA32
+server10.18.1.01.2.108,AD32,Inter 
+server10.18.1.01.2.108,AE32,Visual
+server10.18.1.01.2.108,AF32,Kinesthetic
+server10.18.1.01.2.108,AG32,Musical
+server10.18.1.01.2.108,AH32,Intra
+server10.18.1.01.2.108,AI32,Logical 
+server10.18.1.01.2.108,AJ32,Language
+server10.18.1.01.2.108,AK32,Naturalist
+server10.18.1.01.2.108,AM32,Visual 
+server10.18.1.01.2.108,AN32,Imagin
+server10.18.1.01.2.108,AO32,Fine M
+server10.18.1.01.2.108,AP32,Gross M
+server10.18.1.01.2.108,AD33,=AA35/AE31
+server10.18.1.01.2.108,AE33,=((AA36+AA39)/2)/AE31
+server10.18.1.01.2.108,AF33,=((AA37+AC37)/2)/AE31
+server10.18.1.01.2.108,AG33,=AA38/AE31
+server10.18.1.01.2.108,AH33,=AC35/AE31
+server10.18.1.01.2.108,AI33,=AC36/AE31
+server10.18.1.01.2.108,AJ33,=AC38/AE31
+server10.18.1.01.2.108,AK33,=AC39/AE31
+server10.18.1.01.2.108,AL33,=SUM(AD33:AK33)
+server10.18.1.01.2.108,AM33,=AA39/AE31
+server10.18.1.01.2.108,AN33,=AA36/AE31
+server10.18.1.01.2.108,AO33,=AC37/AE31
+server10.18.1.01.2.108,AP33,=AA37/AE31
+server10.18.1.01.2.108,A34,Left Hand 
+server10.18.1.01.2.108,B34,L1
+server10.18.1.01.2.108,C34,Pattern
+server10.18.1.01.2.108,D34,=TextInput!D19
+server10.18.1.01.2.108,G34,W1
+server10.18.1.01.2.108,H34,Target Centric 
+server10.18.1.01.2.108,Y34,Lobes
+server10.18.1.01.2.108,AA34,Right Brain 
+server10.18.1.01.2.108,AC34,Left Brain 
+server10.18.1.01.2.108,C35,RC
+server10.18.1.01.2.108,D35,=TextInput!D20
+server10.18.1.01.2.108,G35,W2
+server10.18.1.01.2.108,H35,Spiral 
+server10.18.1.01.2.108,Y35,=AA35+AC35
+server10.18.1.01.2.108,AA35,=Y13/AB32
+server10.18.1.01.2.108,AB35,Inter 
+server10.18.1.01.2.108,AC35,=AN13/AB32
+server10.18.1.01.2.108,AD35,Intra
+server10.18.1.01.2.108,AE35,K
+server10.18.1.01.2.108,AF35,A
+server10.18.1.01.2.108,AG35,V
+server10.18.1.01.2.108,AJ35,Dance 
+server10.18.1.01.2.108,AK35,Musical Instrument 
+server10.18.1.01.2.108,AL35,Singing
+server10.18.1.01.2.108,AM35,Acting 
+server10.18.1.01.2.108,AN35,Swimming
+server10.18.1.01.2.108,AO35,Horse Riding
+server10.18.1.01.2.108,AP35,Chess
+server10.18.1.01.2.108,AQ35,Snooker
+server10.18.1.01.2.108,AR35,Foreign Language
+server10.18.1.01.2.108,AS35,Painting 
+server10.18.1.01.2.108,B36,L2
+server10.18.1.01.2.108,C36,Pattern
+server10.18.1.01.2.108,D36,=TextInput!D21
+server10.18.1.01.2.108,G36,W3
+server10.18.1.01.2.108,H36,Elongated Target Centric 
+server10.18.1.01.2.108,Y36,=AA36+AC36
+server10.18.1.01.2.108,AA36,=AB13/AB32
+server10.18.1.01.2.108,AB36,Imagination 
+server10.18.1.01.2.108,AC36,=AQ13/AB32
+server10.18.1.01.2.108,AD36,Logic
+server10.18.1.01.2.108,AE36,=(AA37+AC37)/2
+server10.18.1.01.2.108,AF36,=(AA38+AC38)/2
+server10.18.1.01.2.108,AG36,=(AA39+AC39)/2
+server10.18.1.01.2.108,AH36,=SUM(AE36:AG36)
+server10.18.1.01.2.108,AJ36,1.0
+server10.18.1.01.2.108,AK36,2.0
+server10.18.1.01.2.108,AL36,3.0
+server10.18.1.01.2.108,AM36,4.0
+server10.18.1.01.2.108,AN36,5.0
+server10.18.1.01.2.108,AO36,6.0
+server10.18.1.01.2.108,AP36,7.0
+server10.18.1.01.2.108,AQ36,8.0
+server10.18.1.01.2.108,AR36,9.0
+server10.18.1.01.2.108,AS36,10.0
+server10.18.1.01.2.108,C37,RC
+server10.18.1.01.2.108,D37,=TextInput!D22
+server10.18.1.01.2.108,G37,W4
+server10.18.1.01.2.108,H37,Elongated Spiral 
+server10.18.1.01.2.108,Y37,=AA37+AC37
+server10.18.1.01.2.108,AA37,=AE13/AB32
+server10.18.1.01.2.108,AB37,Gross Motor
+server10.18.1.01.2.108,AC37,=AT13/AB32
+server10.18.1.01.2.108,AD37,Fine Motor
+server10.18.1.01.2.108,AE37,=AE36/AH36
+server10.18.1.01.2.108,AF37,=AF36/AH36
+server10.18.1.01.2.108,AG37,=AG36/AH36
+server10.18.1.01.2.108,AH37,=SUM(AE37:AG37)
+server10.18.1.01.2.108,AJ37,=(AA38+AA37)/2
+server10.18.1.01.2.108,AK37,=(AA38+AC37)/2
+server10.18.1.01.2.108,AL37,=(AA38+AC38)/2
+server10.18.1.01.2.108,AM37,=(AC38+AA37)/2
+server10.18.1.01.2.108,AN37,=(AA39+AA37)/2
+server10.18.1.01.2.108,AO37,=(AA37+AA39+AA36)/3
+server10.18.1.01.2.108,AP37,=AC36
+server10.18.1.01.2.108,AQ37,=(AC37+AA39+AA36+AC36)/4
+server10.18.1.01.2.108,AR37,=AC38
+server10.18.1.01.2.108,AS37,=(AC37+AA36+AA39)/3
+server10.18.1.01.2.108,B38,L3
+server10.18.1.01.2.108,C38,Pattern
+server10.18.1.01.2.108,D38,=TextInput!D23
+server10.18.1.01.2.108,G38,W5
+server10.18.1.01.2.108,H38,Double Loop 
+server10.18.1.01.2.108,Y38,=AA38+AC38
+server10.18.1.01.2.108,AA38,=AH13/AB32
+server10.18.1.01.2.108,AB38,Music
+server10.18.1.01.2.108,AC38,=AW13/AB32
+server10.18.1.01.2.108,AD38,Language
+server10.18.1.01.2.108,AE38,K
+server10.18.1.01.2.108,AF38,A
+server10.18.1.01.2.108,AG38,V
+server10.18.1.01.2.108,AJ38,Object 
+server10.18.1.01.2.108,AK38,Concept
+server10.18.1.01.2.108,AL38,Total
+server10.18.1.01.2.108,AM38,Object 
+server10.18.1.01.2.108,AN38,Concept 
+server10.18.1.01.2.108,AO38,Executor
+server10.18.1.01.2.108,AP38,Thinker 
+server10.18.1.01.2.108,AQ38,Total
+server10.18.1.01.2.108,AR38,Executor
+server10.18.1.01.2.108,AS38,Thinker 
+server10.18.1.01.2.108,C39,RC
+server10.18.1.01.2.108,D39,=TextInput!D24
+server10.18.1.01.2.108,G39,W6
+server10.18.1.01.2.108,H39,Imploding 
+server10.18.1.01.2.108,Y39,=AA39+AC39
+server10.18.1.01.2.108,AA39,=AK13/AB32
+server10.18.1.01.2.108,AB39,Visual 
+server10.18.1.01.2.108,AC39,=AZ13/AB32
+server10.18.1.01.2.108,AD39,Nature
+server10.18.1.01.2.108,AJ39,=(AC36+AC35)/2
+server10.18.1.01.2.108,AK39,=(AA39+AA36+AA35)/3
+server10.18.1.01.2.108,AL39,=SUM(AJ39:AK39)
+server10.18.1.01.2.108,AM39,=AJ39/AL39
+server10.18.1.01.2.108,AN39,=AK39/AL39
+server10.18.1.01.2.108,AO39,=(AA35+AC35)/2
+server10.18.1.01.2.108,AP39,=(AC36+AC39)/2
+server10.18.1.01.2.108,AQ39,=SUM(AO39:AP39)
+server10.18.1.01.2.108,AR39,=AO39/AQ39
+server10.18.1.01.2.108,AS39,=AP39/AQ39
+server10.18.1.01.2.108,B40,L4
+server10.18.1.01.2.108,C40,Pattern
+server10.18.1.01.2.108,D40,=TextInput!D25
+server10.18.1.01.2.108,G40,W7
+server10.18.1.01.2.108,H40,Composite 
+server10.18.1.01.2.108,Y40,=AA40+AC40
+server10.18.1.01.2.108,AA40,=SUM(AA35:AA39)
+server10.18.1.01.2.108,AB40,RBD 
+server10.18.1.01.2.108,AC40,=SUM(AC35:AC39)
+server10.18.1.01.2.108,AD40,LBD
+server10.18.1.01.2.108,AE40,IQ
+server10.18.1.01.2.108,AF40,EQ
+server10.18.1.01.2.108,AG40,CQ
+server10.18.1.01.2.108,AH40,AQ
+server10.18.1.01.2.108,AI40,Total
+server10.18.1.01.2.108,AJ40,Self Cognitive 
+server10.18.1.01.2.108,AK40,Affective
+server10.18.1.01.2.108,AL40,Reverse 
+server10.18.1.01.2.108,AM40,Reflective
+server10.18.1.01.2.108,AN40,Right Brain 
+server10.18.1.01.2.108,AO40,Left Brain 
+server10.18.1.01.2.108,AQ40,Intigrated
+server10.18.1.01.2.108,C41,RC
+server10.18.1.01.2.108,D41,=TextInput!D26
+server10.18.1.01.2.108,G41,W8
+server10.18.1.01.2.108,H41,Target Centric Ulnar Peacock's Eye 
+server10.18.1.01.2.108,AE41,=(((AQ26+AW26)/2)/2)*10
+server10.18.1.01.2.108,AF41,=(((Y26+AN26)/2)/2)*10
+server10.18.1.01.2.108,AG41,=(((AB26+AH26)/2)/2)*10
+server10.18.1.01.2.108,AH41,=(((AE26+AZ26)/2)/2)*10
+server10.18.1.01.2.108,AI41,=SUM(AE41:AH41)
+server10.18.1.01.2.108,AJ41,"=IF(OR(D34=""W"",D34=""W10"",D34=""W1"",D34=""W2"",D34=""W3"",D34=""W4"",D34=""W11"",D34=""W8"",D34=""W9""),10,0)"
+server10.18.1.01.2.108,AK41,"=IF(OR(D34=""L"",D34=""L1""),10,0)"
+server10.18.1.01.2.108,AL41,"=IF(OR(D34=""R"",D34=""R1""),10,0)"
+server10.18.1.01.2.108,AM41,"=IF(OR(D34=""X1"",D34=""X2"",D34=""X3"",D34=""X4""),10,0)"
+server10.18.1.01.2.108,AN41,"=IF(OR(D34=""X1"",D34=""X2"", D34=""X3"",D34=""X4""),1,0)"
+server10.18.1.01.2.108,AO41,"=IF(OR(D44=""X1"",D44=""X2"", D44=""X3"",D44=""X4""),1,0)"
+server10.18.1.01.2.108,AQ41,"=IF(OR(D34=""W5"",D34=""W6"",D34=""W7""),10,0)"
+server10.18.1.01.2.108,B42,L5
+server10.18.1.01.2.108,C42,Pattern
+server10.18.1.01.2.108,D42,=TextInput!D27
+server10.18.1.01.2.108,G42,W9
+server10.18.1.01.2.108,H42,Spiral Ulnar Peacock's Eye 
+server10.18.1.01.2.108,Z42,Action 
+server10.18.1.01.2.108,AA42,Think 
+server10.18.1.01.2.108,AB42,Tactile 
+server10.18.1.01.2.108,AC42,Auditory 
+server10.18.1.01.2.108,AD42,Visual 
+server10.18.1.01.2.108,AE42,=AE41/$AI$41
+server10.18.1.01.2.108,AF42,=AF41/$AI$41
+server10.18.1.01.2.108,AG42,=AG41/$AI$41
+server10.18.1.01.2.108,AH42,=AH41/$AI$41
+server10.18.1.01.2.108,AJ42,"=IF(OR(D36=""W"",D36=""W10"",D36=""W1"",D36=""W2"",D36=""W3"",D36=""W4"",D36=""W11"",D36=""W8"",D36=""W9""),10,0)"
+server10.18.1.01.2.108,AK42,"=IF(OR(D36=""L"",D36=""L1""),10,0)"
+server10.18.1.01.2.108,AL42,"=IF(OR(D36=""R"",D36=""R1""),10,0)"
+server10.18.1.01.2.108,AM42,"=IF(OR(D36=""X1"",D36=""X2"",D36=""X3"",D36=""X4""),10,0)"
+server10.18.1.01.2.108,AN42,"=IF(OR(D36=""X1"",D36=""X2"", D36=""X3"",D36=""X4""),1,0)"
+server10.18.1.01.2.108,AO42,"=IF(OR(D46=""X1"",D46=""X2"", D46=""X3"",D46=""X4""),1,0)"
+server10.18.1.01.2.108,C43,RC
+server10.18.1.01.2.108,D43,=TextInput!D28
+server10.18.1.01.2.108,G43,W10
+server10.18.1.01.2.108,H43,Target Centric Radial Peacock's Eye 
+server10.18.1.01.2.108,Z43,=AA35+AC35
+server10.18.1.01.2.108,AA43,=AA36+AC36
+server10.18.1.01.2.108,AB43,=AA37+AC37
+server10.18.1.01.2.108,AC43,=AA38+AC38
+server10.18.1.01.2.108,AD43,=AA39+AC39
+server10.18.1.01.2.108,AF43,TFRC 
+server10.18.1.01.2.108,AG43,=D35+D37+D39+D41+D43+D45+D47+D49+D51+D53
+server10.18.1.01.2.108,AJ43,"=IF(OR(D38=""W"",D38=""W10"",D38=""W1"",D38=""W2"",D38=""W3"",D38=""W4"",D38=""W11"",D38=""W8"",D38=""W9""),10,0)"
+server10.18.1.01.2.108,AK43,"=IF(OR(D38=""L"",D38=""L1""),10,0)"
+server10.18.1.01.2.108,AL43,"=IF(OR(D38=""R"",D38=""R1""),10,0)"
+server10.18.1.01.2.108,AM43,"=IF(OR(D38=""X1"",D38=""X2"",D38=""X3"",D38=""X4""),10,0)"
+server10.18.1.01.2.108,AN43,"=IF(OR(D38=""X1"",D38=""X2"", D38=""X3"",D38=""X4""),1,0)"
+server10.18.1.01.2.108,AO43,"=IF(OR(D48=""X1"",D48=""X2"", D48=""X3"",D48=""X4""),1,0)"
+server10.18.1.01.2.108,AQ43,"=IF(OR(D36=""W5"",D36=""W6"",D36=""W7""),10,0)"
+server10.18.1.01.2.108,A44,Right Hand 
+server10.18.1.01.2.108,B44,R1
+server10.18.1.01.2.108,C44,Pattern
+server10.18.1.01.2.108,D44,=TextInput!D29
+server10.18.1.01.2.108,G44,W11
+server10.18.1.01.2.108,H44,Spiral RadialPeacock's Eye 
+server10.18.1.01.2.108,AJ44,"=IF(OR(D40=""W"",D40=""W10"",D40=""W1"",D40=""W2"",D40=""W3"",D40=""W4"",D40=""W11"",D40=""W8"",D40=""W9""),10,0)"
+server10.18.1.01.2.108,AK44,"=IF(OR(D40=""L"",D40=""L1""),10,0)"
+server10.18.1.01.2.108,AL44,"=IF(OR(D40=""R"",D40=""R1""),10,0)"
+server10.18.1.01.2.108,AM44,"=IF(OR(D40=""X1"",D40=""X2"",D40=""X3"",D40=""X4""),10,0)"
+server10.18.1.01.2.108,AN44,"=IF(OR(D40=""X1"",D40=""X2"", D40=""X3"",D40=""X4""),1,0)"
+server10.18.1.01.2.108,AO44,"=IF(OR(D50=""X1"",D50=""X2"", D50=""X3"",D50=""X4""),1,0)"
+server10.18.1.01.2.108,C45,RC
+server10.18.1.01.2.108,D45,=TextInput!D30
+server10.18.1.01.2.108,G45,L
+server10.18.1.01.2.108,H45,Ulnar Loop 
+server10.18.1.01.2.108,O45,19 Sub-Intelligence 
+server10.18.1.01.2.108,AJ45,"=IF(OR(D42=""W"",D42=""W10"",D42=""W1"",D42=""W2"",D42=""W3"",D42=""W4"",D42=""W11"",D42=""W8"",D42=""W9""),10,0)"
+server10.18.1.01.2.108,AK45,"=IF(OR(D42=""L"",D42=""L1""),10,0)"
+server10.18.1.01.2.108,AL45,"=IF(OR(D42=""R"",D42=""R1""),10,0)"
+server10.18.1.01.2.108,AM45,"=IF(OR(D42=""X1"",D42=""X2"",D42=""X3"",D42=""X4""),10,0)"
+server10.18.1.01.2.108,AN45,"=IF(OR(D42=""X1"",D42=""X2"", D42=""X3"",D42=""X4""),1,0)"
+server10.18.1.01.2.108,AO45,"=IF(OR(D52=""X1"",D52=""X2"", D52=""X3"",D52=""X4""),1,0)"
+server10.18.1.01.2.108,AQ45,"=IF(OR(D38=""W5"",D38=""W6"",D38=""W7""),10,0)"
+server10.18.1.01.2.108,B46,R2
+server10.18.1.01.2.108,C46,Pattern
+server10.18.1.01.2.108,D46,=TextInput!D31
+server10.18.1.01.2.108,G46,R
+server10.18.1.01.2.108,H46,Radial Loop 
+server10.18.1.01.2.108,Q46,=(AC36+AC38)/2
+server10.18.1.01.2.108,R46,=AC36
+server10.18.1.01.2.108,S46,=(AC36+AA36+AA39)/3
+server10.18.1.01.2.108,T46,=AC37
+server10.18.1.01.2.108,U46,=AA37
+server10.18.1.01.2.108,V46,=(AA37+AC37)/2
+server10.18.1.01.2.108,W46,=AC38
+server10.18.1.01.2.108,X46,=(AC38+AC37)/2
+server10.18.1.01.2.108,Y46,=(AC39+AA39)/2
+server10.18.1.01.2.108,Z46,=AC39
+server10.18.1.01.2.108,AA46,=(AA35+AC38)/2
+server10.18.1.01.2.108,AB46,=(AC35+AA35)/2
+server10.18.1.01.2.108,AC46,=(AA36+AA39)/2
+server10.18.1.01.2.108,AD46,=(AA36+AC35)/2
+server10.18.1.01.2.108,AE46,=(AC38+AA38)/2
+server10.18.1.01.2.108,AF46,=(AA38+AC36)/2
+server10.18.1.01.2.108,AG46,=(AA38+AC35)/2
+server10.18.1.01.2.108,AH46,=AA39
+server10.18.1.01.2.108,AI46,=(AA39+AC36)/2
+server10.18.1.01.2.108,AJ46,"=IF(OR(D44=""W"",D44=""W10"",D44=""W1"",D44=""W2"",D44=""W3"",D44=""W4"",D44=""W11"",D44=""W8"",D44=""W9""),10,0)"
+server10.18.1.01.2.108,AK46,"=IF(OR(D44=""L"",D44=""L1""),10,0)"
+server10.18.1.01.2.108,AL46,"=IF(OR(D44=""R"",D44=""R1""),10,0)"
+server10.18.1.01.2.108,AM46,"=IF(OR(D44=""X1"",D44=""X2"",D44=""X3"",D44=""X4""),10,0)"
+server10.18.1.01.2.108,AN46,=SUM(AN41:AN45)
+server10.18.1.01.2.108,AO46,=SUM(AO41:AO45)
+server10.18.1.01.2.108,C47,RC
+server10.18.1.01.2.108,D47,=TextInput!D32
+server10.18.1.01.2.108,G47,L1
+server10.18.1.01.2.108,H47,Ulnar Falling Loop 
+server10.18.1.01.2.108,O47,Intra 
+server10.18.1.01.2.108,P47,=AC35+AA38
+server10.18.1.01.2.108,Q47,Logical 
+server10.18.1.01.2.108,R47,=Q46+R46+S46
+server10.18.1.01.2.108,T47,Kinesthetic 
+server10.18.1.01.2.108,U47,=AA37+AC37
+server10.18.1.01.2.108,V47,Linguistic 
+server10.18.1.01.2.108,W47,=V46+W46+X46
+server10.18.1.01.2.108,Y47,Naturalist
+server10.18.1.01.2.108,Z47,=Y46+Z46
+server10.18.1.01.2.108,AA47,Inter
+server10.18.1.01.2.108,AB47,=AA46+AB46
+server10.18.1.01.2.108,AC47,Imagination
+server10.18.1.01.2.108,AD47,=AC46+AD46
+server10.18.1.01.2.108,AE47,Musical 
+server10.18.1.01.2.108,AG47,=AE46+AF46+AG46
+server10.18.1.01.2.108,AH47,Visual 
+server10.18.1.01.2.108,AI47,=AH46+AI46
+server10.18.1.01.2.108,AJ47,"=IF(OR(D46=""W"",D46=""W10"",D46=""W1"",D46=""W2"",D46=""W3"",D46=""W4"",D46=""W11"",D46=""W8"",D46=""W9""),10,0)"
+server10.18.1.01.2.108,AK47,"=IF(OR(D46=""L"",D46=""L1""),10,0)"
+server10.18.1.01.2.108,AL47,"=IF(OR(D46=""R"",D46=""R1""),10,0)"
+server10.18.1.01.2.108,AM47,"=IF(OR(D46=""X1"",D46=""X2"",D46=""X3"",D46=""X4""),10,0)"
+server10.18.1.01.2.108,AQ47,"=IF(OR(D40=""W5"",D40=""W6"",D40=""W7""),10,0)"
+server10.18.1.01.2.108,B48,R3
+server10.18.1.01.2.108,C48,Pattern
+server10.18.1.01.2.108,D48,=TextInput!D33
+server10.18.1.01.2.108,G48,R1
+server10.18.1.01.2.108,H48,Radial Falling Loop 
+server10.18.1.01.2.108,O48,Planning
+server10.18.1.01.2.108,P48,Emotion
+server10.18.1.01.2.108,Q48,Reasoning
+server10.18.1.01.2.108,R48,Numerical 
+server10.18.1.01.2.108,S48,Geometry
+server10.18.1.01.2.108,T48,Fine Motor
+server10.18.1.01.2.108,U48,Gross Motor
+server10.18.1.01.2.108,V48,Non Verbal 
+server10.18.1.01.2.108,W48,Verbal
+server10.18.1.01.2.108,X48,Writing
+server10.18.1.01.2.108,Y48,Observation
+server10.18.1.01.2.108,Z48,Senses
+server10.18.1.01.2.108,AA48,Social 
+server10.18.1.01.2.108,AB48,Motivation
+server10.18.1.01.2.108,AC48,3D Ideas 
+server10.18.1.01.2.108,AD48,Sprituals
+server10.18.1.01.2.108,AE48,Voice Tone 
+server10.18.1.01.2.108,AF48,Processing 
+server10.18.1.01.2.108,AG48,Auditory
+server10.18.1.01.2.108,AH48,Visual 
+server10.18.1.01.2.108,AI48,Spritual
+server10.18.1.01.2.108,AJ48,"=IF(OR(D48=""W"",D48=""W10"",D48=""W1"",D48=""W2"",D48=""W3"",D48=""W4"",D48=""W11"",D48=""W8"",D48=""W9""),10,0)"
+server10.18.1.01.2.108,AK48,"=IF(OR(D48=""L"",D48=""L1""),10,0)"
+server10.18.1.01.2.108,AL48,"=IF(OR(D48=""R"",D48=""R1""),10,0)"
+server10.18.1.01.2.108,AM48,"=IF(OR(D48=""X1"",D48=""X2"",D48=""X3"",D48=""X4""),10,0)"
+server10.18.1.01.2.108,AN48,A
+server10.18.1.01.2.108,AO48,V
+server10.18.1.01.2.108,AP48,K
+server10.18.1.01.2.108,C49,RC
+server10.18.1.01.2.108,D49,=TextInput!D34
+server10.18.1.01.2.108,G49,X1
+server10.18.1.01.2.108,H49,Plain Arch 
+server10.18.1.01.2.108,O49,=AC35/P47
+server10.18.1.01.2.108,P49,=AA38/P47
+server10.18.1.01.2.108,Q49,=Q46/R47
+server10.18.1.01.2.108,R49,=R46/R47
+server10.18.1.01.2.108,S49,=S46/R47
+server10.18.1.01.2.108,T49,=T46/U47
+server10.18.1.01.2.108,U49,=U46/U47
+server10.18.1.01.2.108,V49,=V46/W47
+server10.18.1.01.2.108,W49,=W46/W47
+server10.18.1.01.2.108,X49,=X46/W47
+server10.18.1.01.2.108,Y49,=Y46/Z47
+server10.18.1.01.2.108,Z49,=Z46/Z47
+server10.18.1.01.2.108,AA49,=AA46/AB47
+server10.18.1.01.2.108,AB49,=AB46/AB47
+server10.18.1.01.2.108,AC49,=AC46/AD47
+server10.18.1.01.2.108,AD49,=AD46/AD47
+server10.18.1.01.2.108,AE49,=AE46/AG47
+server10.18.1.01.2.108,AF49,=AF46/AG47
+server10.18.1.01.2.108,AG49,=AG46/AG47
+server10.18.1.01.2.108,AH49,=AH46/AI47
+server10.18.1.01.2.108,AI49,=AI46/AI47
+server10.18.1.01.2.108,AJ49,"=IF(OR(D50=""W"",D50=""W10"",D50=""W1"",D50=""W2"",D50=""W3"",D50=""W4"",D50=""W11"",D50=""W8"",D50=""W9""),10,0)"
+server10.18.1.01.2.108,AK49,"=IF(OR(D50=""L"",D50=""L1""),10,0)"
+server10.18.1.01.2.108,AL49,"=IF(OR(D50=""R"",D50=""R1""),10,0)"
+server10.18.1.01.2.108,AM49,"=IF(OR(D50=""X1"",D50=""X2"",D50=""X3"",D50=""X4""),10,0)"
+server10.18.1.01.2.108,AN49,"=IF(OR(D40=""X1"",D40=""X2"",D40=""X3"",D40=""X4""),1,0)"
+server10.18.1.01.2.108,AO49,"=IF(OR(D42=""X1"",D42=""X2"",D42=""X3"",D42=""X4""),1,0)"
+server10.18.1.01.2.108,AP49,"=IF(OR(D38=""X1"",D38=""X2"",D38=""X3"",D38=""X4""),1,0)"
+server10.18.1.01.2.108,AQ49,"=IF(OR(D42=""W5"",D42=""W6"",D42=""W7""),10,0)"
+server10.18.1.01.2.108,B50,R4
+server10.18.1.01.2.108,C50,Pattern
+server10.18.1.01.2.108,D50,=TextInput!D35
+server10.18.1.01.2.108,G50,X2
+server10.18.1.01.2.108,H50,Tented Arch 
+server10.18.1.01.2.108,AJ50,"=IF(OR(D52=""W"",D52=""W10"",D52=""W1"",D52=""W2"",D52=""W3"",D52=""W4"",D52=""W11"",D52=""W8"",D52=""W9""),10,0)"
+server10.18.1.01.2.108,AK50,"=IF(OR(D52=""L"",D52=""L1""),10,0)"
+server10.18.1.01.2.108,AL50,"=IF(OR(D52=""R"",D52=""R1""),10,0)"
+server10.18.1.01.2.108,AM50,"=IF(OR(D52=""X1"",D52=""X2"",D52=""X3"",D52=""X4""),10,0)"
+server10.18.1.01.2.108,AN50,"=IF(OR(D50=""X1"",D50=""X2"",D50=""X3"",D50=""X4""),1,0)"
+server10.18.1.01.2.108,AO50,"=IF(OR(D52=""X1"",D52=""X2"",D52=""X3"",D52=""X4""),1,0)"
+server10.18.1.01.2.108,AP50,"=IF(OR(D48=""X1"",D48=""X2"",D48=""X3"",D48=""X4""),1,0)"
+server10.18.1.01.2.108,C51,RC
+server10.18.1.01.2.108,D51,=TextInput!D36
+server10.18.1.01.2.108,G51,X3
+server10.18.1.01.2.108,H51,Tented Arch with Ulnar Loop 
+server10.18.1.01.2.108,Y51,5 Senses
+server10.18.1.01.2.108,AJ51,=SUM(AJ41:AJ50)/100
+server10.18.1.01.2.108,AK51,=SUM(AK41:AK50)/100
+server10.18.1.01.2.108,AL51,=SUM(AL41:AL50)/100
+server10.18.1.01.2.108,AM51,=SUM(AM41:AM50)/100
+server10.18.1.01.2.108,AN51,=SUM(AN49:AN50)
+server10.18.1.01.2.108,AO51,=SUM(AO49:AO50)
+server10.18.1.01.2.108,AP51,=SUM(AP49:AP50)
+server10.18.1.01.2.108,AQ51,"=IF(OR(D44=""W5"",D44=""W6"",D44=""W7""),10,0)"
+server10.18.1.01.2.108,B52,R5
+server10.18.1.01.2.108,C52,Pattern
+server10.18.1.01.2.108,D52,=TextInput!D37
+server10.18.1.01.2.108,G52,X4
+server10.18.1.01.2.108,H52,Tented Arch with Radial Loop 
+server10.18.1.01.2.108,Y52,Taste 
+server10.18.1.01.2.108,Z52,Smell
+server10.18.1.01.2.108,AA52,Touch 
+server10.18.1.01.2.108,AB52,Listen
+server10.18.1.01.2.108,AC52,See
+server10.18.1.01.2.108,AF52,Stream
+server10.18.1.01.2.108,C53,RC
+server10.18.1.01.2.108,D53,=TextInput!D38
+server10.18.1.01.2.108,G53,W
+server10.18.1.01.2.108,H53,Accidental Whorl 
+server10.18.1.01.2.108,Y53,=Y54/AD54
+server10.18.1.01.2.108,Z53,=Z54/AD54
+server10.18.1.01.2.108,AA53,=AA54/AD54
+server10.18.1.01.2.108,AB53,=AB54/AD54
+server10.18.1.01.2.108,AC53,=AC54/AD54
+server10.18.1.01.2.108,AD53,=SUM(Y53:AC53)
+server10.18.1.01.2.108,AF53,Science 
+server10.18.1.01.2.108,AG53,Commerce 
+server10.18.1.01.2.108,AH53,Arts
+server10.18.1.01.2.108,AJ53,My Leadership 
+server10.18.1.01.2.108,AQ53,"=IF(OR(D46=""W5"",D46=""W6"",D46=""W7""),10,0)"
+server10.18.1.01.2.108,Y54,=((AC39)+(AC37+AA37)/2)/2
+server10.18.1.01.2.108,Z54,=AC39
+server10.18.1.01.2.108,AA54,=(AC39+AC37)/2
+server10.18.1.01.2.108,AB54,=(AC39+AA38)/2
+server10.18.1.01.2.108,AC54,=(AC39+AA39)/2
+server10.18.1.01.2.108,AD54,=SUM(Y54:AC54)
+server10.18.1.01.2.108,AF54,=AF55/AI55
+server10.18.1.01.2.108,AG54,=AG55/AI55
+server10.18.1.01.2.108,AH54,=AH55/AI55
+server10.18.1.01.2.108,AI54,=SUM(AF54:AH54)
+server10.18.1.01.2.108,AJ54,=AJ51+AQ60
+server10.18.1.01.2.108,AK54,=AK51+AL51+AM51
+server10.18.1.01.2.108,AF55,=AQ97
+server10.18.1.01.2.108,AG55,=AQ100
+server10.18.1.01.2.108,AH55,=AQ103
+server10.18.1.01.2.108,AI55,=SUM(AF55:AH55)
+server10.18.1.01.2.108,AJ55,Task 
+server10.18.1.01.2.108,AK55,Relationship
+server10.18.1.01.2.108,AQ55,"=IF(OR(D48=""W5"",D48=""W6"",D48=""W7""),10,0)"
+server10.18.1.01.2.108,Z56,McKanzie 
+server10.18.1.01.2.108,AD56,Holland Theory
+server10.18.1.01.2.108,Z57,Analytic
+server10.18.1.01.2.108,AA57,Introspective 
+server10.18.1.01.2.108,AB57,Interactive
+server10.18.1.01.2.108,AD57,R
+server10.18.1.01.2.108,AE57,I
+server10.18.1.01.2.108,AF57,A
+server10.18.1.01.2.108,AG57,S
+server10.18.1.01.2.108,AH57,E
+server10.18.1.01.2.108,AI57,C
+server10.18.1.01.2.108,AQ57,"=IF(OR(D50=""W5"",D50=""W6"",D50=""W7""),10,0)"
+server10.18.1.01.2.108,Z58,=Z59/AC59
+server10.18.1.01.2.108,AA58,=AA59/AC59
+server10.18.1.01.2.108,AB58,=AB59/AC59
+server10.18.1.01.2.108,AC58,=SUM(Z58:AB58)
+server10.18.1.01.2.108,AD58,=AD59/AJ59
+server10.18.1.01.2.108,AE58,=AE59/AJ59
+server10.18.1.01.2.108,AF58,=AF59/AJ59
+server10.18.1.01.2.108,AG58,=AG59/AJ59
+server10.18.1.01.2.108,AH58,=AH59/AJ59
+server10.18.1.01.2.108,AI58,=AI59/AJ59
+server10.18.1.01.2.108,AJ58,=SUM(AD58:AI58)
+server10.18.1.01.2.108,Z59,=(AC36+AA38+AC39)/3
+server10.18.1.01.2.108,AA59,=(AC35+AA36+AA39)/3
+server10.18.1.01.2.108,AB59,=(AC38+AA35+AA37+AC37)/4
+server10.18.1.01.2.108,AC59,=SUM(Z59:AB59)
+server10.18.1.01.2.108,AD59,=(AC37+AA37+AC36)/3
+server10.18.1.01.2.108,AE59,=(AC36+AC39+AC35)/3
+server10.18.1.01.2.108,AF59,=(AA36+AA39+AA38+AA37+AC37)/5
+server10.18.1.01.2.108,AG59,=(AA35+AC38+AC36)/3
+server10.18.1.01.2.108,AH59,=(AA35+AC38+AA36+AA39)/4
+server10.18.1.01.2.108,AI59,=(AC36+AC38+AC37)/3
+server10.18.1.01.2.108,AJ59,=SUM(AD59:AI59)
+server10.18.1.01.2.108,AQ59,"=IF(OR(D52=""W5"",D52=""W6"",D52=""W7""),10,0)"
+server10.18.1.01.2.108,AQ60,=SUM(AQ41:AQ59)/100
+server10.18.1.01.2.108,AC62,"=IF(AD62>=11%,""*****"",IF(AD62>=10%,""****"",IF(AD62>=9%,""***"",IF(AD62>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD62,=(AH75+AH72+AH74)/3
+server10.18.1.01.2.108,AE62,Doctor 
+server10.18.1.01.2.108,AJ62,Career Graph 
+server10.18.1.01.2.108,AC63,"=IF(AD63>=11%,""*****"",IF(AD63>=10%,""****"",IF(AD63>=9%,""***"",IF(AD63>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD63,=(AH75+AH72)/2
+server10.18.1.01.2.108,AE63,Nutrinionist
+server10.18.1.01.2.108,AG63,Medical 
+server10.18.1.01.2.108,AH63,Engineering
+server10.18.1.01.2.108,AI63,Music
+server10.18.1.01.2.108,AJ63,Life Science
+server10.18.1.01.2.108,AK63,Designing 
+server10.18.1.01.2.108,AL63,Weather & Environment Science
+server10.18.1.01.2.108,AM63,Banking & Finance
+server10.18.1.01.2.108,AN63,Mass & Media Communication
+server10.18.1.01.2.108,AO63,Literature
+server10.18.1.01.2.108,AP63,Mathematics
+server10.18.1.01.2.108,AQ63,Management 
+server10.18.1.01.2.108,AR63,Public & Political Affairs
+server10.18.1.01.2.108,AS63,Psychology
+server10.18.1.01.2.108,AT63,Foreign Language
+server10.18.1.01.2.108,AU63,Sports 
+server10.18.1.01.2.108,AV63,Defense
+server10.18.1.01.2.108,AW63,Entrepreneur
+server10.18.1.01.2.108,AX63,Consultancy Services
+server10.18.1.01.2.108,AY63,Computers
+server10.18.1.01.2.108,AZ63,Lawer
+server10.18.1.01.2.108,BA63,Choreographer
+server10.18.1.01.2.108,BB63,Education
+server10.18.1.01.2.108,AC64,"=IF(AD64>=11%,""*****"",IF(AD64>=10%,""****"",IF(AD64>=9%,""***"",IF(AD64>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD64,=(AH75+AH72+AF73)/3
+server10.18.1.01.2.108,AE64,Medical Officer 
+server10.18.1.01.2.108,AG64,=(AH75+AH72)/2
+server10.18.1.01.2.108,AH64,=(AH72+AF75+AF72+AF73+AH73)/5
+server10.18.1.01.2.108,AI64,=AF74
+server10.18.1.01.2.108,AJ64,=(AH75+AH72)/2
+server10.18.1.01.2.108,AK64,=(AF72+AF75)/2
+server10.18.1.01.2.108,AL64,=(AH75+AH72)/2
+server10.18.1.01.2.108,AM64,=(AH74+AF71+AH72)/3
+server10.18.1.01.2.108,AN64,=(AH74+AF71)/2
+server10.18.1.01.2.108,AO64,=AH74
+server10.18.1.01.2.108,AP64,=AH72
+server10.18.1.01.2.108,AQ64,=(AF71+AH71+AH72+AH74)/4
+server10.18.1.01.2.108,AR64,=(AH74+AF71)/2
+server10.18.1.01.2.108,AS64,=(AF71+AH71+AF74+AH74)/4
+server10.18.1.01.2.108,AT64,=AH74
+server10.18.1.01.2.108,AU64,=(AF73+AF75+AF72+AH73)/4
+server10.18.1.01.2.108,AV64,=(AF73+AH73+AH72)/3
+server10.18.1.01.2.108,AW64,=(AF71+AH71+AH72+AF72)/4
+server10.18.1.01.2.108,AX64,=(AH71+AH74+AH72)/3
+server10.18.1.01.2.108,AY64,=(AH72+AF73)/2
+server10.18.1.01.2.108,AZ64,=(AH72+AH71+AH74+AF71)/4
+server10.18.1.01.2.108,BA64,=(AF74+AF73)/2
+server10.18.1.01.2.108,BB64,=(AH72+AF71+AH74)/3
+server10.18.1.01.2.108,AC65,"=IF(AD65>=11%,""*****"",IF(AD65>=10%,""****"",IF(AD65>=9%,""***"",IF(AD65>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD65,=(AH75+AH72)/2
+server10.18.1.01.2.108,AE65,Chemist
+server10.18.1.01.2.108,AC66,"=IF(AD66>=11%,""*****"",IF(AD66>=10%,""****"",IF(AD66>=9%,""***"",IF(AD66>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD66,=(AH75+AH72+AH73)/3
+server10.18.1.01.2.108,AE66,Chemical Engineering
+server10.18.1.01.2.108,AC67,"=IF(AD67>=11%,""*****"",IF(AD67>=10%,""****"",IF(AD67>=9%,""***"",IF(AD67>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD67,=(AH72+AF75+AF72+AH73)/4
+server10.18.1.01.2.108,AE67,Electronics Engineering
+server10.18.1.01.2.108,AC68,"=IF(AD68>=11%,""*****"",IF(AD68>=10%,""****"",IF(AD68>=9%,""***"",IF(AD68>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD68,=(AH72+AF73+AH73)/3
+server10.18.1.01.2.108,AE68,Electrical Engineering
+server10.18.1.01.2.108,AM68,Dance
+server10.18.1.01.2.108,AC69,"=IF(AD69>=11%,""*****"",IF(AD69>=10%,""****"",IF(AD69>=9%,""***"",IF(AD69>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD69,=(AH72+AF75+AF72+AH75)/4
+server10.18.1.01.2.108,AE69,Aviation Engineering
+server10.18.1.01.2.108,AC70,"=IF(AD70>=11%,""*****"",IF(AD70>=10%,""****"",IF(AD70>=9%,""***"",IF(AD70>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD70,=(AF74+AF71+AH74)/3
+server10.18.1.01.2.108,AE70,Music Teacher 
+server10.18.1.01.2.108,AF70,Right Brain 
+server10.18.1.01.2.108,AH70,Left Brain 
+server10.18.1.01.2.108,AM70,Singing
+server10.18.1.01.2.108,AN70,=(AH74+AF74)/2
+server10.18.1.01.2.108,AC71,"=IF(AD71>=11%,""*****"",IF(AD71>=10%,""****"",IF(AD71>=9%,""***"",IF(AD71>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD71,=(AF74+AF71+AH71+AH74+AH73)/5
+server10.18.1.01.2.108,AE71,Music Director 
+server10.18.1.01.2.108,AF71,=AA35
+server10.18.1.01.2.108,AG71,Inter 
+server10.18.1.01.2.108,AH71,=AC35
+server10.18.1.01.2.108,AI71,Intra
+server10.18.1.01.2.108,AM71,Acting/Drama
+server10.18.1.01.2.108,AN71,=(AF71+AH74)/2
+server10.18.1.01.2.108,AC72,"=IF(AD72>=11%,""*****"",IF(AD72>=10%,""****"",IF(AD72>=9%,""***"",IF(AD72>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD72,=(AF74+AH73)/2
+server10.18.1.01.2.108,AE72,Musical Instrument Artist
+server10.18.1.01.2.108,AF72,=AA36
+server10.18.1.01.2.108,AG72,Imagination 
+server10.18.1.01.2.108,AH72,=AC36
+server10.18.1.01.2.108,AI72,Logic
+server10.18.1.01.2.108,AM72,Swimming
+server10.18.1.01.2.108,AN72,=(AF73+AH75)/2
+server10.18.1.01.2.108,AC73,"=IF(AD73>=11%,""*****"",IF(AD73>=10%,""****"",IF(AD73>=9%,""***"",IF(AD73>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD73,=(AF74+AH74+AH75)/3
+server10.18.1.01.2.108,AE73,Voice Recognizer 
+server10.18.1.01.2.108,AF73,=AA37
+server10.18.1.01.2.108,AG73,Gross Motor
+server10.18.1.01.2.108,AH73,=AC37
+server10.18.1.01.2.108,AI73,Fine Motor
+server10.18.1.01.2.108,AM73,Horse Riding
+server10.18.1.01.2.108,AN73,=(AH75+AF73+AH73)/3
+server10.18.1.01.2.108,AC74,"=IF(AD74>=11%,""*****"",IF(AD74>=10%,""****"",IF(AD74>=9%,""***"",IF(AD74>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD74,=(AF74+AF73+AF75)/3
+server10.18.1.01.2.108,AE74,Dancer
+server10.18.1.01.2.108,AF74,=AA38
+server10.18.1.01.2.108,AG74,Music
+server10.18.1.01.2.108,AH74,=AC38
+server10.18.1.01.2.108,AI74,Language
+server10.18.1.01.2.108,AM74,Chess
+server10.18.1.01.2.108,AN74,=(AH72+AH71)/2
+server10.18.1.01.2.108,AC75,"=IF(AD75>=11%,""*****"",IF(AD75>=10%,""****"",IF(AD75>=9%,""***"",IF(AD75>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD75,=AH75
+server10.18.1.01.2.108,AE75,Biology Teacher 
+server10.18.1.01.2.108,AF75,=AA39
+server10.18.1.01.2.108,AG75,Visual 
+server10.18.1.01.2.108,AH75,=AC39
+server10.18.1.01.2.108,AI75,Nature
+server10.18.1.01.2.108,AM75,Yoga
+server10.18.1.01.2.108,AN75,=(AH75+AH71+AF73)/3
+server10.18.1.01.2.108,AC76,"=IF(AD76>=11%,""*****"",IF(AD76>=10%,""****"",IF(AD76>=9%,""***"",IF(AD76>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD76,=(AH75+AH72+AH71)/3
+server10.18.1.01.2.108,AE76,Biotechnology Researcher
+server10.18.1.01.2.108,AF76,=AA40
+server10.18.1.01.2.108,AG76,RBD 
+server10.18.1.01.2.108,AH76,=AC40
+server10.18.1.01.2.108,AI76,LBD
+server10.18.1.01.2.108,AM76,Foreign Language
+server10.18.1.01.2.108,AN76,=AH74
+server10.18.1.01.2.108,AC77,"=IF(AD77>=11%,""*****"",IF(AD77>=10%,""****"",IF(AD77>=9%,""***"",IF(AD77>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD77,=(AH75+AF71+AH74)/3
+server10.18.1.01.2.108,AE77,Botany Professor
+server10.18.1.01.2.108,AM77,Painting
+server10.18.1.01.2.108,AN77,=(AF72+AF75+AH71)/3
+server10.18.1.01.2.108,AC78,"=IF(AD78>=11%,""*****"",IF(AD78>=10%,""****"",IF(AD78>=9%,""***"",IF(AD78>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD78,=(AF75+AF72+AH73)/3
+server10.18.1.01.2.108,AE78,Fashion Designer 
+server10.18.1.01.2.108,AM78,Cycling
+server10.18.1.01.2.108,AN78,=(AF73+AH73)/2
+server10.18.1.01.2.108,AC79,"=IF(AD79>=11%,""*****"",IF(AD79>=10%,""****"",IF(AD79>=9%,""***"",IF(AD79>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD79,=(AF75+AF72+AH73)/3
+server10.18.1.01.2.108,AE79,Architect
+server10.18.1.01.2.108,AM79,Trekking
+server10.18.1.01.2.108,AN79,=(AH75+AF73)/2
+server10.18.1.01.2.108,AC80,"=IF(AD80>=11%,""*****"",IF(AD80>=10%,""****"",IF(AD80>=9%,""***"",IF(AD80>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD80,=(AF75+AF72)/2
+server10.18.1.01.2.108,AE80,Web Designer 
+server10.18.1.01.2.108,AM80,Outdoor Games
+server10.18.1.01.2.108,AN80,=AF73
+server10.18.1.01.2.108,AC81,"=IF(AD81>=11%,""*****"",IF(AD81>=10%,""****"",IF(AD81>=9%,""***"",IF(AD81>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD81,=(AH72+AF72)/2
+server10.18.1.01.2.108,AE81,Software Designer 
+server10.18.1.01.2.108,AM81,Photography
+server10.18.1.01.2.108,AN81,=(AF72+AF71+AH75)/3
+server10.18.1.01.2.108,AC82,"=IF(AD82>=11%,""*****"",IF(AD82>=10%,""****"",IF(AD82>=9%,""***"",IF(AD82>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD82,=(AH75+AH74)/2
+server10.18.1.01.2.108,AE82,Geography Professor
+server10.18.1.01.2.108,AM82,Musical Instrument
+server10.18.1.01.2.108,AN82,=AD72
+server10.18.1.01.2.108,AC83,"=IF(AD83>=11%,""*****"",IF(AD83>=10%,""****"",IF(AD83>=9%,""***"",IF(AD83>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD83,=(AH75+AH72)/2
+server10.18.1.01.2.108,AE83,Environment Researcher
+server10.18.1.01.2.108,AM83,Debate
+server10.18.1.01.2.108,AN83,=(AH74+AF71)/2
+server10.18.1.01.2.108,AC84,"=IF(AD84>=11%,""*****"",IF(AD84>=10%,""****"",IF(AD84>=9%,""***"",IF(AD84>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD84,=(AH75+AH72)/2
+server10.18.1.01.2.108,AE84,Soil Researcher 
+server10.18.1.01.2.108,AM84,Cookery
+server10.18.1.01.2.108,AN84,=(AH75+AH73)/2
+server10.18.1.01.2.108,AC85,"=IF(AD85>=11%,""*****"",IF(AD85>=10%,""****"",IF(AD85>=9%,""***"",IF(AD85>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD85,=(AH72+AH74+AF71)/3
+server10.18.1.01.2.108,AE85,Chartered Accountant 
+server10.18.1.01.2.108,AM85,Writing/Blogging
+server10.18.1.01.2.108,AN85,=(AH74+AF71)/2
+server10.18.1.01.2.108,AC86,"=IF(AD86>=11%,""*****"",IF(AD86>=10%,""****"",IF(AD86>=9%,""***"",IF(AD86>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD86,=(AH72+AF71+AH74)/3
+server10.18.1.01.2.108,AE86,Mutual Fund/Insurance Agent
+server10.18.1.01.2.108,AM86,Aerobics
+server10.18.1.01.2.108,AN86,=(AF73+AH73)/2
+server10.18.1.01.2.108,AC87,"=IF(AD87>=11%,""*****"",IF(AD87>=10%,""****"",IF(AD87>=9%,""***"",IF(AD87>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD87,=(AH72+AF71+AH74)/3
+server10.18.1.01.2.108,AE87,Investment Banker 
+server10.18.1.01.2.108,AM87,Poetry
+server10.18.1.01.2.108,AN87,=(AH75+AF71+AH74)/3
+server10.18.1.01.2.108,AC88,"=IF(AD88>=11%,""*****"",IF(AD88>=10%,""****"",IF(AD88>=9%,""***"",IF(AD88>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD88,=(AH72+AF71+AH74)/3
+server10.18.1.01.2.108,AE88,Wealth Manager 
+server10.18.1.01.2.108,AM88,Politics
+server10.18.1.01.2.108,AN88,=(AH74+AF71)/2
+server10.18.1.01.2.108,AC89,"=IF(AD89>=11%,""*****"",IF(AD89>=10%,""****"",IF(AD89>=9%,""***"",IF(AD89>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD89,=AH108
+server10.18.1.01.2.108,AE89,Language Expert 
+server10.18.1.01.2.108,AM89,Spritual 
+server10.18.1.01.2.108,AN89,=(AF71+AH75)/2
+server10.18.1.01.2.108,AC90,"=IF(AD90>=11%,""*****"",IF(AD90>=10%,""****"",IF(AD90>=9%,""***"",IF(AD90>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD90,=(AH108+AF105)/2
+server10.18.1.01.2.108,AE90,Anchor/Radio Jockey
+server10.18.1.01.2.108,AM90,Social Activites
+server10.18.1.01.2.108,AN90,=AH75
+server10.18.1.01.2.108,AC91,"=IF(AD91>=11%,""*****"",IF(AD91>=10%,""****"",IF(AD91>=9%,""***"",IF(AD91>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD91,=(AH108+AF106+AH105)/3
+server10.18.1.01.2.108,AE91,Writer/Author
+server10.18.1.01.2.108,AM91,Book Reading
+server10.18.1.01.2.108,AN91,=AH74
+server10.18.1.01.2.108,AC92,"=IF(AD92>=11%,""*****"",IF(AD92>=10%,""****"",IF(AD92>=9%,""***"",IF(AD92>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD92,=(AH108+AH106+AF105)/3
+server10.18.1.01.2.108,AE92,News Editor
+server10.18.1.01.2.108,AC93,"=IF(AD93>=11%,""*****"",IF(AD93>=10%,""****"",IF(AD93>=9%,""***"",IF(AD93>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD93,=(AH108+AF105)/2
+server10.18.1.01.2.108,AE93,Hindi/English Teacher 
+server10.18.1.01.2.108,AC94,"=IF(AD94>=11%,""*****"",IF(AD94>=10%,""****"",IF(AD94>=9%,""***"",IF(AD94>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD94,=(AF105+AH105+AH108)/3
+server10.18.1.01.2.108,AE94,Philospher 
+server10.18.1.01.2.108,AC95,"=IF(AD95>=11%,""*****"",IF(AD95>=10%,""****"",IF(AD95>=9%,""***"",IF(AD95>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD95,=AH106
+server10.18.1.01.2.108,AE95,Mathematician 
+server10.18.1.01.2.108,AM95,Law
+server10.18.1.01.2.108,AN95,=AZ64
+server10.18.1.01.2.108,AC96,"=IF(AD96>=11%,""*****"",IF(AD96>=10%,""****"",IF(AD96>=9%,""***"",IF(AD96>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD96,=(AH109+AH106)/2
+server10.18.1.01.2.108,AE96,Chemical Expert
+server10.18.1.01.2.108,AM96,Journalism
+server10.18.1.01.2.108,AN96,=AN64
+server10.18.1.01.2.108,AC97,"=IF(AD97>=11%,""*****"",IF(AD97>=10%,""****"",IF(AD97>=9%,""***"",IF(AD97>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD97,=(AH106+AH105)/2
+server10.18.1.01.2.108,AE97,Accountant
+server10.18.1.01.2.108,AM97,Commerce
+server10.18.1.01.2.108,AN97,=AM64
+server10.18.1.01.2.108,AP97,Science
+server10.18.1.01.2.108,AQ97,=(AN98+AN100+AN102+AN101+AN103)/5
+server10.18.1.01.2.108,AC98,"=IF(AD98>=11%,""*****"",IF(AD98>=10%,""****"",IF(AD98>=9%,""***"",IF(AD98>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD98,=AH106
+server10.18.1.01.2.108,AE98,Actuary 
+server10.18.1.01.2.108,AM98,Computer
+server10.18.1.01.2.108,AN98,=AY64
+server10.18.1.01.2.108,AC99,"=IF(AD99>=11%,""*****"",IF(AD99>=10%,""****"",IF(AD99>=9%,""***"",IF(AD99>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD99,=AH106
+server10.18.1.01.2.108,AE99,Chartered Accountant
+server10.18.1.01.2.108,AM99,Economics
+server10.18.1.01.2.108,AN99,=AN97
+server10.18.1.01.2.108,AC100,"=IF(AD100>=11%,""*****"",IF(AD100>=10%,""****"",IF(AD100>=9%,""***"",IF(AD100>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD100,=(AF105+AH105+AH108)/3
+server10.18.1.01.2.108,AE100,HR Management 
+server10.18.1.01.2.108,AM100,Mathematics
+server10.18.1.01.2.108,AN100,=AD95
+server10.18.1.01.2.108,AP100,Commerce
+server10.18.1.01.2.108,AQ100,=(AN97+AN99+AN111)/3
+server10.18.1.01.2.108,AC101,"=IF(AD101>=11%,""*****"",IF(AD101>=10%,""****"",IF(AD101>=9%,""***"",IF(AD101>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD101,=(AF105+AH105+AH106+AH108)/4
+server10.18.1.01.2.108,AE101,Business Management 
+server10.18.1.01.2.108,AM101,Physics
+server10.18.1.01.2.108,AN101,=AD157
+server10.18.1.01.2.108,AC102,"=IF(AD102>=11%,""*****"",IF(AD102>=10%,""****"",IF(AD102>=9%,""***"",IF(AD102>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD102,=(AH108+AF109+AH109+AF107)/4
+server10.18.1.01.2.108,AE102,Tourism Management 
+server10.18.1.01.2.108,AM102,Chemisty
+server10.18.1.01.2.108,AN102,=AD66
+server10.18.1.01.2.108,AC103,"=IF(AD103>=11%,""*****"",IF(AD103>=10%,""****"",IF(AD103>=9%,""***"",IF(AD103>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD103,=(AH108+AF105)/2
+server10.18.1.01.2.108,AE103,Politician 
+server10.18.1.01.2.108,AM103,Biology
+server10.18.1.01.2.108,AN103,=AD75
+server10.18.1.01.2.108,AP103,Arts
+server10.18.1.01.2.108,AQ103,=(AN104+AN106+AN108+AN109+AN112)/5
+server10.18.1.01.2.108,AC104,"=IF(AD104>=11%,""*****"",IF(AD104>=10%,""****"",IF(AD104>=9%,""***"",IF(AD104>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD104,=(AH108+AF105+AH109)/3
+server10.18.1.01.2.108,AE104,Lawyer 
+server10.18.1.01.2.108,AF104,Right Brain 
+server10.18.1.01.2.108,AH104,Left Brain 
+server10.18.1.01.2.108,AM104,Geography
+server10.18.1.01.2.108,AN104,=AD82
+server10.18.1.01.2.108,AC105,"=IF(AD105>=11%,""*****"",IF(AD105>=10%,""****"",IF(AD105>=9%,""***"",IF(AD105>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD105,=(AH108+AF108+AH106+AH109)/4
+server10.18.1.01.2.108,AE105,Judge
+server10.18.1.01.2.108,AF105,=AA35
+server10.18.1.01.2.108,AG105,Inter 
+server10.18.1.01.2.108,AH105,=AC35
+server10.18.1.01.2.108,AI105,Intra
+server10.18.1.01.2.108,AM105,Management
+server10.18.1.01.2.108,AN105,=AQ64
+server10.18.1.01.2.108,AC106,"=IF(AD106>=11%,""*****"",IF(AD106>=10%,""****"",IF(AD106>=9%,""***"",IF(AD106>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD106,=(AF105+AH108)/2
+server10.18.1.01.2.108,AE106,Public Relation Officer 
+server10.18.1.01.2.108,AF106,=AA36
+server10.18.1.01.2.108,AG106,Imagination 
+server10.18.1.01.2.108,AH106,=AC36
+server10.18.1.01.2.108,AI106,Logic
+server10.18.1.01.2.108,AM106,History
+server10.18.1.01.2.108,AN106,=AD144
+server10.18.1.01.2.108,AC107,"=IF(AD107>=11%,""*****"",IF(AD107>=10%,""****"",IF(AD107>=9%,""***"",IF(AD107>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD107,=(AF105+AH108)/2
+server10.18.1.01.2.108,AE107,Psychologist 
+server10.18.1.01.2.108,AF107,=AA37
+server10.18.1.01.2.108,AG107,Gross Motor
+server10.18.1.01.2.108,AH107,=AC37
+server10.18.1.01.2.108,AI107,Fine Motor
+server10.18.1.01.2.108,AM107,English
+server10.18.1.01.2.108,AN107,=AD112
+server10.18.1.01.2.108,AC108,"=IF(AD108>=11%,""*****"",IF(AD108>=10%,""****"",IF(AD108>=9%,""***"",IF(AD108>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD108,=(AF105+AH105+AH108+AF108)/4
+server10.18.1.01.2.108,AE108,Career Counselor 
+server10.18.1.01.2.108,AF108,=AA38
+server10.18.1.01.2.108,AG108,Music
+server10.18.1.01.2.108,AH108,=AC38
+server10.18.1.01.2.108,AI108,Language
+server10.18.1.01.2.108,AM108,Civics
+server10.18.1.01.2.108,AN108,=AD103
+server10.18.1.01.2.108,AC109,"=IF(AD109>=11%,""*****"",IF(AD109>=10%,""****"",IF(AD109>=9%,""***"",IF(AD109>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD109,=(AF108+AF105+AH108)/3
+server10.18.1.01.2.108,AE109,Mediator 
+server10.18.1.01.2.108,AF109,=AA39
+server10.18.1.01.2.108,AG109,Visual 
+server10.18.1.01.2.108,AH109,=AC39
+server10.18.1.01.2.108,AI109,Nature
+server10.18.1.01.2.108,AM109,Humanities
+server10.18.1.01.2.108,AN109,=AD107
+server10.18.1.01.2.108,AC110,"=IF(AD110>=11%,""*****"",IF(AD110>=10%,""****"",IF(AD110>=9%,""***"",IF(AD110>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD110,=(AH108+AF105)/2
+server10.18.1.01.2.108,AE110,Translator 
+server10.18.1.01.2.108,AF110,=AA40
+server10.18.1.01.2.108,AG110,RBD 
+server10.18.1.01.2.108,AH110,=AC40
+server10.18.1.01.2.108,AI110,LBD
+server10.18.1.01.2.108,AM110,Foreign Language
+server10.18.1.01.2.108,AN110,=AH108
+server10.18.1.01.2.108,AC111,"=IF(AD111>=11%,""*****"",IF(AD111>=10%,""****"",IF(AD111>=9%,""***"",IF(AD111>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD111,=(AH108+AF108+AF105)/3
+server10.18.1.01.2.108,AE111,Interpretor
+server10.18.1.01.2.108,AM111,Accounting
+server10.18.1.01.2.108,AN111,=AD85
+server10.18.1.01.2.108,AC112,"=IF(AD112>=11%,""*****"",IF(AD112>=10%,""****"",IF(AD112>=9%,""***"",IF(AD112>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD112,=(AH108+AF109+AH109)/3
+server10.18.1.01.2.108,AE112,News Reader 
+server10.18.1.01.2.108,AM112,Visual Arts
+server10.18.1.01.2.108,AN112,=AD80
+server10.18.1.01.2.108,AC113,"=IF(AD113>=11%,""*****"",IF(AD113>=10%,""****"",IF(AD113>=9%,""***"",IF(AD113>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD113,=(AH108+AF107+AF105)/3
+server10.18.1.01.2.108,AE113,Trainer 
+server10.18.1.01.2.108,AC114,"=IF(AD114>=11%,""*****"",IF(AD114>=10%,""****"",IF(AD114>=9%,""***"",IF(AD114>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD114,=(AH108+AH109)/2
+server10.18.1.01.2.108,AE114,Language Researcher 
+server10.18.1.01.2.108,AC115,"=IF(AD115>=11%,""*****"",IF(AD115>=10%,""****"",IF(AD115>=9%,""***"",IF(AD115>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD115,=(AF107+AF105+AF106)/3
+server10.18.1.01.2.108,AE115,Cricket 
+server10.18.1.01.2.108,AC116,"=IF(AD116>=11%,""*****"",IF(AD116>=10%,""****"",IF(AD116>=9%,""***"",IF(AD116>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD116,=(AF107+AH107+AF109)/3
+server10.18.1.01.2.108,AE116,Tennis 
+server10.18.1.01.2.108,AC117,"=IF(AD117>=11%,""*****"",IF(AD117>=10%,""****"",IF(AD117>=9%,""***"",IF(AD117>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD117,=(AH107+AF109+AF106+AH106)/4
+server10.18.1.01.2.108,AE117,Snooker 
+server10.18.1.01.2.108,AC118,"=IF(AD118>=11%,""*****"",IF(AD118>=10%,""****"",IF(AD118>=9%,""***"",IF(AD118>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD118,=(AH105+AH109+AF107)/3
+server10.18.1.01.2.108,AE118,Army 
+server10.18.1.01.2.108,AC119,"=IF(AD119>=11%,""*****"",IF(AD119>=10%,""****"",IF(AD119>=9%,""***"",IF(AD119>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD119,=(AF107+AH106+AH108+AF105)/4
+server10.18.1.01.2.108,AE119,Police 
+server10.18.1.01.2.108,AC120,"=IF(AD120>=11%,""*****"",IF(AD120>=10%,""****"",IF(AD120>=9%,""***"",IF(AD120>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD120,=(AF107+AF109+AH106)/3
+server10.18.1.01.2.108,AE120,Fire Brigade Officer 
+server10.18.1.01.2.108,AC121,"=IF(AD121>=11%,""*****"",IF(AD121>=10%,""****"",IF(AD121>=9%,""***"",IF(AD121>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD121,=(AF107+AF105+AH105+AH108)/4
+server10.18.1.01.2.108,AE121,National Disaster Management System
+server10.18.1.01.2.108,AC122,"=IF(AD122>=11%,""*****"",IF(AD122>=10%,""****"",IF(AD122>=9%,""***"",IF(AD122>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD122,=(AF107+AH107+AF109)/3
+server10.18.1.01.2.108,AE122,Athelete
+server10.18.1.01.2.108,AC123,"=IF(AD123>=11%,""*****"",IF(AD123>=10%,""****"",IF(AD123>=9%,""***"",IF(AD123>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD123,=(AH109+AH106)/2
+server10.18.1.01.2.108,AE123,Pharmacist 
+server10.18.1.01.2.108,AC124,"=IF(AD124>=11%,""*****"",IF(AD124>=10%,""****"",IF(AD124>=9%,""***"",IF(AD124>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD124,=(AH109+AH106+AF107)/3
+server10.18.1.01.2.108,AE124,Drug Officer 
+server10.18.1.01.2.108,AC125,"=IF(AD125>=11%,""*****"",IF(AD125>=10%,""****"",IF(AD125>=9%,""***"",IF(AD125>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD125,=(AH109+AH107+AH106)/3
+server10.18.1.01.2.108,AE125,Surgeon
+server10.18.1.01.2.108,AC126,"=IF(AD126>=11%,""*****"",IF(AD126>=10%,""****"",IF(AD126>=9%,""***"",IF(AD126>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD126,=(AH109+AH106)/2
+server10.18.1.01.2.108,AE126,Food Inspector
+server10.18.1.01.2.108,AC127,"=IF(AD127>=11%,""*****"",IF(AD127>=10%,""****"",IF(AD127>=9%,""***"",IF(AD127>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD127,=(AF107+AH106+AF109)/3
+server10.18.1.01.2.108,AE127,Mechanical Engineering 
+server10.18.1.01.2.108,AC128,"=IF(AD128>=11%,""*****"",IF(AD128>=10%,""****"",IF(AD128>=9%,""***"",IF(AD128>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD128,=(AH106+AH109+AH108)/3
+server10.18.1.01.2.108,AE128,Computer Engineering 
+server10.18.1.01.2.108,AC129,"=IF(AD129>=11%,""*****"",IF(AD129>=10%,""****"",IF(AD129>=9%,""***"",IF(AD129>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD129,=(AF150+AH154+AH150)/3
+server10.18.1.01.2.108,AE129,Production Engineering
+server10.18.1.01.2.108,AC130,"=IF(AD130>=11%,""*****"",IF(AD130>=10%,""****"",IF(AD130>=9%,""***"",IF(AD130>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD130,=(AF153+AH151)/2
+server10.18.1.01.2.108,AE130,Sound Engineering
+server10.18.1.01.2.108,AC131,"=IF(AD131>=11%,""*****"",IF(AD131>=10%,""****"",IF(AD131>=9%,""***"",IF(AD131>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD131,=(AF153+AF151)/2
+server10.18.1.01.2.108,AE131,Music Composer
+server10.18.1.01.2.108,AC132,"=IF(AD132>=11%,""*****"",IF(AD132>=10%,""****"",IF(AD132>=9%,""***"",IF(AD132>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD132,=(AF153+AH153)/2
+server10.18.1.01.2.108,AE132,Singer
+server10.18.1.01.2.108,AC133,"=IF(AD133>=11%,""*****"",IF(AD133>=10%,""****"",IF(AD133>=9%,""***"",IF(AD133>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD133,=(AF153+AH152)/2
+server10.18.1.01.2.108,AE133,Piano Artist
+server10.18.1.01.2.108,AC134,"=IF(AD134>=11%,""*****"",IF(AD134>=10%,""****"",IF(AD134>=9%,""***"",IF(AD134>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD134,=(AF153+AH152)/2
+server10.18.1.01.2.108,AE134,Guitar Artist
+server10.18.1.01.2.108,AC135,"=IF(AD135>=11%,""*****"",IF(AD135>=10%,""****"",IF(AD135>=9%,""***"",IF(AD135>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD135,=(AF153+AF152+AH154+AF154)/4
+server10.18.1.01.2.108,AE135,Choreographer
+server10.18.1.01.2.108,AC136,"=IF(AD136>=11%,""*****"",IF(AD136>=10%,""****"",IF(AD136>=9%,""***"",IF(AD136>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD136,=(AH154+AH151+AH152)/3
+server10.18.1.01.2.108,AE136,Pathology Reseacher
+server10.18.1.01.2.108,AC137,"=IF(AD137>=11%,""*****"",IF(AD137>=10%,""****"",IF(AD137>=9%,""***"",IF(AD137>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD137,=(AH154+AH152+AH151)/3
+server10.18.1.01.2.108,AE137,Vaternary Doctor 
+server10.18.1.01.2.108,AC138,"=IF(AD138>=11%,""*****"",IF(AD138>=10%,""****"",IF(AD138>=9%,""***"",IF(AD138>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD138,=(AH154+AH151)/2
+server10.18.1.01.2.108,AE138,Animal & Plant Researcher
+server10.18.1.01.2.108,AC139,"=IF(AD139>=11%,""*****"",IF(AD139>=10%,""****"",IF(AD139>=9%,""***"",IF(AD139>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD139,=(AF154+AF151+AH151)/3
+server10.18.1.01.2.108,AE139,Map Designer 
+server10.18.1.01.2.108,AC140,"=IF(AD140>=11%,""*****"",IF(AD140>=10%,""****"",IF(AD140>=9%,""***"",IF(AD140>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD140,=(AF151+AF154+AH151)/3
+server10.18.1.01.2.108,AE140,Interior Designer 
+server10.18.1.01.2.108,AC141,"=IF(AD141>=11%,""*****"",IF(AD141>=10%,""****"",IF(AD141>=9%,""***"",IF(AD141>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD141,=(AF154+AF151+AH152)/3
+server10.18.1.01.2.108,AE141,Car/Bike Designer 
+server10.18.1.01.2.108,AC142,"=IF(AD142>=11%,""*****"",IF(AD142>=10%,""****"",IF(AD142>=9%,""***"",IF(AD142>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD142,=(AF151+AF154+AF152)/3
+server10.18.1.01.2.108,AE142,Wedding Planner 
+server10.18.1.01.2.108,AC143,"=IF(AD143>=11%,""*****"",IF(AD143>=10%,""****"",IF(AD143>=9%,""***"",IF(AD143>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD143,=(AH154+AH151)/2
+server10.18.1.01.2.108,AE143,Geo-science 
+server10.18.1.01.2.108,AC144,"=IF(AD144>=11%,""*****"",IF(AD144>=10%,""****"",IF(AD144>=9%,""***"",IF(AD144>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD144,=(AH154+AH152)/2
+server10.18.1.01.2.108,AE144,Archeology
+server10.18.1.01.2.108,AC145,"=IF(AD145>=11%,""*****"",IF(AD145>=10%,""****"",IF(AD145>=9%,""***"",IF(AD145>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD145,=(AH154+AH151)/2
+server10.18.1.01.2.108,AE145,Water Harveter
+server10.18.1.01.2.108,AC146,"=IF(AD146>=11%,""*****"",IF(AD146>=10%,""****"",IF(AD146>=9%,""***"",IF(AD146>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD146,=(AH154+AF152)/2
+server10.18.1.01.2.108,AE146,Forest Officer 
+server10.18.1.01.2.108,AC147,"=IF(AD147>=11%,""*****"",IF(AD147>=10%,""****"",IF(AD147>=9%,""***"",IF(AD147>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD147,=AH151
+server10.18.1.01.2.108,AE147,Financial Officer 
+server10.18.1.01.2.108,AC148,"=IF(AD148>=11%,""*****"",IF(AD148>=10%,""****"",IF(AD148>=9%,""***"",IF(AD148>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD148,=(AH151+AF150+AH153)/3
+server10.18.1.01.2.108,AE148,Tax Consultant
+server10.18.1.01.2.108,AC149,"=IF(AD149>=11%,""*****"",IF(AD149>=10%,""****"",IF(AD149>=9%,""***"",IF(AD149>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD149,=(AH151+AH154)/2
+server10.18.1.01.2.108,AE149,Equity Reseacher 
+server10.18.1.01.2.108,AF149,Right Brain 
+server10.18.1.01.2.108,AH149,Left Brain 
+server10.18.1.01.2.108,AC150,"=IF(AD150>=11%,""*****"",IF(AD150>=10%,""****"",IF(AD150>=9%,""***"",IF(AD150>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD150,=(AH151+AF150+AH153)/3
+server10.18.1.01.2.108,AE150,Bank Teller 
+server10.18.1.01.2.108,AF150,=AA35
+server10.18.1.01.2.108,AG150,Inter 
+server10.18.1.01.2.108,AH150,=AC35
+server10.18.1.01.2.108,AI150,Intra
+server10.18.1.01.2.108,AC151,"=IF(AD151>=11%,""*****"",IF(AD151>=10%,""****"",IF(AD151>=9%,""***"",IF(AD151>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD151,=AD112
+server10.18.1.01.2.108,AE151,News Reader 
+server10.18.1.01.2.108,AF151,=AA36
+server10.18.1.01.2.108,AG151,Imagination 
+server10.18.1.01.2.108,AH151,=AC36
+server10.18.1.01.2.108,AI151,Logic
+server10.18.1.01.2.108,AC152,"=IF(AD152>=11%,""*****"",IF(AD152>=10%,""****"",IF(AD152>=9%,""***"",IF(AD152>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD152,=(AF151+AH153)/2
+server10.18.1.01.2.108,AE152,Poet 
+server10.18.1.01.2.108,AF152,=AA37
+server10.18.1.01.2.108,AG152,Gross Motor
+server10.18.1.01.2.108,AH152,=AC37
+server10.18.1.01.2.108,AI152,Fine Motor
+server10.18.1.01.2.108,AC153,"=IF(AD153>=11%,""*****"",IF(AD153>=10%,""****"",IF(AD153>=9%,""***"",IF(AD153>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD153,=(AH153+AH151+AF152+AF150)/4
+server10.18.1.01.2.108,AE153,Journalist 
+server10.18.1.01.2.108,AF153,=AA38
+server10.18.1.01.2.108,AG153,Music
+server10.18.1.01.2.108,AH153,=AC38
+server10.18.1.01.2.108,AI153,Language
+server10.18.1.01.2.108,AC154,"=IF(AD154>=11%,""*****"",IF(AD154>=10%,""****"",IF(AD154>=9%,""***"",IF(AD154>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD154,=(AF150+AH153)/2
+server10.18.1.01.2.108,AE154,Public Relation Officer 
+server10.18.1.01.2.108,AF154,=AA39
+server10.18.1.01.2.108,AG154,Visual 
+server10.18.1.01.2.108,AH154,=AC39
+server10.18.1.01.2.108,AI154,Nature
+server10.18.1.01.2.108,AC155,"=IF(AD155>=11%,""*****"",IF(AD155>=10%,""****"",IF(AD155>=9%,""***"",IF(AD155>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD155,=AD152
+server10.18.1.01.2.108,AE155,Poet 
+server10.18.1.01.2.108,AF155,=AA40
+server10.18.1.01.2.108,AG155,RBD 
+server10.18.1.01.2.108,AH155,=AC40
+server10.18.1.01.2.108,AI155,LBD
+server10.18.1.01.2.108,AC156,"=IF(AD156>=11%,""*****"",IF(AD156>=10%,""****"",IF(AD156>=9%,""***"",IF(AD156>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD156,=(AH151+AH153+AH154)/3
+server10.18.1.01.2.108,AE156,Grammar Expert
+server10.18.1.01.2.108,AC157,"=IF(AD157>=11%,""*****"",IF(AD157>=10%,""****"",IF(AD157>=9%,""***"",IF(AD157>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD157,=(AH154+AH151)/2
+server10.18.1.01.2.108,AE157,Physicist 
+server10.18.1.01.2.108,AC158,"=IF(AD158>=11%,""*****"",IF(AD158>=10%,""****"",IF(AD158>=9%,""***"",IF(AD158>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD158,=(AH151+AH153)/2
+server10.18.1.01.2.108,AE158,Business Analyst
+server10.18.1.01.2.108,AC159,"=IF(AD159>=11%,""*****"",IF(AD159>=10%,""****"",IF(AD159>=9%,""***"",IF(AD159>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD159,=(AH151+AH154)/2
+server10.18.1.01.2.108,AE159,Statistician
+server10.18.1.01.2.108,AC160,"=IF(AD160>=11%,""*****"",IF(AD160>=10%,""****"",IF(AD160>=9%,""***"",IF(AD160>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD160,=AH151
+server10.18.1.01.2.108,AE160,Economist 
+server10.18.1.01.2.108,AC161,"=IF(AD161>=11%,""*****"",IF(AD161>=10%,""****"",IF(AD161>=9%,""***"",IF(AD161>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD161,=(AH151+AF150+AH153)/3
+server10.18.1.01.2.108,AE161,Company Secretary
+server10.18.1.01.2.108,AC162,"=IF(AD162>=11%,""*****"",IF(AD162>=10%,""****"",IF(AD162>=9%,""***"",IF(AD162>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD162,=(AF154+AF151+AH151+AH154)/4
+server10.18.1.01.2.108,AE162,Marketing Management 
+server10.18.1.01.2.108,AC163,"=IF(AD163>=11%,""*****"",IF(AD163>=10%,""****"",IF(AD163>=9%,""***"",IF(AD163>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD163,=(AF150+AH151+AF152)/3
+server10.18.1.01.2.108,AE163,Production Management 
+server10.18.1.01.2.108,AC164,"=IF(AD164>=11%,""*****"",IF(AD164>=10%,""****"",IF(AD164>=9%,""***"",IF(AD164>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD164,=(AF150+AH150+AH153)/3
+server10.18.1.01.2.108,AE164,Sales Management 
+server10.18.1.01.2.108,AC165,"=IF(AD165>=11%,""*****"",IF(AD165>=10%,""****"",IF(AD165>=9%,""***"",IF(AD165>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD165,=(AH151+AH153)/2
+server10.18.1.01.2.108,AE165,IAS/IPS Officer 
+server10.18.1.01.2.108,AC166,"=IF(AD166>=11%,""*****"",IF(AD166>=10%,""****"",IF(AD166>=9%,""***"",IF(AD166>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD166,=(AH153+AH151+AF150)/3
+server10.18.1.01.2.108,AE166,Teacher/Professor
+server10.18.1.01.2.108,AC167,"=IF(AD167>=11%,""*****"",IF(AD167>=10%,""****"",IF(AD167>=9%,""***"",IF(AD167>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD167,=(AF150+AH153+AH150)/3
+server10.18.1.01.2.108,AE167,Administrator 
+server10.18.1.01.2.108,AC168,"=IF(AD168>=11%,""*****"",IF(AD168>=10%,""****"",IF(AD168>=9%,""***"",IF(AD168>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD168,=(AF150+AH150+AF153+AH153+AH151)/5
+server10.18.1.01.2.108,AE168,Counselor
+server10.18.1.01.2.108,AC169,"=IF(AD169>=11%,""*****"",IF(AD169>=10%,""****"",IF(AD169>=9%,""***"",IF(AD169>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD169,=AD168
+server10.18.1.01.2.108,AE169,Marriage Counselor
+server10.18.1.01.2.108,AC170,"=IF(AD170>=11%,""*****"",IF(AD170>=10%,""****"",IF(AD170>=9%,""***"",IF(AD170>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD170,=AD169
+server10.18.1.01.2.108,AE170,Parenting Counselor
+server10.18.1.01.2.108,AC171,"=IF(AD171>=11%,""*****"",IF(AD171>=10%,""****"",IF(AD171>=9%,""***"",IF(AD171>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD171,=(AF173+AH173+AH176)/3
+server10.18.1.01.2.108,AE171,Spritual Leader 
+server10.18.1.01.2.108,AC172,"=IF(AD172>=11%,""*****"",IF(AD172>=10%,""****"",IF(AD172>=9%,""***"",IF(AD172>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD172,=(AH176+AF173)/2
+server10.18.1.01.2.108,AE172,Language Teacher 
+server10.18.1.01.2.108,AF172,Right Brain 
+server10.18.1.01.2.108,AH172,Left Brain 
+server10.18.1.01.2.108,AC173,"=IF(AD173>=11%,""*****"",IF(AD173>=10%,""****"",IF(AD173>=9%,""***"",IF(AD173>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD173,=(AH174+AH176)/2
+server10.18.1.01.2.108,AE173,Grammar Expert 
+server10.18.1.01.2.108,AF173,=AA35
+server10.18.1.01.2.108,AG173,Inter 
+server10.18.1.01.2.108,AH173,=AC35
+server10.18.1.01.2.108,AI173,Intra
+server10.18.1.01.2.108,AC174,"=IF(AD174>=11%,""*****"",IF(AD174>=10%,""****"",IF(AD174>=9%,""***"",IF(AD174>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD174,=(AF173+AH176)/2
+server10.18.1.01.2.108,AE174,Anchor 
+server10.18.1.01.2.108,AF174,=AA36
+server10.18.1.01.2.108,AG174,Imagination 
+server10.18.1.01.2.108,AH174,=AC36
+server10.18.1.01.2.108,AI174,Logic
+server10.18.1.01.2.108,AC175,"=IF(AD175>=11%,""*****"",IF(AD175>=10%,""****"",IF(AD175>=9%,""***"",IF(AD175>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD175,=(AH176+AH173+AF173)/3
+server10.18.1.01.2.108,AE175,Motivational Speaker 
+server10.18.1.01.2.108,AF175,=AA37
+server10.18.1.01.2.108,AG175,Gross Motor
+server10.18.1.01.2.108,AH175,=AC37
+server10.18.1.01.2.108,AI175,Fine Motor
+server10.18.1.01.2.108,AC176,"=IF(AD176>=11%,""*****"",IF(AD176>=10%,""****"",IF(AD176>=9%,""***"",IF(AD176>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD176,=(AF173+AH176)/4
+server10.18.1.01.2.108,AE176,Speech Therapist
+server10.18.1.01.2.108,AF176,=AA38
+server10.18.1.01.2.108,AG176,Music
+server10.18.1.01.2.108,AH176,=AC38
+server10.18.1.01.2.108,AI176,Language
+server10.18.1.01.2.108,AC177,"=IF(AD177>=11%,""*****"",IF(AD177>=10%,""****"",IF(AD177>=9%,""***"",IF(AD177>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD177,=(AF175+AF177+AF174+AH174)/4
+server10.18.1.01.2.108,AE177,Football 
+server10.18.1.01.2.108,AF177,=AA39
+server10.18.1.01.2.108,AG177,Visual 
+server10.18.1.01.2.108,AH177,=AC39
+server10.18.1.01.2.108,AI177,Nature
+server10.18.1.01.2.108,AC178,"=IF(AD178>=11%,""*****"",IF(AD178>=10%,""****"",IF(AD178>=9%,""***"",IF(AD178>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD178,=AN72
+server10.18.1.01.2.108,AE178,Swimming 
+server10.18.1.01.2.108,AF178,=AA40
+server10.18.1.01.2.108,AG178,RBD 
+server10.18.1.01.2.108,AH178,=AC40
+server10.18.1.01.2.108,AI178,LBD
+server10.18.1.01.2.108,AC179,"=IF(AD179>=11%,""*****"",IF(AD179>=10%,""****"",IF(AD179>=9%,""***"",IF(AD179>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD179,=(AF174+AH175+AH174)/3
+server10.18.1.01.2.108,AE179,Carom
+server10.18.1.01.2.108,AC180,"=IF(AD180>=11%,""*****"",IF(AD180>=10%,""****"",IF(AD180>=9%,""***"",IF(AD180>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD180,=(AF175+AF174+AF177+AH174)/4
+server10.18.1.01.2.108,AE180,Air Force 
+server10.18.1.01.2.108,AC181,"=IF(AD181>=11%,""*****"",IF(AD181>=10%,""****"",IF(AD181>=9%,""***"",IF(AD181>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD181,=(AF175+AH174)/2
+server10.18.1.01.2.108,AE181,CRPF
+server10.18.1.01.2.108,AC182,"=IF(AD182>=11%,""*****"",IF(AD182>=10%,""****"",IF(AD182>=9%,""***"",IF(AD182>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD182,=(AF175+AH174)/2
+server10.18.1.01.2.108,AE182,Navy
+server10.18.1.01.2.108,AC183,"=IF(AD183>=11%,""*****"",IF(AD183>=10%,""****"",IF(AD183>=9%,""***"",IF(AD183>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD183,=(AF175+AH175+AF173+AH176)/4
+server10.18.1.01.2.108,AE183,Nurse 
+server10.18.1.01.2.108,AC184,"=IF(AD184>=11%,""*****"",IF(AD184>=10%,""****"",IF(AD184>=9%,""***"",IF(AD184>=8%,""**"",""*""))))"
+server10.18.1.01.2.108,AD184,=(AH177+AH175)/2
+server10.18.1.01.2.108,AE184,Shooter
+server10.18.1.01.2.108,AJ186,Inter 
+server10.18.1.01.2.108,AK186,Visual
+server10.18.1.01.2.108,AL186,Kinesthetic
+server10.18.1.01.2.108,AM186,Musical
+server10.18.1.01.2.108,AN186,Intra
+server10.18.1.01.2.108,AO186,Logical 
+server10.18.1.01.2.108,AP186,Language
+server10.18.1.01.2.108,AQ186,Naturalist
+server10.18.1.01.2.108,AJ187,=AD33
+server10.18.1.01.2.108,AK187,=AE33
+server10.18.1.01.2.108,AL187,=AF33
+server10.18.1.01.2.108,AM187,=AG33
+server10.18.1.01.2.108,AN187,=AH33
+server10.18.1.01.2.108,AO187,=AI33
+server10.18.1.01.2.108,AP187,=AJ33
+server10.18.1.01.2.108,AQ187,=AK33
+server10.18.1.01.2.108,AI189,MI
+server10.18.1.01.2.108,AJ189,%
+server10.18.1.01.2.108,AI190,Inter 
+server10.18.1.01.2.108,AJ190,=$AD$33
+server10.18.1.01.2.108,AK190,"=RANK(AJ190,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI191,Logical 
+server10.18.1.01.2.108,AJ191,=$AI$33
+server10.18.1.01.2.108,AK191,"=RANK(AJ191,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI192,Language
+server10.18.1.01.2.108,AJ192,=$AJ$33
+server10.18.1.01.2.108,AK192,"=RANK(AJ192,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI193,Naturalist
+server10.18.1.01.2.108,AJ193,=$AK$33
+server10.18.1.01.2.108,AK193,"=RANK(AJ193,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI194,Intra
+server10.18.1.01.2.108,AJ194,=$AH$33
+server10.18.1.01.2.108,AK194,"=RANK(AJ194,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI195,Visual
+server10.18.1.01.2.108,AJ195,=$AE$33
+server10.18.1.01.2.108,AK195,"=RANK(AJ195,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI196,Musical
+server10.18.1.01.2.108,AJ196,=$AG$33
+server10.18.1.01.2.108,AK196,"=RANK(AJ196,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AI197,Kinesthetic
+server10.18.1.01.2.108,AJ197,=$AF$33
+server10.18.1.01.2.108,AK197,"=RANK(AJ197,AJ$190:AJ$197)"
+server10.18.1.01.2.108,AJ204,Female
+server10.18.1.01.2.108,AK204,Male
+server10.18.1.01.2.108,AC205,Female
+server10.18.1.01.2.108,AD205,Male
+server10.18.1.01.2.108,AF205,Inter 
+server10.18.1.01.2.108,AJ205,1.4
+server10.18.1.01.2.108,AK205,1.3099999999999998
+server10.18.1.01.2.108,AM205,Music 
+server10.18.1.01.2.108,AC206,1.3800000000000003
+server10.18.1.01.2.108,AD206,1.3750000000000004
+server10.18.1.01.2.108,AJ206,1.39
+server10.18.1.01.2.108,AK206,1.3199999999999998
+server10.18.1.01.2.108,AM206,Languistic 
+server10.18.1.01.2.108,AO206,Slab
+server10.18.1.01.2.108,AP206,0.01
+server10.18.1.01.2.108,AJ207,1.38
+server10.18.1.01.2.108,AK207,1.3299999999999998
+server10.18.1.01.2.108,AM207,Visual 
+server10.18.1.01.2.108,AJ208,1.3699999999999999
+server10.18.1.01.2.108,AK208,1.3399999999999999
+server10.18.1.01.2.108,AM208,Fine Motors
+server10.18.1.01.2.108,AC209,1.3750000000000004
+server10.18.1.01.2.108,AD209,1.3800000000000003
+server10.18.1.01.2.108,AF209,Imagination 
+server10.18.1.01.2.108,AJ209,1.3599999999999999
+server10.18.1.01.2.108,AK209,1.3499999999999999
+server10.18.1.01.2.108,AM209,Inter 
+server10.18.1.01.2.108,AJ210,1.3499999999999999
+server10.18.1.01.2.108,AK210,1.3599999999999999
+server10.18.1.01.2.108,AM210,Imagination 
+server10.18.1.01.2.108,AJ211,1.3399999999999999
+server10.18.1.01.2.108,AK211,1.3699999999999999
+server10.18.1.01.2.108,AM211,Naturalist
+server10.18.1.01.2.108,AC212,1.3650000000000007
+server10.18.1.01.2.108,AD212,1.39
+server10.18.1.01.2.108,AF212,Gross Motors
+server10.18.1.01.2.108,AJ212,1.3299999999999998
+server10.18.1.01.2.108,AK212,1.38
+server10.18.1.01.2.108,AM212,Gross Motors
+server10.18.1.01.2.108,AJ213,1.3199999999999998
+server10.18.1.01.2.108,AK213,1.39
+server10.18.1.01.2.108,AM213,Intra 
+server10.18.1.01.2.108,AJ214,1.3099999999999998
+server10.18.1.01.2.108,AK214,1.4
+server10.18.1.01.2.108,AM214,Logic 
+server10.18.1.01.2.108,AC215,1.4
+server10.18.1.01.2.108,AD215,1.3550000000000009
+server10.18.1.01.2.108,AF215,Music 
+server10.18.1.01.2.108,AC218,1.395
+server10.18.1.01.2.108,AD218,1.3650000000000007
+server10.18.1.01.2.108,AF218,Visual 
+server10.18.1.01.2.108,AC221,1.3600000000000008
+server10.18.1.01.2.108,AD221,1.395
+server10.18.1.01.2.108,AF221,Intra 
+server10.18.1.01.2.108,AC224,1.3550000000000009
+server10.18.1.01.2.108,AD224,1.4
+server10.18.1.01.2.108,AF224,Logic 
+server10.18.1.01.2.108,AC227,1.385
+server10.18.1.01.2.108,AD227,1.3700000000000006
+server10.18.1.01.2.108,AF227,Fine Motors
+server10.18.1.01.2.108,AC230,1.39
+server10.18.1.01.2.108,AD230,1.3600000000000008
+server10.18.1.01.2.108,AF230,Languistic 
+server10.18.1.01.2.108,AC233,1.3700000000000006
+server10.18.1.01.2.108,AD233,1.385
+server10.18.1.01.2.108,AF233,Naturalist
+TextInput,D1,ANALYSIS NO. 
+TextInput,E1,=[2]Name!$B$2
+TextInput,G1,Counsellor Details
+TextInput,D2,CLIENT CODE
+TextInput,E2,=[2]Name!$E$2
+TextInput,G2,Name:
+TextInput,I2,Mr Anil Sinha
+TextInput,D3,NAME
+TextInput,E3,=[2]Name!$B$3
+TextInput,G3,Center Name
+TextInput,I3,Arch Point Wellness
+TextInput,D4,FATHER / HUSBAND'S NAME
+TextInput,E4,=[2]Name!$B$6
+TextInput,G4,Address:
+TextInput,I4,Jaipur 
+TextInput,L4,0.0
+TextInput,D5,Mother's Name
+TextInput,E5,=[2]Name!$B$7
+TextInput,G5,Address:
+TextInput,I5,Rajasthan
+TextInput,L5,2019-06-02 00:00:00
+TextInput,D6,Date Of Birth
+TextInput,E6,=[2]Name!$B$4
+TextInput,D7,MOBILE NO
+TextInput,E7,=[2]Name!$B$9
+TextInput,D8,EMAIL ID
+TextInput,E8,=[2]Name!$B$10
+TextInput,D9,ADDRESS
+TextInput,E9,=[2]Name!$B$13
+TextInput,E10,=[2]Name!$B$14
+TextInput,D11,Report Date
+TextInput,E11,=[2]Name!$B$17
+TextInput,D12,ATD(LEFT)
+TextInput,E12,=[2]Name!$B$15
+TextInput,D13,ADL(RIGHT)
+TextInput,E13,=[2]Name!$B$16
+TextInput,G13,Gender
+TextInput,I13,=[3]Name!$B$5
+TextInput,D14,FRANCHISEE NAME
+TextInput,E14,BRAIN SHAPER
+TextInput,D15,FRANCHISEE COMPANY
+TextInput,E15,BRAIN SHAPER
+TextInput,D16,FRANCHISEE CONTACT
+TextInput,E16,9871118935.0
+TextInput,D17,FRANCHISEE ADDRESS
+TextInput,E17,Ghaziabad
+TextInput,E18,Uttar Pradesh 
+TextInput,A19,Left Hand 
+TextInput,B19,"L1
+Thumb"
+TextInput,C19,Pattern
+TextInput,D19,W1
+TextInput,G19,W1
+TextInput,H19,Target Centric 
+TextInput,C20,RC
+TextInput,D20,0.0
+TextInput,G20,W2
+TextInput,H20,Spiral 
+TextInput,B21,"L2
+Index"
+TextInput,C21,Pattern
+TextInput,D21,X1
+TextInput,G21,W3
+TextInput,H21,Elongated Target Centric 
+TextInput,C22,RC
+TextInput,D22,0.0
+TextInput,G22,W4
+TextInput,H22,Elongated Spiral 
+TextInput,B23,"L3
+Middle"
+TextInput,C23,Pattern
+TextInput,D23,X1
+TextInput,G23,W5
+TextInput,H23,Double Loop 
+TextInput,C24,RC
+TextInput,D24,0.0
+TextInput,G24,W6
+TextInput,H24,Imploding 
+TextInput,B25,"L4
+Ring
+"
+TextInput,C25,Pattern
+TextInput,D25,W2
+TextInput,G25,W7
+TextInput,H25,Composite 
+TextInput,C26,RC
+TextInput,D26,12.0
+TextInput,G26,W8
+TextInput,H26,Target Centric Ulnar Peacock's Eye 
+TextInput,B27,"L5
+Little"
+TextInput,C27,Pattern
+TextInput,D27,L
+TextInput,G27,W9
+TextInput,H27,Spiral Ulnar Peacock's Eye 
+TextInput,C28,RC
+TextInput,D28,12.0
+TextInput,G28,W10
+TextInput,H28,Target Centric Radial Peacock's Eye 
+TextInput,A29,Right Hand 
+TextInput,B29,"R1
+Thumb"
+TextInput,C29,Pattern
+TextInput,D29,W7
+TextInput,G29,W11
+TextInput,H29,Spiral RadialPeacock's Eye 
+TextInput,C30,RC
+TextInput,D30,20.0
+TextInput,G30,L
+TextInput,H30,Ulnar Loop 
+TextInput,B31,"R2
+Index"
+TextInput,C31,Pattern
+TextInput,D31,X1
+TextInput,G31,R
+TextInput,H31,Radial Loop 
+TextInput,C32,RC
+TextInput,D32,0.0
+TextInput,G32,L1
+TextInput,H32,Ulnar Falling Loop 
+TextInput,B33,"R3
+Middle"
+TextInput,C33,Pattern
+TextInput,D33,L
+TextInput,G33,R1
+TextInput,H33,Radial Falling Loop 
+TextInput,C34,RC
+TextInput,D34,12.0
+TextInput,G34,X1
+TextInput,H34,Simple Arch 
+TextInput,B35,"R4
+Ring"
+TextInput,C35,Pattern
+TextInput,D35,L
+TextInput,G35,X2
+TextInput,H35,Tented Arch 
+TextInput,C36,RC
+TextInput,D36,12.0
+TextInput,G36,X3
+TextInput,H36,Tented Arch with Ulnar Loop 
+TextInput,B37,"R5
+Ring"
+TextInput,C37,Pattern
+TextInput,D37,L
+TextInput,G37,X4
+TextInput,H37,Tented Arch with Radial Loop 
+TextInput,C38,RC
+TextInput,D38,11.0
+TextInput,G38,W
+TextInput,H38,Accidental Whorl 
+Values,A1,Report No.
+Values,B1,=TextInput!$E$1
+Values,C1,"=IF(G$3=0,B1,IF(G$2<0,""Expired"",B1))"
+Values,F1,Today
+Values,G1,=TODAY()
+Values,C2,"=IF(G$3=0,B2,IF(G$2<0,""Expired"",B2))"
+Values,F2,Is Expired
+Values,G2,=TextInput!L5-Values!G1
+Values,A3,Basic Profile
+Values,C3,"=IF(G$3=0,B3,IF(G$2<0,""Expired"",B3))"
+Values,F3,Expiry On?
+Values,G3,=TextInput!L4
+Values,A4, Name              :
+Values,B4,"=IF(LEN(TextInput!$E$3),TextInput!$E$3,"" "")"
+Values,C4,"=IF(G$3=0,B4,IF(G$2<0,""Expired"",B4))"
+Values,A5, Father's Name :
+Values,B5,"=IF(LEN(TextInput!$E$4)>3,TextInput!$E$4,"" "")"
+Values,C5,"=IF(G$3=0,B5,IF(G$2<0,""Expired"",B5))"
+Values,A6, Mother's Name :
+Values,B6,"=IF(LEN(TextInput!$E$5)>3,TextInput!$E$5,"" "")"
+Values,C6,"=IF(G$3=0,B6,IF(G$2<0,""Expired"",B6))"
+Values,A7, Date Of Birth :
+Values,B7,=TextInput!$E$6
+Values,C7,"=IF(G$3=0,B7,IF(G$2<0,""Expired"",B7))"
+Values,A8, Mobile :
+Values,B8,=TextInput!$E$7
+Values,C8,"=IF(G$3=0,B8,IF(G$2<0,""Expired"",B8))"
+Values,A9, Address             :
+Values,B9,=TextInput!$E$9
+Values,C9,"=IF(G$3=0,B9,IF(G$2<0,""Expired"",B9))"
+Values,B10,=TextInput!$E$10
+Values,C10,"=IF(G$3=0,B10,IF(G$2<0,""Expired"",B10))"
+Values,A11, Contact No.       :
+Values,C11,"=IF(G$3=0,B11,IF(G$2<0,""Expired"",B11))"
+Values,A12, Email ID            :
+Values,B12,"=IF(LEN(TextInput!$E$8)>3,TextInput!$E$8,"" "")"
+Values,C12,"=IF(G$3=0,B12,IF(G$2<0,""Expired"",B12))"
+Values,A13, Report  Date     :
+Values,B13,=TextInput!$E$11
+Values,C13,"=IF(G$3=0,B13,IF(G$2<0,""Expired"",B13))"
+Values,C14,"=IF(G$3=0,B14,IF(G$2<0,""Expired"",B14))"
+Values,A15,Counsellor Details
+Values,C15,"=IF(G$3=0,B15,IF(G$2<0,""Expired"",B15))"
+Values,A16, Name            :
+Values,B16,=TextInput!$I$2
+Values,C16,"=IF(G$3=0,B16,IF(G$2<0,""Expired"",B16))"
+Values,A17, Centre Name :
+Values,B17,=TextInput!$I$3
+Values,C17,"=IF(G$3=0,B17,IF(G$2<0,""Expired"",B17))"
+Values,A18, Address        :
+Values,B18,=TextInput!$I$4
+Values,C18,"=IF(G$3=0,B18,IF(G$2<0,""Expired"",B18))"
+Values,B19,=TextInput!$I$5
+Values,C19,"=IF(G$3=0,B19,IF(G$2<0,""Expired"",B19))"
+Values,C20,"=IF(G$3=0,B20,IF(G$2<0,""Expired"",B20))"
+Values,A21,Brain Dominance
+Values,C21,"=IF(G$3=0,B21,IF(G$2<0,""Expired"",B21))"
+Values,A22,Left
+Values,B22,=server10.18.1.01.2.108!$AC$40
+Values,C22,"=IF(G$3=0,B22,IF(G$2<0,""Expired"",B22))"
+Values,A23,Right
+Values,B23,=server10.18.1.01.2.108!$AA$40
+Values,C23,"=IF(G$3=0,B23,IF(G$2<0,""Expired"",B23))"
+Values,C24,"=IF(G$3=0,B24,IF(G$2<0,""Expired"",B24))"
+Values,A25,Primary Personality
+Values,B25,=server10.18.1.01.2.108!$BD$6
+Values,C25,"=IF(G$3=0,B25,IF(G$2<0,""Expired"",B25))"
+Values,A26,Secondary Personality
+Values,B26,=server10.18.1.01.2.108!$BD$20
+Values,C26,"=IF(G$3=0,B26,IF(G$2<0,""Expired"",B26))"
+Values,A27,My Learning Potential
+Values,B27,=server10.18.1.01.2.108!$BK$14
+Values,C27,"=IF(G$3=0,B27,IF(G$2<0,""Expired"",B27))"
+Values,A28,My ATD
+Values,C28,"=IF(G$3=0,B28,IF(G$2<0,""Expired"",B28))"
+Values,A29,Left
+Values,B29,=server10.18.1.01.2.108!$BK$23
+Values,C29,"=IF(G$3=0,B29,IF(G$2<0,""Expired"",B29))"
+Values,A30,Right
+Values,B30,=server10.18.1.01.2.108!$BK$24
+Values,C30,"=IF(G$3=0,B30,IF(G$2<0,""Expired"",B30))"
+Values,C31,"=IF(G$3=0,B31,IF(G$2<0,""Expired"",B31))"
+Values,A32,Multiple Intelligence
+Values,C32,"=IF(G$3=0,B32,IF(G$2<0,""Expired"",B32))"
+Values,A33,Intrapersonal
+Values,B33,=server10.18.1.01.2.108!$AH$33
+Values,C33,"=IF(G$3=0,B33,IF(G$2<0,""Expired"",B33))"
+Values,A34,Interpersonal
+Values,B34,=server10.18.1.01.2.108!$AD$33
+Values,C34,"=IF(G$3=0,B34,IF(G$2<0,""Expired"",B34))"
+Values,A35,Logical
+Values,B35,=server10.18.1.01.2.108!$AI$33
+Values,C35,"=IF(G$3=0,B35,IF(G$2<0,""Expired"",B35))"
+Values,A36,Linguistic
+Values,B36,=server10.18.1.01.2.108!$AJ$33
+Values,C36,"=IF(G$3=0,B36,IF(G$2<0,""Expired"",B36))"
+Values,A37,Naturalist
+Values,B37,=server10.18.1.01.2.108!$AK$33
+Values,C37,"=IF(G$3=0,B37,IF(G$2<0,""Expired"",B37))"
+Values,A38,Visual
+Values,B38,=server10.18.1.01.2.108!$AE$33
+Values,C38,"=IF(G$3=0,B38,IF(G$2<0,""Expired"",B38))"
+Values,A39,Kinesthetic
+Values,B39,=server10.18.1.01.2.108!$AF$33
+Values,C39,"=IF(G$3=0,B39,IF(G$2<0,""Expired"",B39))"
+Values,A40,Musical
+Values,B40,=server10.18.1.01.2.108!$AG$33
+Values,C40,"=IF(G$3=0,B40,IF(G$2<0,""Expired"",B40))"
+Values,C41,"=IF(G$3=0,B41,IF(G$2<0,""Expired"",B41))"
+Values,A42,My Multiple Quotients
+Values,C42,"=IF(G$3=0,B42,IF(G$2<0,""Expired"",B42))"
+Values,A43,Intelligence (IQ)
+Values,B43,=server10.18.1.01.2.108!$AE$42
+Values,C43,"=IF(G$3=0,B43,IF(G$2<0,""Expired"",B43))"
+Values,A44,Emotional (EQ)
+Values,B44,=server10.18.1.01.2.108!$AF$42
+Values,C44,"=IF(G$3=0,B44,IF(G$2<0,""Expired"",B44))"
+Values,A45,Creativity (CQ)
+Values,B45,=server10.18.1.01.2.108!$AH$42
+Values,C45,"=IF(G$3=0,B45,IF(G$2<0,""Expired"",B45))"
+Values,A46,Adversity (AQ)
+Values,B46,=server10.18.1.01.2.108!$AG$42
+Values,C46,"=IF(G$3=0,B46,IF(G$2<0,""Expired"",B46))"
+Values,C47,"=IF(G$3=0,B47,IF(G$2<0,""Expired"",B47))"
+Values,A48,My Learning Style 
+Values,C48,"=IF(G$3=0,B48,IF(G$2<0,""Expired"",B48))"
+Values,A49,Visual
+Values,B49,=server10.18.1.01.2.108!$AG$37
+Values,C49,"=IF(G$3=0,B49,IF(G$2<0,""Expired"",B49))"
+Values,A50,Auditory
+Values,B50,=server10.18.1.01.2.108!$AF$37
+Values,C50,"=IF(G$3=0,B50,IF(G$2<0,""Expired"",B50))"
+Values,A51,Kinesthetic
+Values,B51,=server10.18.1.01.2.108!$AE$37
+Values,C51,"=IF(G$3=0,B51,IF(G$2<0,""Expired"",B51))"
+Values,C52,"=IF(G$3=0,B52,IF(G$2<0,""Expired"",B52))"
+Values,A53,Leadership Style
+Values,C53,"=IF(G$3=0,B53,IF(G$2<0,""Expired"",B53))"
+Values,A54,Object Driven
+Values,B54,=server10.18.1.01.2.108!$AM$39
+Values,C54,"=IF(G$3=0,B54,IF(G$2<0,""Expired"",B54))"
+Values,A55,Concept Driven
+Values,B55,=server10.18.1.01.2.108!$AN$39
+Values,C55,"=IF(G$3=0,B55,IF(G$2<0,""Expired"",B55))"
+Values,A56,Task Oriented
+Values,B56,=server10.18.1.01.2.108!$AJ$54
+Values,C56,"=IF(G$3=0,B56,IF(G$2<0,""Expired"",B56))"
+Values,A57,Relationship Oriented
+Values,B57,=server10.18.1.01.2.108!$AK$54
+Values,C57,"=IF(G$3=0,B57,IF(G$2<0,""Expired"",B57))"
+Values,C58,"=IF(G$3=0,B58,IF(G$2<0,""Expired"",B58))"
+Values,A59,Thinking Process
+Values,C59,"=IF(G$3=0,B59,IF(G$2<0,""Expired"",B59))"
+Values,A60,Thinking
+Values,B60,=server10.18.1.01.2.108!$AA$43
+Values,C60,"=IF(G$3=0,B60,IF(G$2<0,""Expired"",B60))"
+Values,A61,Action
+Values,B61,=server10.18.1.01.2.108!$Z$43
+Values,C61,"=IF(G$3=0,B61,IF(G$2<0,""Expired"",B61))"
+Values,A62,Tactile
+Values,B62,=server10.18.1.01.2.108!$AB$43
+Values,C62,"=IF(G$3=0,B62,IF(G$2<0,""Expired"",B62))"
+Values,A63,Auditory
+Values,B63,=server10.18.1.01.2.108!$AC$43
+Values,C63,"=IF(G$3=0,B63,IF(G$2<0,""Expired"",B63))"
+Values,A64,Visual
+Values,B64,=server10.18.1.01.2.108!$AD$43
+Values,C64,"=IF(G$3=0,B64,IF(G$2<0,""Expired"",B64))"
+Values,C65,"=IF(G$3=0,B65,IF(G$2<0,""Expired"",B65))"
+Values,A66,My Sense
+Values,C66,"=IF(G$3=0,B66,IF(G$2<0,""Expired"",B66))"
+Values,A67,Taste
+Values,B67,=server10.18.1.01.2.108!$Y$53
+Values,C67,"=IF(G$3=0,B67,IF(G$2<0,""Expired"",B67))"
+Values,A68,Smell
+Values,B68,=server10.18.1.01.2.108!$Z$53
+Values,C68,"=IF(G$3=0,B68,IF(G$2<0,""Expired"",B68))"
+Values,A69,Touch
+Values,B69,=server10.18.1.01.2.108!$AA$53
+Values,C69,"=IF(G$3=0,B69,IF(G$2<0,""Expired"",B69))"
+Values,A70,Listen
+Values,B70,=server10.18.1.01.2.108!$AB$53
+Values,C70,"=IF(G$3=0,B70,IF(G$2<0,""Expired"",B70))"
+Values,A71,See
+Values,B71,=server10.18.1.01.2.108!$AC$53
+Values,C71,"=IF(G$3=0,B71,IF(G$2<0,""Expired"",B71))"
+Values,C72,"=IF(G$3=0,B72,IF(G$2<0,""Expired"",B72))"
+Values,A73,Stream Selection
+Values,C73,"=IF(G$3=0,B73,IF(G$2<0,""Expired"",B73))"
+Values,A74,Science
+Values,B74,=server10.18.1.01.2.108!$AF$54
+Values,C74,"=IF(G$3=0,B74,IF(G$2<0,""Expired"",B74))"
+Values,A75,Art
+Values,B75,=server10.18.1.01.2.108!$AH$54
+Values,C75,"=IF(G$3=0,B75,IF(G$2<0,""Expired"",B75))"
+Values,A76,Commerce
+Values,B76,=server10.18.1.01.2.108!$AG$54
+Values,C76,"=IF(G$3=0,B76,IF(G$2<0,""Expired"",B76))"
+Values,C77,"=IF(G$3=0,B77,IF(G$2<0,""Expired"",B77))"
+Values,A78,Tick Marks
+Values,C78,"=IF(G$3=0,B78,IF(G$2<0,""Expired"",B78))"
+Values,A79,Eagle
+Values,B79,=server10.18.1.01.2.108!$BL$6
+Values,C79,"=IF(G$3=0,B79,IF(G$2<0,""Expired"",B79))"
+Values,A80,Peacock
+Values,B80,=server10.18.1.01.2.108!$BL$9
+Values,C80,"=IF(G$3=0,B80,IF(G$2<0,""Expired"",B80))"
+Values,A81,Dove
+Values,B81,=server10.18.1.01.2.108!$BL$8
+Values,C81,"=IF(G$3=0,B81,IF(G$2<0,""Expired"",B81))"
+Values,A82,Owl
+Values,B82,=server10.18.1.01.2.108!$BL$7
+Values,C82,"=IF(G$3=0,B82,IF(G$2<0,""Expired"",B82))"
+Values,C83,"=IF(G$3=0,B83,IF(G$2<0,""Expired"",B83))"
+Values,A84, REALISTIC: 
+Values,B84,=server10.18.1.01.2.108!$AD$58
+Values,C84,"=IF(G$3=0,B84,IF(G$2<0,""Expired"",B84))"
+Values,A85,Physical & Outdoor activities
+Values,B85,=server10.18.1.01.2.108!$AD$59
+Values,C85,"=IF(G$3=0,B85,IF(G$2<0,""Expired"",B85))"
+Values,A86,"Hands-on, tool-oriented  knowledge"
+Values,B86,=B84-B85
+Values,C86,"=IF(G$3=0,B86,IF(G$2<0,""Expired"",B86))"
+Values,C87,"=IF(G$3=0,B87,IF(G$2<0,""Expired"",B87))"
+Values,A88, INVESTIGATIVE: 
+Values,B88,=server10.18.1.01.2.108!$AE$58
+Values,C88,"=IF(G$3=0,B88,IF(G$2<0,""Expired"",B88))"
+Values,A89,"Research, Intellectual & Learning"
+Values,B89,=server10.18.1.01.2.108!$AE$59
+Values,C89,"=IF(G$3=0,B89,IF(G$2<0,""Expired"",B89))"
+Values,A90,Science & Technology
+Values,B90,=B88-B89
+Values,C90,"=IF(G$3=0,B90,IF(G$2<0,""Expired"",B90))"
+Values,C91,"=IF(G$3=0,B91,IF(G$2<0,""Expired"",B91))"
+Values,A92,ARTISTIC:
+Values,B92,=server10.18.1.01.2.108!$AF$58
+Values,C92,"=IF(G$3=0,B92,IF(G$2<0,""Expired"",B92))"
+Values,A93,"Aesthetic sense & expression,"
+Values,B93,=server10.18.1.01.2.108!$AF$59
+Values,C93,"=IF(G$3=0,B93,IF(G$2<0,""Expired"",B93))"
+Values,A94,"Feeling, Passion, Creative & Design"
+Values,B94,=B92-B93
+Values,C94,"=IF(G$3=0,B94,IF(G$2<0,""Expired"",B94))"
+Values,C95,"=IF(G$3=0,B95,IF(G$2<0,""Expired"",B95))"
+Values,A96,SOCIAL:
+Values,B96,=server10.18.1.01.2.108!$AG$58
+Values,C96,"=IF(G$3=0,B96,IF(G$2<0,""Expired"",B96))"
+Values,A97,"Conveying, Understanding others"
+Values,B97,=server10.18.1.01.2.108!$AG$59
+Values,C97,"=IF(G$3=0,B97,IF(G$2<0,""Expired"",B97))"
+Values,A98,Personal relationships
+Values,B98,=B96-B97
+Values,C98,"=IF(G$3=0,B98,IF(G$2<0,""Expired"",B98))"
+Values,C99,"=IF(G$3=0,B99,IF(G$2<0,""Expired"",B99))"
+Values,A100,ENTERPRISING:
+Values,B100,=server10.18.1.01.2.108!$AH$58
+Values,C100,"=IF(G$3=0,B100,IF(G$2<0,""Expired"",B100))"
+Values,A101,"Taking action, Undertaking projects"
+Values,B101,=server10.18.1.01.2.108!$AH$59
+Values,C101,"=IF(G$3=0,B101,IF(G$2<0,""Expired"",B101))"
+Values,A102,"Leading, Managing"
+Values,B102,=B100-B101
+Values,C102,"=IF(G$3=0,B102,IF(G$2<0,""Expired"",B102))"
+Values,C103,"=IF(G$3=0,B103,IF(G$2<0,""Expired"",B103))"
+Values,A104,CONVENTIONAL:
+Values,B104,=server10.18.1.01.2.108!$AI$58
+Values,C104,"=IF(G$3=0,B104,IF(G$2<0,""Expired"",B104))"
+Values,A105,"Planning, Structuring"
+Values,B105,=server10.18.1.01.2.108!$AI$59
+Values,C105,"=IF(G$3=0,B105,IF(G$2<0,""Expired"",B105))"
+Values,A106,Processing data & figures
+Values,B106,=B104-B105
+Values,C106,"=IF(G$3=0,B106,IF(G$2<0,""Expired"",B106))"
+Values,C107,"=IF(G$3=0,B107,IF(G$2<0,""Expired"",B107))"
+Values,A108,BRAIN Lobes
+Values,C108,"=IF(G$3=0,B108,IF(G$2<0,""Expired"",B108))"
+Values,A109,Prefrontal
+Values,B109,=server10.18.1.01.2.108!$Y$35
+Values,C109,"=IF(G$3=0,B109,IF(G$2<0,""Expired"",B109))"
+Values,A110,Frontal
+Values,B110,=server10.18.1.01.2.108!$Y$36
+Values,C110,"=IF(G$3=0,B110,IF(G$2<0,""Expired"",B110))"
+Values,A111,Parietal
+Values,B111,=server10.18.1.01.2.108!$Y$37
+Values,C111,"=IF(G$3=0,B111,IF(G$2<0,""Expired"",B111))"
+Values,A112,Temporal
+Values,B112,=server10.18.1.01.2.108!$Y$38
+Values,C112,"=IF(G$3=0,B112,IF(G$2<0,""Expired"",B112))"
+Values,A113,Occipital
+Values,B113,=server10.18.1.01.2.108!$Y$39
+Values,C113,"=IF(G$3=0,B113,IF(G$2<0,""Expired"",B113))"
+Values,C114,"=IF(G$3=0,B114,IF(G$2<0,""Expired"",B114))"
+Values,A115,Split Lobes Reading
+Values,C115,"=IF(G$3=0,B115,IF(G$2<0,""Expired"",B115))"
+Values,A116,L1
+Values,B116,=server10.18.1.01.2.108!$D$34
+Values,C116,"=IF(G$3=0,B116,IF(G$2<0,""Expired"",B116))"
+Values,A117,Percentage
+Values,B117,"=IF(server10.18.1.01.2.108!$AA$35,server10.18.1.01.2.108!$AA$35,""UL"")"
+Values,C117,"=IF(G$3=0,B117,IF(G$2<0,""Expired"",B117))"
+Values,A118,L2
+Values,B118,=server10.18.1.01.2.108!$D$36
+Values,C118,"=IF(G$3=0,B118,IF(G$2<0,""Expired"",B118))"
+Values,A119,Percentage
+Values,B119,"=IF(server10.18.1.01.2.108!$AA$36,server10.18.1.01.2.108!$AA$36,""UL"")"
+Values,C119,"=IF(G$3=0,B119,IF(G$2<0,""Expired"",B119))"
+Values,A120,L3
+Values,B120,=server10.18.1.01.2.108!$D$38
+Values,C120,"=IF(G$3=0,B120,IF(G$2<0,""Expired"",B120))"
+Values,A121,Percentage
+Values,B121,"=IF(server10.18.1.01.2.108!$AA$37,server10.18.1.01.2.108!$AA$37,""UL"")"
+Values,C121,"=IF(G$3=0,B121,IF(G$2<0,""Expired"",B121))"
+Values,A122,L4
+Values,B122,=server10.18.1.01.2.108!$D$40
+Values,C122,"=IF(G$3=0,B122,IF(G$2<0,""Expired"",B122))"
+Values,A123,Percentage
+Values,B123,"=IF(server10.18.1.01.2.108!$AA$38,server10.18.1.01.2.108!$AA$38,""UL"")"
+Values,C123,"=IF(G$3=0,B123,IF(G$2<0,""Expired"",B123))"
+Values,A124,L5
+Values,B124,=server10.18.1.01.2.108!$D$42
+Values,C124,"=IF(G$3=0,B124,IF(G$2<0,""Expired"",B124))"
+Values,A125,Percentage
+Values,B125,"=IF(server10.18.1.01.2.108!$AA$39,server10.18.1.01.2.108!$AA$39,""UL"")"
+Values,C125,"=IF(G$3=0,B125,IF(G$2<0,""Expired"",B125))"
+Values,A126,R1
+Values,B126,=server10.18.1.01.2.108!$D$44
+Values,C126,"=IF(G$3=0,B126,IF(G$2<0,""Expired"",B126))"
+Values,A127,Percentage
+Values,B127,"=IF(server10.18.1.01.2.108!$AC$35,server10.18.1.01.2.108!$AC$35,""UL"")"
+Values,C127,"=IF(G$3=0,B127,IF(G$2<0,""Expired"",B127))"
+Values,A128,R2
+Values,B128,=server10.18.1.01.2.108!$D$46
+Values,C128,"=IF(G$3=0,B128,IF(G$2<0,""Expired"",B128))"
+Values,A129,Percentage
+Values,B129,"=IF(server10.18.1.01.2.108!$AC$36,server10.18.1.01.2.108!$AC$36,""UL"")"
+Values,C129,"=IF(G$3=0,B129,IF(G$2<0,""Expired"",B129))"
+Values,A130,R3
+Values,B130,=server10.18.1.01.2.108!$D$48
+Values,C130,"=IF(G$3=0,B130,IF(G$2<0,""Expired"",B130))"
+Values,A131,Percentage
+Values,B131,"=IF(server10.18.1.01.2.108!$AC$37,server10.18.1.01.2.108!$AC$37,""UL"")"
+Values,C131,"=IF(G$3=0,B131,IF(G$2<0,""Expired"",B131))"
+Values,A132,R4
+Values,B132,=server10.18.1.01.2.108!$D$50
+Values,C132,"=IF(G$3=0,B132,IF(G$2<0,""Expired"",B132))"
+Values,A133,Percentage
+Values,B133,"=IF(server10.18.1.01.2.108!$AC$38,server10.18.1.01.2.108!$AC$38,""UL"")"
+Values,C133,"=IF(G$3=0,B133,IF(G$2<0,""Expired"",B133))"
+Values,A134,R5
+Values,B134,=server10.18.1.01.2.108!$D$52
+Values,C134,"=IF(G$3=0,B134,IF(G$2<0,""Expired"",B134))"
+Values,A135,Percentage
+Values,B135,"=IF(server10.18.1.01.2.108!$AC$39,server10.18.1.01.2.108!$AC$39,""UL"")"
+Values,C135,"=IF(G$3=0,B135,IF(G$2<0,""Expired"",B135))"
+Values,C136,"=IF(G$3=0,B136,IF(G$2<0,""Expired"",B136))"
+Values,A137,TRC Tick Marks
+Values,C137,"=IF(G$3=0,B137,IF(G$2<0,""Expired"",B137))"
+Values,A138,Adequate
+Values,B138,=server10.18.1.01.2.108!$BL16
+Values,C138,"=IF(G$3=0,B138,IF(G$2<0,""Expired"",B138))"
+Values,A139,Normal
+Values,B139,=server10.18.1.01.2.108!$BL17
+Values,C139,"=IF(G$3=0,B139,IF(G$2<0,""Expired"",B139))"
+Values,A140,High 
+Values,B140,=server10.18.1.01.2.108!$BL18
+Values,C140,"=IF(G$3=0,B140,IF(G$2<0,""Expired"",B140))"
+Values,A141,Excellent
+Values,B141,=server10.18.1.01.2.108!$BL19
+Values,C141,"=IF(G$3=0,B141,IF(G$2<0,""Expired"",B141))"
+Values,C142,"=IF(G$3=0,B142,IF(G$2<0,""Expired"",B142))"
+Values,A143,ATD
+Values,C143,"=IF(G$3=0,B143,IF(G$2<0,""Expired"",B143))"
+Values,A144,Your ATD
+Values,B144,=server10.18.1.01.2.108!$BL$25
+Values,C144,"=IF(G$3=0,B144,IF(G$2<0,""Expired"",B144))"
+Values,A145,Very High Perception
+Values,B145,=server10.18.1.01.2.108!$BL27
+Values,C145,"=IF(G$3=0,B145,IF(G$2<0,""Expired"",B145))"
+Values,A146,High Perception
+Values,B146,=server10.18.1.01.2.108!$BL28
+Values,C146,"=IF(G$3=0,B146,IF(G$2<0,""Expired"",B146))"
+Values,A147,Quick Perception
+Values,B147,=server10.18.1.01.2.108!$BL29
+Values,C147,"=IF(G$3=0,B147,IF(G$2<0,""Expired"",B147))"
+Values,A148,sLow Perception
+Values,B148,=server10.18.1.01.2.108!$BL30
+Values,C148,"=IF(G$3=0,B148,IF(G$2<0,""Expired"",B148))"
+Values,C149,"=IF(G$3=0,B149,IF(G$2<0,""Expired"",B149))"
+Values,A150,Acquirng Method
+Values,C150,"=IF(G$3=0,B150,IF(G$2<0,""Expired"",B150))"
+Values,A151,Cognitive 
+Values,B151,=server10.18.1.01.2.108!$AJ$51
+Values,C151,"=IF(G$3=0,B151,IF(G$2<0,""Expired"",B151))"
+Values,A152,Affective
+Values,B152,=server10.18.1.01.2.108!$AK$51
+Values,C152,"=IF(G$3=0,B152,IF(G$2<0,""Expired"",B152))"
+Values,A153,Critical
+Values,B153,=server10.18.1.01.2.108!$AL$51
+Values,C153,"=IF(G$3=0,B153,IF(G$2<0,""Expired"",B153))"
+Values,A154,Reflective 
+Values,B154,=server10.18.1.01.2.108!$AM$51
+Values,C154,"=IF(G$3=0,B154,IF(G$2<0,""Expired"",B154))"
+Values,A155,Intigrated
+Values,B155,=server10.18.1.01.2.108!$AQ$60
+Values,C155,"=IF(G$3=0,B155,IF(G$2<0,""Expired"",B155))"
+Values,C156,"=IF(G$3=0,B156,IF(G$2<0,""Expired"",B156))"
+Values,A157,VAK
+Values,C157,"=IF(G$3=0,B157,IF(G$2<0,""Expired"",B157))"
+Values,A158,Visual
+Values,B158,=server10.18.1.01.2.108!$AG$37
+Values,C158,"=IF(G$3=0,B158,IF(G$2<0,""Expired"",B158))"
+Values,A159,Auditory
+Values,B159,=server10.18.1.01.2.108!$AF$37
+Values,C159,"=IF(G$3=0,B159,IF(G$2<0,""Expired"",B159))"
+Values,A160,Kinestretic
+Values,B160,=server10.18.1.01.2.108!$AE$37
+Values,C160,"=IF(G$3=0,B160,IF(G$2<0,""Expired"",B160))"
+Values,C161,"=IF(G$3=0,B161,IF(G$2<0,""Expired"",B161))"
+Values,A162,Multiple Quotients
+Values,C162,"=IF(G$3=0,B162,IF(G$2<0,""Expired"",B162))"
+Values,A163,Intelligent Quotients
+Values,B163,=server10.18.1.01.2.108!$AE$42
+Values,C163,"=IF(G$3=0,B163,IF(G$2<0,""Expired"",B163))"
+Values,A164,Emotional Quotients
+Values,B164,=server10.18.1.01.2.108!$AF$42
+Values,C164,"=IF(G$3=0,B164,IF(G$2<0,""Expired"",B164))"
+Values,A165,Adversity
+Values,B165,=server10.18.1.01.2.108!$AG$42
+Values,C165,"=IF(G$3=0,B165,IF(G$2<0,""Expired"",B165))"
+Values,A166,Creative
+Values,B166,=server10.18.1.01.2.108!$AH$42
+Values,C166,"=IF(G$3=0,B166,IF(G$2<0,""Expired"",B166))"
+Values,C167,"=IF(G$3=0,B167,IF(G$2<0,""Expired"",B167))"
+Values,A168,Multiple Intelligence
+Values,C168,"=IF(G$3=0,B168,IF(G$2<0,""Expired"",B168))"
+Values,A169,Inter 
+Values,B169,=server10.18.1.01.2.108!AD33
+Values,C169,"=IF(G$3=0,B169,IF(G$2<0,""Expired"",B169))"
+Values,A170,Visual
+Values,B170,=server10.18.1.01.2.108!AE33
+Values,C170,"=IF(G$3=0,B170,IF(G$2<0,""Expired"",B170))"
+Values,A171,Kinesthetic
+Values,B171,=server10.18.1.01.2.108!AF33
+Values,C171,"=IF(G$3=0,B171,IF(G$2<0,""Expired"",B171))"
+Values,A172,Musical
+Values,B172,=server10.18.1.01.2.108!AG33
+Values,C172,"=IF(G$3=0,B172,IF(G$2<0,""Expired"",B172))"
+Values,A173,Intra
+Values,B173,=server10.18.1.01.2.108!AH33
+Values,C173,"=IF(G$3=0,B173,IF(G$2<0,""Expired"",B173))"
+Values,A174,Logical 
+Values,B174,=server10.18.1.01.2.108!AI33
+Values,C174,"=IF(G$3=0,B174,IF(G$2<0,""Expired"",B174))"
+Values,A175,Language
+Values,B175,=server10.18.1.01.2.108!AJ33
+Values,C175,"=IF(G$3=0,B175,IF(G$2<0,""Expired"",B175))"
+Values,A176,Naturalist
+Values,B176,=server10.18.1.01.2.108!AK33
+Values,C176,"=IF(G$3=0,B176,IF(G$2<0,""Expired"",B176))"
+Values,C177,"=IF(G$3=0,B177,IF(G$2<0,""Expired"",B177))"
+Values,A178,Linguestic
+Values,C178,"=IF(G$3=0,B178,IF(G$2<0,""Expired"",B178))"
+Values,A179,Rank
+Values,B179,=server10.18.1.01.2.108!$AK$192
+Values,C179,"=IF(G$3=0,B179,IF(G$2<0,""Expired"",B179))"
+Values,A180,Percentage
+Values,B180,=server10.18.1.01.2.108!$AJ$192
+Values,C180,"=IF(G$3=0,B180,IF(G$2<0,""Expired"",B180))"
+Values,A181,Non Verbal
+Values,B181,=server10.18.1.01.2.108!$V$49
+Values,C181,"=IF(G$3=0,B181,IF(G$2<0,""Expired"",B181))"
+Values,A182,Verbal 
+Values,B182,=server10.18.1.01.2.108!$W$49
+Values,C182,"=IF(G$3=0,B182,IF(G$2<0,""Expired"",B182))"
+Values,A183,Visual Aspects
+Values,B183,=server10.18.1.01.2.108!$X$49
+Values,C183,"=IF(G$3=0,B183,IF(G$2<0,""Expired"",B183))"
+Values,C184,"=IF(G$3=0,B184,IF(G$2<0,""Expired"",B184))"
+Values,A185,Logical
+Values,C185,"=IF(G$3=0,B185,IF(G$2<0,""Expired"",B185))"
+Values,A186,Rank
+Values,B186,=server10.18.1.01.2.108!$AK$191
+Values,C186,"=IF(G$3=0,B186,IF(G$2<0,""Expired"",B186))"
+Values,A187,%age
+Values,B187,=server10.18.1.01.2.108!$AJ$191
+Values,C187,"=IF(G$3=0,B187,IF(G$2<0,""Expired"",B187))"
+Values,A188,Problem Solving
+Values,B188,=server10.18.1.01.2.108!$Q$49
+Values,C188,"=IF(G$3=0,B188,IF(G$2<0,""Expired"",B188))"
+Values,A189,Numerical
+Values,B189,=server10.18.1.01.2.108!$R$49
+Values,C189,"=IF(G$3=0,B189,IF(G$2<0,""Expired"",B189))"
+Values,A190,Complex Visual 
+Values,B190,=server10.18.1.01.2.108!$S$49
+Values,C190,"=IF(G$3=0,B190,IF(G$2<0,""Expired"",B190))"
+Values,C191,"=IF(G$3=0,B191,IF(G$2<0,""Expired"",B191))"
+Values,A192,Visual Spatial
+Values,C192,"=IF(G$3=0,B192,IF(G$2<0,""Expired"",B192))"
+Values,A193,Rank
+Values,B193,=server10.18.1.01.2.108!$AK$195
+Values,C193,"=IF(G$3=0,B193,IF(G$2<0,""Expired"",B193))"
+Values,A194,%age
+Values,B194,=server10.18.1.01.2.108!$AJ$195
+Values,C194,"=IF(G$3=0,B194,IF(G$2<0,""Expired"",B194))"
+Values,A195,3D
+Values,B195,=server10.18.1.01.2.108!$AC$49
+Values,C195,"=IF(G$3=0,B195,IF(G$2<0,""Expired"",B195))"
+Values,A196,Visual Processing
+Values,B196,=server10.18.1.01.2.108!$AD$49
+Values,C196,"=IF(G$3=0,B196,IF(G$2<0,""Expired"",B196))"
+Values,C197,"=IF(G$3=0,B197,IF(G$2<0,""Expired"",B197))"
+Values,A198,Musical 
+Values,C198,"=IF(G$3=0,B198,IF(G$2<0,""Expired"",B198))"
+Values,A199,Rank
+Values,B199,=server10.18.1.01.2.108!$AK$196
+Values,C199,"=IF(G$3=0,B199,IF(G$2<0,""Expired"",B199))"
+Values,A200,%age
+Values,B200,=server10.18.1.01.2.108!$AJ$196
+Values,C200,"=IF(G$3=0,B200,IF(G$2<0,""Expired"",B200))"
+Values,A201,Voice Tone
+Values,B201,=server10.18.1.01.2.108!$AE$49
+Values,C201,"=IF(G$3=0,B201,IF(G$2<0,""Expired"",B201))"
+Values,A202,Process Recognization
+Values,B202,=server10.18.1.01.2.108!$AF$49
+Values,C202,"=IF(G$3=0,B202,IF(G$2<0,""Expired"",B202))"
+Values,C203,"=IF(G$3=0,B203,IF(G$2<0,""Expired"",B203))"
+Values,A204,Intrapersonal
+Values,C204,"=IF(G$3=0,B204,IF(G$2<0,""Expired"",B204))"
+Values,A205,Rank
+Values,B205,=server10.18.1.01.2.108!$AK$194
+Values,C205,"=IF(G$3=0,B205,IF(G$2<0,""Expired"",B205))"
+Values,A206,%age
+Values,B206,=server10.18.1.01.2.108!$AJ$194
+Values,C206,"=IF(G$3=0,B206,IF(G$2<0,""Expired"",B206))"
+Values,A207,Initiative
+Values,B207,=server10.18.1.01.2.108!$O$49
+Values,C207,"=IF(G$3=0,B207,IF(G$2<0,""Expired"",B207))"
+Values,A208,Motivational 
+Values,B208,=server10.18.1.01.2.108!$P$49
+Values,C208,"=IF(G$3=0,B208,IF(G$2<0,""Expired"",B208))"
+Values,C209,"=IF(G$3=0,B209,IF(G$2<0,""Expired"",B209))"
+Values,A210,Interpersonal
+Values,C210,"=IF(G$3=0,B210,IF(G$2<0,""Expired"",B210))"
+Values,A211,Rank
+Values,B211,=server10.18.1.01.2.108!$AK$190
+Values,C211,"=IF(G$3=0,B211,IF(G$2<0,""Expired"",B211))"
+Values,A212,%age
+Values,B212,=server10.18.1.01.2.108!$AJ$190
+Values,C212,"=IF(G$3=0,B212,IF(G$2<0,""Expired"",B212))"
+Values,A213,Social Behaviour
+Values,B213,=server10.18.1.01.2.108!$AA$49
+Values,C213,"=IF(G$3=0,B213,IF(G$2<0,""Expired"",B213))"
+Values,A214,Memory Formation
+Values,B214,=server10.18.1.01.2.108!$AB$49
+Values,C214,"=IF(G$3=0,B214,IF(G$2<0,""Expired"",B214))"
+Values,C215,"=IF(G$3=0,B215,IF(G$2<0,""Expired"",B215))"
+Values,A216,Bodiliy Kinestestics
+Values,C216,"=IF(G$3=0,B216,IF(G$2<0,""Expired"",B216))"
+Values,A217,Rank
+Values,B217,=server10.18.1.01.2.108!$AK$197
+Values,C217,"=IF(G$3=0,B217,IF(G$2<0,""Expired"",B217))"
+Values,A218,%age
+Values,B218,=server10.18.1.01.2.108!$AJ$197
+Values,C218,"=IF(G$3=0,B218,IF(G$2<0,""Expired"",B218))"
+Values,A219,Fine Motor
+Values,B219,=server10.18.1.01.2.108!$T$49
+Values,C219,"=IF(G$3=0,B219,IF(G$2<0,""Expired"",B219))"
+Values,A220,Sensory Intigration
+Values,B220,=server10.18.1.01.2.108!$U$49
+Values,C220,"=IF(G$3=0,B220,IF(G$2<0,""Expired"",B220))"
+Values,C221,"=IF(G$3=0,B221,IF(G$2<0,""Expired"",B221))"
+Values,A222,Naturalistic 
+Values,C222,"=IF(G$3=0,B222,IF(G$2<0,""Expired"",B222))"
+Values,A223,Rank
+Values,B223,=server10.18.1.01.2.108!$AK$193
+Values,C223,"=IF(G$3=0,B223,IF(G$2<0,""Expired"",B223))"
+Values,A224,%age
+Values,B224,=server10.18.1.01.2.108!$AJ$193
+Values,C224,"=IF(G$3=0,B224,IF(G$2<0,""Expired"",B224))"
+Values,C225,"=IF(G$3=0,B225,IF(G$2<0,""Expired"",B225))"
+Values,A226,McKanze Theory
+Values,C226,"=IF(G$3=0,B226,IF(G$2<0,""Expired"",B226))"
+Values,A227,Analytical
+Values,B227,=server10.18.1.01.2.108!$Z$58
+Values,C227,"=IF(G$3=0,B227,IF(G$2<0,""Expired"",B227))"
+Values,A228,Interactive
+Values,B228,=server10.18.1.01.2.108!$AB$58
+Values,C228,"=IF(G$3=0,B228,IF(G$2<0,""Expired"",B228))"
+Values,A229,Introspective
+Values,B229,=server10.18.1.01.2.108!$AA$58
+Values,C229,"=IF(G$3=0,B229,IF(G$2<0,""Expired"",B229))"
+Values,C230,"=IF(G$3=0,B230,IF(G$2<0,""Expired"",B230))"
+Values,A231,Carrier Domain
+Values,C231,"=IF(G$3=0,B231,IF(G$2<0,""Expired"",B231))"
+Values,A232,Medical 
+Values,B232,=server10.18.1.01.2.108!AG$64
+Values,C232,"=IF(G$3=0,B232,IF(G$2<0,""Expired"",B232))"
+Values,A233,Engineering
+Values,B233,=server10.18.1.01.2.108!AH$64
+Values,C233,"=IF(G$3=0,B233,IF(G$2<0,""Expired"",B233))"
+Values,A234,Music
+Values,B234,=server10.18.1.01.2.108!AI$64
+Values,C234,"=IF(G$3=0,B234,IF(G$2<0,""Expired"",B234))"
+Values,A235,Life Science
+Values,B235,=server10.18.1.01.2.108!AJ$64
+Values,C235,"=IF(G$3=0,B235,IF(G$2<0,""Expired"",B235))"
+Values,A236,Designing 
+Values,B236,=server10.18.1.01.2.108!AK$64
+Values,C236,"=IF(G$3=0,B236,IF(G$2<0,""Expired"",B236))"
+Values,A237,Weather & Environment Science
+Values,B237,=server10.18.1.01.2.108!AL$64
+Values,C237,"=IF(G$3=0,B237,IF(G$2<0,""Expired"",B237))"
+Values,A238,Banking & Finance
+Values,B238,=server10.18.1.01.2.108!AM$64
+Values,C238,"=IF(G$3=0,B238,IF(G$2<0,""Expired"",B238))"
+Values,A239,Mass & Media Communication
+Values,B239,=server10.18.1.01.2.108!AN$64
+Values,C239,"=IF(G$3=0,B239,IF(G$2<0,""Expired"",B239))"
+Values,A240,Literature
+Values,B240,=server10.18.1.01.2.108!AO$64
+Values,C240,"=IF(G$3=0,B240,IF(G$2<0,""Expired"",B240))"
+Values,A241,Mathematics
+Values,B241,=server10.18.1.01.2.108!AP$64
+Values,C241,"=IF(G$3=0,B241,IF(G$2<0,""Expired"",B241))"
+Values,A242,Management 
+Values,B242,=server10.18.1.01.2.108!AQ$64
+Values,C242,"=IF(G$3=0,B242,IF(G$2<0,""Expired"",B242))"
+Values,A243,Public & Political Affairs
+Values,B243,=server10.18.1.01.2.108!AR$64
+Values,C243,"=IF(G$3=0,B243,IF(G$2<0,""Expired"",B243))"
+Values,A244,Psychology
+Values,B244,=server10.18.1.01.2.108!AS$64
+Values,C244,"=IF(G$3=0,B244,IF(G$2<0,""Expired"",B244))"
+Values,A245,Foreign Language
+Values,B245,=server10.18.1.01.2.108!AT$64
+Values,C245,"=IF(G$3=0,B245,IF(G$2<0,""Expired"",B245))"
+Values,A246,Sports 
+Values,B246,=server10.18.1.01.2.108!AU$64
+Values,C246,"=IF(G$3=0,B246,IF(G$2<0,""Expired"",B246))"
+Values,A247,Defence
+Values,B247,=server10.18.1.01.2.108!AV$64
+Values,C247,"=IF(G$3=0,B247,IF(G$2<0,""Expired"",B247))"
+Values,A248,Entrepreneur
+Values,B248,=server10.18.1.01.2.108!AW$64
+Values,C248,"=IF(G$3=0,B248,IF(G$2<0,""Expired"",B248))"
+Values,A249,Consultancy Services
+Values,B249,=server10.18.1.01.2.108!AX$64
+Values,C249,"=IF(G$3=0,B249,IF(G$2<0,""Expired"",B249))"
+Values,A250,Computers
+Values,B250,=server10.18.1.01.2.108!AY$64
+Values,C250,"=IF(G$3=0,B250,IF(G$2<0,""Expired"",B250))"
+Values,A251,Lawyer
+Values,B251,=server10.18.1.01.2.108!AZ$64
+Values,C251,"=IF(G$3=0,B251,IF(G$2<0,""Expired"",B251))"
+Values,A252,Choreographer
+Values,B252,=server10.18.1.01.2.108!BA$64
+Values,C252,"=IF(G$3=0,B252,IF(G$2<0,""Expired"",B252))"
+Values,A253,=[4]Sheet1!$BB$61
+Values,B253,=server10.18.1.01.2.108!BB$64
+Values,C253,"=IF(G$3=0,B253,IF(G$2<0,""Expired"",B253))"
+Values,C254,"=IF(G$3=0,B254,IF(G$2<0,""Expired"",B254))"
+Values,A255,Mathematician 
+Values,B255,=server10.18.1.01.2.108!AC95
+Values,C255,"=IF(G$3=0,B255,IF(G$2<0,""Expired"",B255))"
+Values,A256,Chemical Expert
+Values,B256,=server10.18.1.01.2.108!AC96
+Values,C256,"=IF(G$3=0,B256,IF(G$2<0,""Expired"",B256))"
+Values,A257,Accountant
+Values,B257,=server10.18.1.01.2.108!AC97
+Values,C257,"=IF(G$3=0,B257,IF(G$2<0,""Expired"",B257))"
+Values,A258,Actuary 
+Values,B258,=server10.18.1.01.2.108!AC98
+Values,C258,"=IF(G$3=0,B258,IF(G$2<0,""Expired"",B258))"
+Values,A259,Chartered Accountant
+Values,B259,=server10.18.1.01.2.108!AC99
+Values,C259,"=IF(G$3=0,B259,IF(G$2<0,""Expired"",B259))"
+Values,A260,HR Management 
+Values,B260,=server10.18.1.01.2.108!AC100
+Values,C260,"=IF(G$3=0,B260,IF(G$2<0,""Expired"",B260))"
+Values,A261,Business Management 
+Values,B261,=server10.18.1.01.2.108!AC101
+Values,C261,"=IF(G$3=0,B261,IF(G$2<0,""Expired"",B261))"
+Values,A262,Tourism Management 
+Values,B262,=server10.18.1.01.2.108!AC102
+Values,C262,"=IF(G$3=0,B262,IF(G$2<0,""Expired"",B262))"
+Values,A263,Politician 
+Values,B263,=server10.18.1.01.2.108!AC103
+Values,C263,"=IF(G$3=0,B263,IF(G$2<0,""Expired"",B263))"
+Values,A264,Lawyer 
+Values,B264,=server10.18.1.01.2.108!AC104
+Values,C264,"=IF(G$3=0,B264,IF(G$2<0,""Expired"",B264))"
+Values,A265,Judge
+Values,B265,=server10.18.1.01.2.108!AC105
+Values,C265,"=IF(G$3=0,B265,IF(G$2<0,""Expired"",B265))"
+Values,A266,Public Relation Officer 
+Values,B266,=server10.18.1.01.2.108!AC106
+Values,C266,"=IF(G$3=0,B266,IF(G$2<0,""Expired"",B266))"
+Values,A267,Psychologist 
+Values,B267,=server10.18.1.01.2.108!AC107
+Values,C267,"=IF(G$3=0,B267,IF(G$2<0,""Expired"",B267))"
+Values,A268,Career Counsellor 
+Values,B268,=server10.18.1.01.2.108!AC108
+Values,C268,"=IF(G$3=0,B268,IF(G$2<0,""Expired"",B268))"
+Values,A269,Mediator 
+Values,B269,=server10.18.1.01.2.108!AC109
+Values,C269,"=IF(G$3=0,B269,IF(G$2<0,""Expired"",B269))"
+Values,A270,Translator 
+Values,B270,=server10.18.1.01.2.108!AC110
+Values,C270,"=IF(G$3=0,B270,IF(G$2<0,""Expired"",B270))"
+Values,A271,Interpreter
+Values,B271,=server10.18.1.01.2.108!AC111
+Values,C271,"=IF(G$3=0,B271,IF(G$2<0,""Expired"",B271))"
+Values,A272,News Reader 
+Values,B272,=server10.18.1.01.2.108!AC112
+Values,C272,"=IF(G$3=0,B272,IF(G$2<0,""Expired"",B272))"
+Values,A273,Trainer 
+Values,B273,=server10.18.1.01.2.108!AC113
+Values,C273,"=IF(G$3=0,B273,IF(G$2<0,""Expired"",B273))"
+Values,A274,Language Researcher
+Values,B274,=server10.18.1.01.2.108!AC114
+Values,C274,"=IF(G$3=0,B274,IF(G$2<0,""Expired"",B274))"
+Values,A275,Cricket 
+Values,B275,=server10.18.1.01.2.108!AC115
+Values,C275,"=IF(G$3=0,B275,IF(G$2<0,""Expired"",B275))"
+Values,A276,Tennis 
+Values,B276,=server10.18.1.01.2.108!AC116
+Values,C276,"=IF(G$3=0,B276,IF(G$2<0,""Expired"",B276))"
+Values,A277,Snooker 
+Values,B277,=server10.18.1.01.2.108!AC117
+Values,C277,"=IF(G$3=0,B277,IF(G$2<0,""Expired"",B277))"
+Values,A278,Police 
+Values,B278,=server10.18.1.01.2.108!AC119
+Values,C278,"=IF(G$3=0,B278,IF(G$2<0,""Expired"",B278))"
+Values,A279,Fire Brigade Officer 
+Values,B279,=server10.18.1.01.2.108!AC120
+Values,C279,"=IF(G$3=0,B279,IF(G$2<0,""Expired"",B279))"
+Values,A280,National Disaster Management System
+Values,B280,=server10.18.1.01.2.108!AC121
+Values,C280,"=IF(G$3=0,B280,IF(G$2<0,""Expired"",B280))"
+Values,A281,Athlete
+Values,B281,=server10.18.1.01.2.108!AC122
+Values,C281,"=IF(G$3=0,B281,IF(G$2<0,""Expired"",B281))"
+Values,A282,Front office
+Values,B282,=B266
+Values,C282,"=IF(G$3=0,B282,IF(G$2<0,""Expired"",B282))"
+Values,A283,Food Inspector
+Values,B283,=B278
+Values,C283,"=IF(G$3=0,B283,IF(G$2<0,""Expired"",B283))"
+Values,A284,House Keeping
+Values,B284,=B371
+Values,C284,"=IF(G$3=0,B284,IF(G$2<0,""Expired"",B284))"
+Values,A285,Kitchen Management
+Values,B285,=B260
+Values,C285,"=IF(G$3=0,B285,IF(G$2<0,""Expired"",B285))"
+Values,C286,"=IF(G$3=0,B286,IF(G$2<0,""Expired"",B286))"
+Values,A287,Physicist 
+Values,B287,=server10.18.1.01.2.108!AC157
+Values,C287,"=IF(G$3=0,B287,IF(G$2<0,""Expired"",B287))"
+Values,A288,Business Analyst
+Values,B288,=server10.18.1.01.2.108!AC158
+Values,C288,"=IF(G$3=0,B288,IF(G$2<0,""Expired"",B288))"
+Values,A289,Statistician
+Values,B289,=server10.18.1.01.2.108!AC159
+Values,C289,"=IF(G$3=0,B289,IF(G$2<0,""Expired"",B289))"
+Values,A290,Economist 
+Values,B290,=server10.18.1.01.2.108!AC160
+Values,C290,"=IF(G$3=0,B290,IF(G$2<0,""Expired"",B290))"
+Values,A291,Company Secretary
+Values,B291,=server10.18.1.01.2.108!AC161
+Values,C291,"=IF(G$3=0,B291,IF(G$2<0,""Expired"",B291))"
+Values,A292,Marketing Management 
+Values,B292,=server10.18.1.01.2.108!AC162
+Values,C292,"=IF(G$3=0,B292,IF(G$2<0,""Expired"",B292))"
+Values,A293,Production Management 
+Values,B293,=server10.18.1.01.2.108!AC163
+Values,C293,"=IF(G$3=0,B293,IF(G$2<0,""Expired"",B293))"
+Values,A294,Production Management 
+Values,B294,=server10.18.1.01.2.108!AC164
+Values,C294,"=IF(G$3=0,B294,IF(G$2<0,""Expired"",B294))"
+Values,A295,IAS/IPS Officer
+Values,B295,=server10.18.1.01.2.108!AC165
+Values,C295,"=IF(G$3=0,B295,IF(G$2<0,""Expired"",B295))"
+Values,A296,Teacher/Profession
+Values,B296,=server10.18.1.01.2.108!AC166
+Values,C296,"=IF(G$3=0,B296,IF(G$2<0,""Expired"",B296))"
+Values,A297,Administrator
+Values,B297,=server10.18.1.01.2.108!AC167
+Values,C297,"=IF(G$3=0,B297,IF(G$2<0,""Expired"",B297))"
+Values,A298,Counsellor
+Values,B298,=server10.18.1.01.2.108!AC168
+Values,C298,"=IF(G$3=0,B298,IF(G$2<0,""Expired"",B298))"
+Values,A299,Marriage Counsellor
+Values,B299,=server10.18.1.01.2.108!AC169
+Values,C299,"=IF(G$3=0,B299,IF(G$2<0,""Expired"",B299))"
+Values,A300,Parenting Counsellor
+Values,B300,=server10.18.1.01.2.108!AC170
+Values,C300,"=IF(G$3=0,B300,IF(G$2<0,""Expired"",B300))"
+Values,A301,Spiritual Leader 
+Values,B301,=server10.18.1.01.2.108!AC171
+Values,C301,"=IF(G$3=0,B301,IF(G$2<0,""Expired"",B301))"
+Values,A302,Language Teacher 
+Values,B302,=server10.18.1.01.2.108!AC172
+Values,C302,"=IF(G$3=0,B302,IF(G$2<0,""Expired"",B302))"
+Values,A303,Grammar Expert 
+Values,B303,=server10.18.1.01.2.108!AC173
+Values,C303,"=IF(G$3=0,B303,IF(G$2<0,""Expired"",B303))"
+Values,A304,Anchor 
+Values,B304,=server10.18.1.01.2.108!AC174
+Values,C304,"=IF(G$3=0,B304,IF(G$2<0,""Expired"",B304))"
+Values,A305,Motivational Speaker
+Values,B305,=server10.18.1.01.2.108!AC175
+Values,C305,"=IF(G$3=0,B305,IF(G$2<0,""Expired"",B305))"
+Values,A306,Speech Therapist
+Values,B306,=server10.18.1.01.2.108!AC176
+Values,C306,"=IF(G$3=0,B306,IF(G$2<0,""Expired"",B306))"
+Values,A307,Football
+Values,B307,=server10.18.1.01.2.108!AC177
+Values,C307,"=IF(G$3=0,B307,IF(G$2<0,""Expired"",B307))"
+Values,A308,Swimming 
+Values,B308,=server10.18.1.01.2.108!AC178
+Values,C308,"=IF(G$3=0,B308,IF(G$2<0,""Expired"",B308))"
+Values,A309,Carom
+Values,B309,=server10.18.1.01.2.108!AC179
+Values,C309,"=IF(G$3=0,B309,IF(G$2<0,""Expired"",B309))"
+Values,A310,CRPF
+Values,B310,=server10.18.1.01.2.108!AC181
+Values,C310,"=IF(G$3=0,B310,IF(G$2<0,""Expired"",B310))"
+Values,A311,Navy
+Values,B311,=server10.18.1.01.2.108!AC181
+Values,C311,"=IF(G$3=0,B311,IF(G$2<0,""Expired"",B311))"
+Values,A312,Nurse 
+Values,B312,=server10.18.1.01.2.108!AC182
+Values,C312,"=IF(G$3=0,B312,IF(G$2<0,""Expired"",B312))"
+Values,A313,Shooter
+Values,B313,=server10.18.1.01.2.108!AC183
+Values,C313,"=IF(G$3=0,B313,IF(G$2<0,""Expired"",B313))"
+Values,A314,Security Manager
+Values,B314,=B310
+Values,C314,"=IF(G$3=0,B314,IF(G$2<0,""Expired"",B314))"
+Values,A315,Head Cook
+Values,B315,=B283
+Values,C315,"=IF(G$3=0,B315,IF(G$2<0,""Expired"",B315))"
+Values,A316,Restaurant Manager
+Values,B316,=B262
+Values,C316,"=IF(G$3=0,B316,IF(G$2<0,""Expired"",B316))"
+Values,A317,Sales & Marketing
+Values,B317,=B292
+Values,C317,"=IF(G$3=0,B317,IF(G$2<0,""Expired"",B317))"
+Values,C318,"=IF(G$3=0,B318,IF(G$2<0,""Expired"",B318))"
+Values,A319,Doctor 
+Values,B319,=server10.18.1.01.2.108!AC62
+Values,C319,"=IF(G$3=0,B319,IF(G$2<0,""Expired"",B319))"
+Values,A320,Nutritionist
+Values,B320,=server10.18.1.01.2.108!AC63
+Values,C320,"=IF(G$3=0,B320,IF(G$2<0,""Expired"",B320))"
+Values,A321,Medical Officer 
+Values,B321,=server10.18.1.01.2.108!AC64
+Values,C321,"=IF(G$3=0,B321,IF(G$2<0,""Expired"",B321))"
+Values,A322,Chemist
+Values,B322,=server10.18.1.01.2.108!AC65
+Values,C322,"=IF(G$3=0,B322,IF(G$2<0,""Expired"",B322))"
+Values,A323,Chemical Engineering
+Values,B323,=server10.18.1.01.2.108!AC66
+Values,C323,"=IF(G$3=0,B323,IF(G$2<0,""Expired"",B323))"
+Values,A324,Electronics Engineering
+Values,B324,=server10.18.1.01.2.108!AC67
+Values,C324,"=IF(G$3=0,B324,IF(G$2<0,""Expired"",B324))"
+Values,A325,Electrical Engineering
+Values,B325,=server10.18.1.01.2.108!AC68
+Values,C325,"=IF(G$3=0,B325,IF(G$2<0,""Expired"",B325))"
+Values,A326,Aviation Engineering
+Values,B326,=server10.18.1.01.2.108!AC69
+Values,C326,"=IF(G$3=0,B326,IF(G$2<0,""Expired"",B326))"
+Values,A327,Music Teacher 
+Values,B327,=server10.18.1.01.2.108!AC70
+Values,C327,"=IF(G$3=0,B327,IF(G$2<0,""Expired"",B327))"
+Values,A328,Music Director 
+Values,B328,=server10.18.1.01.2.108!AC71
+Values,C328,"=IF(G$3=0,B328,IF(G$2<0,""Expired"",B328))"
+Values,A329,Musical Instrument
+Values,B329,=server10.18.1.01.2.108!AC72
+Values,C329,"=IF(G$3=0,B329,IF(G$2<0,""Expired"",B329))"
+Values,A330,Voice Recognizer 
+Values,B330,=server10.18.1.01.2.108!AC73
+Values,C330,"=IF(G$3=0,B330,IF(G$2<0,""Expired"",B330))"
+Values,A331,Dancer
+Values,B331,=server10.18.1.01.2.108!AC74
+Values,C331,"=IF(G$3=0,B331,IF(G$2<0,""Expired"",B331))"
+Values,A332,Biology Teacher 
+Values,B332,=server10.18.1.01.2.108!AC75
+Values,C332,"=IF(G$3=0,B332,IF(G$2<0,""Expired"",B332))"
+Values,A333,Biotechnology 
+Values,B333,=server10.18.1.01.2.108!AC76
+Values,C333,"=IF(G$3=0,B333,IF(G$2<0,""Expired"",B333))"
+Values,A334,Botany Professor
+Values,B334,=server10.18.1.01.2.108!AC77
+Values,C334,"=IF(G$3=0,B334,IF(G$2<0,""Expired"",B334))"
+Values,A335,Fashion Designer 
+Values,B335,=server10.18.1.01.2.108!AC78
+Values,C335,"=IF(G$3=0,B335,IF(G$2<0,""Expired"",B335))"
+Values,A336,Architect
+Values,B336,=server10.18.1.01.2.108!AC79
+Values,C336,"=IF(G$3=0,B336,IF(G$2<0,""Expired"",B336))"
+Values,A337,Web Designer 
+Values,B337,=server10.18.1.01.2.108!AC80
+Values,C337,"=IF(G$3=0,B337,IF(G$2<0,""Expired"",B337))"
+Values,A338,Software Designer 
+Values,B338,=server10.18.1.01.2.108!AC81
+Values,C338,"=IF(G$3=0,B338,IF(G$2<0,""Expired"",B338))"
+Values,A339,Geography Professor
+Values,B339,=server10.18.1.01.2.108!AC82
+Values,C339,"=IF(G$3=0,B339,IF(G$2<0,""Expired"",B339))"
+Values,A340,Researcher
+Values,B340,=server10.18.1.01.2.108!AC83
+Values,C340,"=IF(G$3=0,B340,IF(G$2<0,""Expired"",B340))"
+Values,A341,Soil Researcher 
+Values,B341,=server10.18.1.01.2.108!AC84
+Values,C341,"=IF(G$3=0,B341,IF(G$2<0,""Expired"",B341))"
+Values,A342,Agriculturist
+Values,B342,=server10.18.1.01.2.108!AC85
+Values,C342,"=IF(G$3=0,B342,IF(G$2<0,""Expired"",B342))"
+Values,A343,Chartered 
+Values,B343,=server10.18.1.01.2.108!AC86
+Values,C343,"=IF(G$3=0,B343,IF(G$2<0,""Expired"",B343))"
+Values,A344,Mutual 
+Values,B344,=server10.18.1.01.2.108!AC87
+Values,C344,"=IF(G$3=0,B344,IF(G$2<0,""Expired"",B344))"
+Values,A345,Investment Banker 
+Values,B345,=server10.18.1.01.2.108!AC88
+Values,C345,"=IF(G$3=0,B345,IF(G$2<0,""Expired"",B345))"
+Values,A346,Wealth Manager
+Values,B346,=server10.18.1.01.2.108!AC89
+Values,C346,"=IF(G$3=0,B346,IF(G$2<0,""Expired"",B346))"
+Values,A347,Language Expert 
+Values,B347,=server10.18.1.01.2.108!AC90
+Values,C347,"=IF(G$3=0,B347,IF(G$2<0,""Expired"",B347))"
+Values,A348,Anchor/Radio Jockey
+Values,B348,=server10.18.1.01.2.108!AC91
+Values,C348,"=IF(G$3=0,B348,IF(G$2<0,""Expired"",B348))"
+Values,A349,Writer/Author
+Values,B349,=server10.18.1.01.2.108!AC92
+Values,C349,"=IF(G$3=0,B349,IF(G$2<0,""Expired"",B349))"
+Values,A350,News Editor
+Values,B350,=server10.18.1.01.2.108!AC93
+Values,C350,"=IF(G$3=0,B350,IF(G$2<0,""Expired"",B350))"
+Values,A351,Hindi/English Teacher 
+Values,B351,=server10.18.1.01.2.108!AC94
+Values,C351,"=IF(G$3=0,B351,IF(G$2<0,""Expired"",B351))"
+Values,A352,Philosopher 
+Values,B352,=server10.18.1.01.2.108!AC95
+Values,C352,"=IF(G$3=0,B352,IF(G$2<0,""Expired"",B352))"
+Values,C353,"=IF(G$3=0,B353,IF(G$2<0,""Expired"",B353))"
+Values,A354,Pharmacist 
+Values,B354,=server10.18.1.01.2.108!AC123
+Values,C354,"=IF(G$3=0,B354,IF(G$2<0,""Expired"",B354))"
+Values,A355,Drug Officer 
+Values,B355,=server10.18.1.01.2.108!AC124
+Values,C355,"=IF(G$3=0,B355,IF(G$2<0,""Expired"",B355))"
+Values,A356,Surgeon
+Values,B356,=server10.18.1.01.2.108!AC125
+Values,C356,"=IF(G$3=0,B356,IF(G$2<0,""Expired"",B356))"
+Values,A357,Food Inspector
+Values,B357,=server10.18.1.01.2.108!AC126
+Values,C357,"=IF(G$3=0,B357,IF(G$2<0,""Expired"",B357))"
+Values,A358,Mechanical Engineering 
+Values,B358,=server10.18.1.01.2.108!AC127
+Values,C358,"=IF(G$3=0,B358,IF(G$2<0,""Expired"",B358))"
+Values,A359,Computer Engineering 
+Values,B359,=server10.18.1.01.2.108!AC128
+Values,C359,"=IF(G$3=0,B359,IF(G$2<0,""Expired"",B359))"
+Values,A360,Production Engineering
+Values,B360,=server10.18.1.01.2.108!AC129
+Values,C360,"=IF(G$3=0,B360,IF(G$2<0,""Expired"",B360))"
+Values,A361,Sound Engineering
+Values,B361,=server10.18.1.01.2.108!AC130
+Values,C361,"=IF(G$3=0,B361,IF(G$2<0,""Expired"",B361))"
+Values,A362,Music Composer
+Values,B362,=server10.18.1.01.2.108!AC131
+Values,C362,"=IF(G$3=0,B362,IF(G$2<0,""Expired"",B362))"
+Values,A363,Singer
+Values,B363,=server10.18.1.01.2.108!AC132
+Values,C363,"=IF(G$3=0,B363,IF(G$2<0,""Expired"",B363))"
+Values,A364,Piano Artist
+Values,B364,=server10.18.1.01.2.108!AC133
+Values,C364,"=IF(G$3=0,B364,IF(G$2<0,""Expired"",B364))"
+Values,A365,Guitar Artist
+Values,B365,=server10.18.1.01.2.108!AC134
+Values,C365,"=IF(G$3=0,B365,IF(G$2<0,""Expired"",B365))"
+Values,A366,Choreographer
+Values,B366,=server10.18.1.01.2.108!AC135
+Values,C366,"=IF(G$3=0,B366,IF(G$2<0,""Expired"",B366))"
+Values,A367,Pathology Research
+Values,B367,=server10.18.1.01.2.108!AC136
+Values,C367,"=IF(G$3=0,B367,IF(G$2<0,""Expired"",B367))"
+Values,A368,Veterinary Doctor 
+Values,B368,=server10.18.1.01.2.108!AC137
+Values,C368,"=IF(G$3=0,B368,IF(G$2<0,""Expired"",B368))"
+Values,A369,Plant Researcher
+Values,B369,=server10.18.1.01.2.108!AC138
+Values,C369,"=IF(G$3=0,B369,IF(G$2<0,""Expired"",B369))"
+Values,A370,Map Designer 
+Values,B370,=server10.18.1.01.2.108!AC139
+Values,C370,"=IF(G$3=0,B370,IF(G$2<0,""Expired"",B370))"
+Values,A371,Interior Designer 
+Values,B371,=server10.18.1.01.2.108!AC140
+Values,C371,"=IF(G$3=0,B371,IF(G$2<0,""Expired"",B371))"
+Values,A372,Car/Bike Designer
+Values,B372,=server10.18.1.01.2.108!AC141
+Values,C372,"=IF(G$3=0,B372,IF(G$2<0,""Expired"",B372))"
+Values,A373,Wedding Planner 
+Values,B373,=server10.18.1.01.2.108!AC142
+Values,C373,"=IF(G$3=0,B373,IF(G$2<0,""Expired"",B373))"
+Values,A374,Geo-science 
+Values,B374,=server10.18.1.01.2.108!AC143
+Values,C374,"=IF(G$3=0,B374,IF(G$2<0,""Expired"",B374))"
+Values,A375,Archaeology
+Values,B375,=server10.18.1.01.2.108!AC144
+Values,C375,"=IF(G$3=0,B375,IF(G$2<0,""Expired"",B375))"
+Values,A376,Water Harvester
+Values,B376,=server10.18.1.01.2.108!AC145
+Values,C376,"=IF(G$3=0,B376,IF(G$2<0,""Expired"",B376))"
+Values,A377,Forest Officer 
+Values,B377,=server10.18.1.01.2.108!AC146
+Values,C377,"=IF(G$3=0,B377,IF(G$2<0,""Expired"",B377))"
+Values,A378,Financial Planner
+Values,B378,=server10.18.1.01.2.108!AC147
+Values,C378,"=IF(G$3=0,B378,IF(G$2<0,""Expired"",B378))"
+Values,A379,Tax Consultant
+Values,B379,=server10.18.1.01.2.108!AC148
+Values,C379,"=IF(G$3=0,B379,IF(G$2<0,""Expired"",B379))"
+Values,A380,Equity Researcher 
+Values,B380,=server10.18.1.01.2.108!AC149
+Values,C380,"=IF(G$3=0,B380,IF(G$2<0,""Expired"",B380))"
+Values,A381,Bank Teller 
+Values,B381,=server10.18.1.01.2.108!AC150
+Values,C381,"=IF(G$3=0,B381,IF(G$2<0,""Expired"",B381))"
+Values,A382,News Reader 
+Values,B382,=server10.18.1.01.2.108!AC151
+Values,C382,"=IF(G$3=0,B382,IF(G$2<0,""Expired"",B382))"
+Values,A383,Poet 
+Values,B383,=server10.18.1.01.2.108!AC152
+Values,C383,"=IF(G$3=0,B383,IF(G$2<0,""Expired"",B383))"
+Values,A384,Journalist 
+Values,B384,=server10.18.1.01.2.108!AC153
+Values,C384,"=IF(G$3=0,B384,IF(G$2<0,""Expired"",B384))"
+Values,A385,Public Relation Officer 
+Values,B385,=server10.18.1.01.2.108!AC154
+Values,C385,"=IF(G$3=0,B385,IF(G$2<0,""Expired"",B385))"
+Values,A386,Poet 
+Values,B386,=server10.18.1.01.2.108!AC155
+Values,C386,"=IF(G$3=0,B386,IF(G$2<0,""Expired"",B386))"
+Values,A387,Grammar Expert
+Values,B387,=server10.18.1.01.2.108!AC156
+Values,C387,"=IF(G$3=0,B387,IF(G$2<0,""Expired"",B387))"
+Values,C388,"=IF(G$3=0,B388,IF(G$2<0,""Expired"",B388))"
+Values,A389,Singing
+Values,B389,=server10.18.1.01.2.108!$AN70
+Values,C389,"=IF(G$3=0,B389,IF(G$2<0,""Expired"",B389))"
+Values,A390,Acting/Drama
+Values,B390,=server10.18.1.01.2.108!$AN71
+Values,C390,"=IF(G$3=0,B390,IF(G$2<0,""Expired"",B390))"
+Values,A391,Swimming
+Values,B391,=server10.18.1.01.2.108!$AN72
+Values,C391,"=IF(G$3=0,B391,IF(G$2<0,""Expired"",B391))"
+Values,A392,Horse Riding
+Values,B392,=server10.18.1.01.2.108!$AN73
+Values,C392,"=IF(G$3=0,B392,IF(G$2<0,""Expired"",B392))"
+Values,A393,Chess
+Values,B393,=server10.18.1.01.2.108!$AN74
+Values,C393,"=IF(G$3=0,B393,IF(G$2<0,""Expired"",B393))"
+Values,A394,Yoga
+Values,B394,=server10.18.1.01.2.108!$AN75
+Values,C394,"=IF(G$3=0,B394,IF(G$2<0,""Expired"",B394))"
+Values,A395,Foreign Language
+Values,B395,=server10.18.1.01.2.108!$AN76
+Values,C395,"=IF(G$3=0,B395,IF(G$2<0,""Expired"",B395))"
+Values,A396,Painting
+Values,B396,=server10.18.1.01.2.108!$AN77
+Values,C396,"=IF(G$3=0,B396,IF(G$2<0,""Expired"",B396))"
+Values,A397,Cycling
+Values,B397,=server10.18.1.01.2.108!$AN78
+Values,C397,"=IF(G$3=0,B397,IF(G$2<0,""Expired"",B397))"
+Values,A398,Trekking
+Values,B398,=server10.18.1.01.2.108!$AN79
+Values,C398,"=IF(G$3=0,B398,IF(G$2<0,""Expired"",B398))"
+Values,A399,Outdoor Games
+Values,B399,=server10.18.1.01.2.108!$AN80
+Values,C399,"=IF(G$3=0,B399,IF(G$2<0,""Expired"",B399))"
+Values,A400,Photography
+Values,B400,=server10.18.1.01.2.108!$AN81
+Values,C400,"=IF(G$3=0,B400,IF(G$2<0,""Expired"",B400))"
+Values,A401,Musical Instrument
+Values,B401,=server10.18.1.01.2.108!$AN82
+Values,C401,"=IF(G$3=0,B401,IF(G$2<0,""Expired"",B401))"
+Values,A402,Debate
+Values,B402,=server10.18.1.01.2.108!$AN83
+Values,C402,"=IF(G$3=0,B402,IF(G$2<0,""Expired"",B402))"
+Values,A403,Cookery
+Values,B403,=server10.18.1.01.2.108!$AN84
+Values,C403,"=IF(G$3=0,B403,IF(G$2<0,""Expired"",B403))"
+Values,A404,Writing/Blogging
+Values,B404,=server10.18.1.01.2.108!$AN85
+Values,C404,"=IF(G$3=0,B404,IF(G$2<0,""Expired"",B404))"
+Values,A405,Aerobics
+Values,B405,=server10.18.1.01.2.108!$AN86
+Values,C405,"=IF(G$3=0,B405,IF(G$2<0,""Expired"",B405))"
+Values,A406,Poetry
+Values,B406,=server10.18.1.01.2.108!$AN87
+Values,C406,"=IF(G$3=0,B406,IF(G$2<0,""Expired"",B406))"
+Values,A407,Politics
+Values,B407,=server10.18.1.01.2.108!$AN88
+Values,C407,"=IF(G$3=0,B407,IF(G$2<0,""Expired"",B407))"
+Values,A408,Spiritual 
+Values,B408,=server10.18.1.01.2.108!$AN89
+Values,C408,"=IF(G$3=0,B408,IF(G$2<0,""Expired"",B408))"
+Values,A409,Social Activities
+Values,B409,=server10.18.1.01.2.108!$AN90
+Values,C409,"=IF(G$3=0,B409,IF(G$2<0,""Expired"",B409))"
+Values,A410,Book Reading
+Values,B410,=server10.18.1.01.2.108!$AN91
+Values,C410,"=IF(G$3=0,B410,IF(G$2<0,""Expired"",B410))"
+Values,C411,"=IF(G$3=0,B411,IF(G$2<0,""Expired"",B411))"
+Values,A412,Law
+Values,B412,=server10.18.1.01.2.108!$AN95
+Values,C412,"=IF(G$3=0,B412,IF(G$2<0,""Expired"",B412))"
+Values,A413,Journalism
+Values,B413,=server10.18.1.01.2.108!$AN96
+Values,C413,"=IF(G$3=0,B413,IF(G$2<0,""Expired"",B413))"
+Values,A414,Commerce
+Values,B414,=server10.18.1.01.2.108!$AN97
+Values,C414,"=IF(G$3=0,B414,IF(G$2<0,""Expired"",B414))"
+Values,A415,Computer
+Values,B415,=server10.18.1.01.2.108!$AN98
+Values,C415,"=IF(G$3=0,B415,IF(G$2<0,""Expired"",B415))"
+Values,A416,Economics
+Values,B416,=server10.18.1.01.2.108!$AN99
+Values,C416,"=IF(G$3=0,B416,IF(G$2<0,""Expired"",B416))"
+Values,A417,Mathematics
+Values,B417,=server10.18.1.01.2.108!$AN100
+Values,C417,"=IF(G$3=0,B417,IF(G$2<0,""Expired"",B417))"
+Values,A418,Physics
+Values,B418,=server10.18.1.01.2.108!$AN101
+Values,C418,"=IF(G$3=0,B418,IF(G$2<0,""Expired"",B418))"
+Values,A419,Chemistry
+Values,B419,=server10.18.1.01.2.108!$AN102
+Values,C419,"=IF(G$3=0,B419,IF(G$2<0,""Expired"",B419))"
+Values,A420,Biology
+Values,B420,=server10.18.1.01.2.108!$AN103
+Values,C420,"=IF(G$3=0,B420,IF(G$2<0,""Expired"",B420))"
+Values,A421,Geography
+Values,B421,=server10.18.1.01.2.108!$AN104
+Values,C421,"=IF(G$3=0,B421,IF(G$2<0,""Expired"",B421))"
+Values,A422,Management
+Values,B422,=server10.18.1.01.2.108!$AN105
+Values,C422,"=IF(G$3=0,B422,IF(G$2<0,""Expired"",B422))"
+Values,A423,History
+Values,B423,=server10.18.1.01.2.108!$AN106
+Values,C423,"=IF(G$3=0,B423,IF(G$2<0,""Expired"",B423))"
+Values,A424,English
+Values,B424,=server10.18.1.01.2.108!$AN107
+Values,C424,"=IF(G$3=0,B424,IF(G$2<0,""Expired"",B424))"
+Values,A425,Civics
+Values,B425,=server10.18.1.01.2.108!$AN108
+Values,C425,"=IF(G$3=0,B425,IF(G$2<0,""Expired"",B425))"
+Values,A426,Humanities
+Values,B426,=server10.18.1.01.2.108!$AN109
+Values,C426,"=IF(G$3=0,B426,IF(G$2<0,""Expired"",B426))"
+Values,A427,Foreign Language
+Values,B427,=server10.18.1.01.2.108!$AN110
+Values,C427,"=IF(G$3=0,B427,IF(G$2<0,""Expired"",B427))"
+Values,A428,Accounting
+Values,B428,=server10.18.1.01.2.108!$AN111
+Values,C428,"=IF(G$3=0,B428,IF(G$2<0,""Expired"",B428))"
+Values,A429,Visual Arts
+Values,B429,=server10.18.1.01.2.108!$AN112
+Values,C429,"=IF(G$3=0,B429,IF(G$2<0,""Expired"",B429))"
+Values,C430,"=IF(G$3=0,B430,IF(G$2<0,""Expired"",B430))"
+Values,A431,Taste
+Values,B431,=server10.18.1.01.2.108!Y$53
+Values,C431,"=IF(G$3=0,B431,IF(G$2<0,""Expired"",B431))"
+Values,A432,Smell
+Values,B432,=server10.18.1.01.2.108!Z$53
+Values,C432,"=IF(G$3=0,B432,IF(G$2<0,""Expired"",B432))"
+Values,A433,Touch
+Values,B433,=server10.18.1.01.2.108!AA$53
+Values,C433,"=IF(G$3=0,B433,IF(G$2<0,""Expired"",B433))"
+Values,A434,Listen
+Values,B434,=server10.18.1.01.2.108!AB$53
+Values,C434,"=IF(G$3=0,B434,IF(G$2<0,""Expired"",B434))"
+Values,A435,See
+Values,B435,=server10.18.1.01.2.108!AC$53
+Values,C435,"=IF(G$3=0,B435,IF(G$2<0,""Expired"",B435))"

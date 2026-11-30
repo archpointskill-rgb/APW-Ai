@@ -1,0 +1,6 @@
+{
+  "name": "EKASA Assessment & Member Platform",
+  "description": "Biometric DMIT, holistic wellbeing, member journey, and report studio for Arch Point Wellness Pvt. Ltd. (EKASA), Jaipur.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

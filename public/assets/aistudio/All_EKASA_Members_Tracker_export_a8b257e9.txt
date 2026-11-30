@@ -1,0 +1,1706 @@
+## Sheet name: Member Tracker
+MEMBER ▶ GO TO LATEST,,,,MEMBER DETAILS,,,,,,,,,,FIRST SESSION,,,,MODE,REPORT & TURNAROUND (promise 5 days · target 3 days),,,COUNSELLING DATES,,,,,,,,,,BRAINTAP SESSIONS,,,FOLLOW-UPS (due from Report Given date),,,,,,,,AUTO COUNTS,,,HELPERS (do not edit)
+S.No,Member ID,Date of Inquiry,Name,Mode of Inquiry,Referred By,Role,Personality Type,Service Taken,Payment (₹),Mobile,Email,Date of Birth,City,First Session Date (EKASA inputs taken),Text Message 1,Text Message 2,Text Message 3,Mode of Counselling,Report Given Date,#REF!,TAT Remark,Counselling 1 Date,Counselling 1 Remark,Counselling 1 Responsible,Testimonial,Counselling 2 Date,Counselling 2 Remark,Counselling 2 Responsible,Counselling 3 Date,Counselling 3 Remark,Counselling 3 Responsible,BrainTap 1,BrainTap 2,BrainTap 3,7 Days,15 Days,21 Days,30 Days,60 Days,90 Days,120 Days,Follow-up Remarks,Counselling Count,BrainTap Count,#REF!,Visit Date,Month,In Filter
+1,APG/0001,06-May-2005,Amit Khandelwal,Office,Team,Team,Eagle/Dove,EKASA Flower,Office,96940 55555,worldamit01@gmail.com,26-Dec-1979,Jaipur,10-Jul-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,10-Jul-2024,2024-07,0
+2,APG/0002,10-Feb-2007,Poonam Jain,Office,Team,Team,Dove/Dove,EKASA Flower,Office,96946 66669,poonamarchpoint@gmail.com,28-Dec-1980,Jaipur,10-Jul-2024,,,,,,,other,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,10-Jul-2024,2024-07,0
+3,APG/0003,,Pratap Khandelwal,Office,Team,Team,Dove/Dove,EKASA Flower,Office,8005814535,worldpratap29@gmail.com,29-Mar-2012,Jaipur,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+4,APG/0003,01-Sep-2005,Nagendra Saxena,Office,Team,Team,Dove/Dove,EKASA Flower,Office,9785226999,saxenanagendra1@gmail.com,29-Jun-1979,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Sep-2024,2024-09,0
+5,APG/0004,04-Jan-2023,Vasudha Goyal,Office,Team,Team,Eagle/Eagle,EKASA Flower,Office,99294 99000,vasudhagoyal85@gmail.com,21-Sep-1983,Jaipur,03-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,03-Aug-2024,2024-08,0
+6,APG/0005,04-Sep-2024,Neha Sharma,Office,Team,Team,Eagle/Owl,EKASA Flower,Office,8949511671,Ns54025@gmail.com,07-Jul-1988,Jaipur,31-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,31-Aug-2024,2024-08,0
+7,APG/0006,02-Dec-2024,Divya Baid,Office,Team,Team,Owl/Owl,EKASA Flower,Office,8956826565,dvyjn143@gmail.com,30-Jan-2001,Jaipur,05-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,05-Dec-2024,2024-12,0
+8,APG/0007,24-Apr-2024,Ayushi Sharma,Office,Team,Team,Eagle/Eagle,EKASA Flower,Office,9785328542,AS.AYUSHI25@GMAIL.COM,25-Jul-2000,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Sep-2024,2024-09,0
+9,APG/0008,24-Apr-2024,Dolly Sharma,Office,Team,Team,Dove/Dove,EKASA Flower,Office,9672612990,interiordesigner0769@gmail.com,26-Dec-1999,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Sep-2024,2024-09,0
+10,APG/0009,11-Mar-2024,Nitesh Bohra,Office,Team,Team,Owl/Owl,EKASA Seed,Office,9079725989,niteshbohra199823@gmail.com,23-Jan-1998,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,08-Sep-2024,2024-09,0
+11,APG/0010,10-Mar-2024,Vijay Brahmbhatt,Office,Team,Team,Owl/Owl,EKASA Seed,Office,8824533353,bharmbhattvijay@gmail.com,15-Jan-1996,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has done some activities, right now is busy, will continue soon",1,0,,08-Sep-2024,2024-09,0
+12,APG/0011,16-Dec-2024,Tushar Muchhal,Office,Team,Team,Dove/Dove,EKASA Seed,Office,8442004019,tusharmuchhal89788@gmail.com,03-Apr-2004,Jaipur,17-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has been doing activites, but not regularly, might come for testimonial",1,0,,17-May-2025,2025-05,0
+13,APG/0012,04-Aug-2025,Palak Sharma,Office,Team,Team,Eagle,EKASA Flower,Office,6377436545,palaksharma4869@gmail.com,21-Sep-2005,Jaipur,05-Aug-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,05-Aug-2025,2025-08,0
+14,APG/0013,23-Sep-2025,Shairal Chhabra,Office,Team,Team,Owl/Owl,EKASA,Office,6367403116,shairalchhabra4316@gmail.com,20-Apr-2005,Jaipur,23-Sep-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,23-Sep-2025,2025-09,0
+15,APG/0014,21-Nov-2024,Shiti Bhatanagar,Office,Team,Team,Eagle,EKASA Flower,Office,9833107173,shtbhatnagar@gmail.com,31-Jul-1990,Jaipur,19-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,19-Nov-2024,2024-11,0
+16,APG/0015,21-Mar-2024,Trupti Zawar,Office,Team,Team,Dove/Dove,EKASA Flower,Office,9373060938,truptizawar16@gmail.com,16-Nov-2000,Jaipur,12-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"not doing, but will do from now",1,0,,12-May-2025,2025-05,0
+17,APG/0016,01-Sep-2008,Satveer Singh,Office,Team,Team,Dove,EKASA Flower,Office,8955633775,Satveersingh@gmail.com,01-Jun-1988,Jaipur,03-Jun-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,03-Jun-2025,2025-06,0
+18,APG/0017,14-May-2024,Ravi Yogi,Office,Team,Team,Dove,EKASA Seed,Office,7976263484,Ravikumar@gmail.com,04-Jan-2003,Jaipur,15-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,15-May-2025,2025-05,0
+19,APG/0018,13-Nov-2024,Parul Gupta,Office,Team,Team,Dove,EKASA Seed,Office,9929596602,Gupta.parul39@gmail.com,28-Apr-1988,Jaipur,23-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,23-Apr-2025,2025-04,0
+20,APG/0019,15-May-2025,Mamta Choudhary,Office,Team,Team,Dove,EKASA Seed,Office,7661972963,mamtachoudhary199703@gmail.com,03-Jul-1997,Jaipur,15-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,15-May-2025,2025-05,0
+21,APG/0020,10-Nov-2025,Praveen Sharma,Office,Team,Team,,EKASA Seed,Office,8005923785,pvssharma92@gmail.com,,Jaipur,12-Nov-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,12-Nov-2025,2025-11,0
+22,APG/0021,01-Apr-2025,Nelli Vinay Rao,Office,Team,Team,Eagle,EKASA Flower,Office,7606831323,nellivinay0901@gmail.com,09-Jan-1998,Nagpur,02-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,incoming calls not available,1,0,,02-Apr-2025,2025-04,0
+23,APG/0022,01-Apr-2025,Sujay Tavhare,Office,Team,Team,Dove,EKASA Flower,Office,7558408959,sujaytavhare2374@gmail.com,05-Nov-2001,Nagpur,02-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"He is doing activities, and might send a testimonial video too",1,0,,02-Apr-2025,2025-04,0
+24,APG/0024,09-Jun-2025,Muskan Yadav,Office,Team,Team,Owl,EKASA Seed,Office,63786 36017,Muskan.y1012@gmail.com,10-Dec-2003,Jaipur,04-Sep-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,04-Sep-2025,2025-09,0
+25,APG/0025,16-Dec-2024,Kanishka Tambi,Office,Team,Team,Eagle,EKASA Seed,Office,861 909 3598,kanishkatambi22@gmail.com,29-Nov-2004,Jaipur,23-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,23-Dec-2024,2024-12,0
+26,APG/0026,06-Jan-2025,Harsh Agarwal,Office,Team,Team,Owl,EKASA Flower,Office,70142 07724,Harshagrawal6000.32@gmail.com,,Jaipur,03-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,03-Feb-2025,2025-02,0
+27,APG/0027,06-Jan-2025,Yati Mathur,Office,Team,Team,Dove,EKASA Flower,Office,83029 26217,yatimathur003@gmail.com,15-Jun-2003,Jaipur,04-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,04-Feb-2025,2025-02,0
+28,APG/0030,23-Apr-2025,Lekhraj Jonwal,Office,Team,Team,Dove,EKASA Seed,Office,9783183579,,15-Aug-1967,Jaipur,15-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,15-May-2025,2025-05,0
+29,APG/0031,24-Mar-2025,Nandini Kakrate,Office,Team,Team,Eagle,EKASA Flower,Office,,,01-Jul-2000,Jaipur,27-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,27-Mar-2025,2025-03,0
+30,APG/0032,06-Mar-2025,Nilay Trivedi,Office,Team,Team,,EKASA Seed,,93525 76988,nilayindia01@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Mar-2025,2025-03,0
+31,APG/0033,01-Feb-2025,Mahesh Kumar Soni,Office,Team,Team,,EKASA Seed,,90014 79378,maheshdesigner999@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,01-Feb-2025,2025-02,0
+32,APG/0034,21-Dec-2024,Nitin Kumar,Office,Team,Team,,EKASA Seed,,90014 79378,,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,21-Dec-2024,2024-12,0
+33,APG/0035,29-Oct-2025,Sonu Singh Gurjar (officeboy),Office,Team,Team,Owl,EKASA Seed,,78519 51824,,13-Feb-2006,Jaipur,20-Nov-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,20-Nov-2025,2025-11,0
+34,APG/0037,15-Dec-2024,Mandira Bhatnagar,Office,Team,Team,Eagle,EKASA Flower,,89668 33353,mandira4bhatnagar@gmail.com,05-Aug-1976,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,22-Feb-2025,2025-02,0
+35,APG/0038,02-Dec-2024,Rishabh Goyal,Office,Team,Team,Dove,EKASA Seed,,8306191080,,21-Oct-1994,Jaipur,04-Jan-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,04-Jan-2024,2024-01,0
+36,APG/0046,16-May-2025,Saloni Saxena,Office,Team,Team,Dove,EKASA Seed,,77289 77566,salonisaxena0004@gmail.com,04-Jan-1996,Jaipur,16-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,16-May-2025,2025-05,0
+37,APG/0047,12-May-2025,Aryan Vaid,Office,Team,Team,Dove,EKASA Flower,,7296999169,aryanvaid004@gmail.com,27-Nov-2004,Jaipur,12-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has been doing activities, havent been doing lately, is busy in exams right now",1,0,,12-May-2025,2025-05,0
+38,APG/0051,01-Mar-2024,Shubham Detwal,Office,Team,Team,Dove,EKASA Seed,,6367097556,shubhamdetwal45@gmail.com,12-Mar-2003,Jaipur,28-Sep-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Sep-2025,2025-09,0
+39,APG/0055,10-Jan-2025,Devesh Khandelwal,Office,Team,Team,Peacock,EKASA Flower,,83025 61716,khandelwaldevesh15@gmail.com,15-Mar-2004,Jaipur,11-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"not doing activity very frequently, also will come for the testimonial probably next month",1,0,,11-Jan-2025,2025-01,0
+40,APG/0056,16-Jun-2024,Shivangi Dadhich,Office,Team,Team,Dove,EKASA Seed,,96723 62330,shivangi92dadhich@gmail.com,12-Sep-1992,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Sep-2024,2024-09,0
+41,APG/0057,08-Sep-2024,Preeti Bapna,Office,Team,Team,Eagle,EKASA Flower,,98285 10369,bapna.777906@gmail.com,21-Mar-1979,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Sep-2024,2024-09,0
+42,APG/0058,20-May-2024,Archana Sharma,Office,Team,Team,Dove,EKASA Seed,,99280 94205,Archanasharma.palmist@gmail.com,07-Nov-1970,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,08-Sep-2024,2024-09,0
+43,APG/0059,01-Jul-2024,Rashmi Goyal,Office,Team,Team,Dove,EKASA Seed,,95879 08428,drrashmigoyal9@gmail.com,30-Jul-1997,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,08-Sep-2024,2024-09,0
+44,APG/0060,01-Jul-2024,Naresh Chelawal,Office,Team,Team,Eagle,EKASA Seed,,99287 56643,gurjardrnaresh@gmail.com,31-May-1998,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,08-Sep-2024,2024-09,0
+45,APG/0061,01-Jun-2024,Kirti Jain,Office,Team,Team,Eagle,EKASA Seed,,98843 15705,kirti.lsf@gmail.com,24-Sep-1982,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,08-Sep-2024,2024-09,0
+46,APG/0062,01-Jan-2019,Vijay Goel,Office,Team,Team,Eagle/Eagle,EKASA Seed,,80030 04666,goelvj@gmail.com,06-Feb-1974,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"will send these activities to his students, liked the activities too",1,0,,01-Jan-2019,2019-01,0
+47,APG/0063,31-Jul-2024,Shivalik Bhatia,,Amit Sir,Business man,Owl,EKASA Flower,"4,500",,,,Jaipur,31-Jul-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activities from now,1,0,,31-Jul-2024,2024-07,0
+48,APG/0064,02-Aug-2024,Rajkumar Dubey,,Amit Sir,,,EKASA Flower,"4,500",9521462321,,01-Jan-1978,Jaipur,02-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activities from now,1,0,,02-Aug-2024,2024-08,0
+49,APG/0065,03-Aug-2024,Dinesh Jain,,Amit Sir,,Owl,EKASA Flower,"4,500",9998863304,,25-Jan-1996,Jaipur,03-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,03-Aug-2024,2024-08,0
+50,APG/0066,03-Aug-2024,Rohit,,Amit Sir,,Dove,EKASA Flower,,9929309333,,07-Apr-1989,Jaipur,03-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,03-Aug-2024,2024-08,0
+51,APG/0067,07-Aug-2024,KD Singh,,Amit Sir,,Dove,EKASA Flower,"4,500",9887201158,,06-Dec-1977,Jaipur,07-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,has been doing activities,1,0,,07-Aug-2024,2024-08,0
+52,APG/0068,09-Aug-2024,Gajendra Singh,,Amit Sir,,Owl,EKASA Flower,"4,500",9928016530,,,Jaipur,09-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,09-Aug-2024,2024-08,0
+53,APG/0069,09-Aug-2024,Muskan Gupta,,Poonam,,Peacock,EKASA Seed,"2,100",7424948466,,12-Jun-2002,Jaipur,09-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,09-Aug-2024,2024-08,0
+54,APG/0070,10-Aug-2024,Gauransh,,Poonam,,Dove,EKASA Seed,"2,100",9571581581,,20-Sep-2013,Jaipur,10-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,10-Aug-2024,2024-08,0
+55,APG/0071,20-Aug-2024,Simran Swami,,Poonam/Pragya,,,EKASA Seed,,,,,Jaipur,20-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,20-Aug-2024,2024-08,0
+56,APG/0072,20-Aug-2024,Rahul Dadhich,,Amit Sir,,Dove,EKASA Flower,"4,500",9314531363,,05-Aug-1984,Jaipur,20-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activities from now,1,0,,20-Aug-2024,2024-08,0
+57,,20-Aug-2025,Madhu Sharma,,Amit Sir,,Eagle,EKASA Flower,"4,500",9166136063,,03-Oct-1984,Jaipur,20-Aug-2025,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,20-Aug-2025,2025-08,0
+58,,20-Aug-2026,Prakul Dadeech,,Amit Sir,,Dove,EKASA Flower,"4,500",9314531363,,08-Dec-2012,Jaipur,20-Aug-2026,,,,,,,,,,,,,,,,,,,,,,,,,Done,,,,0,0,,20-Aug-2026,2026-08,0
+59,APG/0073,23-Aug-2024,Rakesh Khandelwal,,Amit Sir,,Dove,EKASA Flower,"4,500",7850991796,,11-Feb-1980,Jaipur,23-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,23-Aug-2024,2024-08,0
+60,APG/0074,28-Aug-2024,Pratibha,,Amit Sir,,Dove,EKASA Seed,,8385979005,,07-Jul-1986,Jaipur,28-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Aug-2024,2024-08,0
+61,APG/0075,28-Aug-2024,Madhur Gupta,,Amit Sir,,Dove,EKASA Flower,"4,500",9983033000,,30-May-1978,Jaipur,28-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Aug-2024,2024-08,0
+62,APG/0076,28-Aug-2024,Yogendra Singh,,Amit Sir,,Peacock,EKASA Flower,"2,500",9930576444,,11-Aug-1981,Jaipur,28-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Aug-2024,2024-08,0
+63,APG/0077,29-Aug-2024,Simla Bhardwaj,,Poonam/Amit,,Dove,EKASA Flower,"4,500",8562057690,,12-Aug-1975,Jaipur,29-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,switched off,1,0,,29-Aug-2024,2024-08,0
+64,,29-Aug-2025,Rakesh Bhardwaj,,Poonam/Amit,,Eagle,EKASA Flower,,9782363860,,18-Feb-1974,Jaipur,29-Aug-2025,,,,,,,,,Not done,,,,,,,,,,,,,,,,,,,,0,0,,29-Aug-2025,2025-08,0
+65,APG/0078,30-Aug-2024,Raj Suroliya,,Amit Sir,,Eagle,EKASA Flower,,9887805000,,26-Jan-1990,Jaipur,30-Aug-2024,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,He said that his testing is not done yet but the amount was taken from him around 5k,0,0,,30-Aug-2024,2024-08,0
+66,APG/0079,30-Aug-2024,Ramakant Sharma,,Amit Sir,,Dove,EKASA Flower,,9694066771,,31-Aug-1972,Jaipur,30-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,30-Aug-2024,2024-08,0
+67,APG/0080,30-Aug-2024,Mohit Mahipal,,Amit Sir,,Owl,EKASA Flower,"4,500",9314512900,,01-Jul-1977,Jaipur,30-Aug-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,30-Aug-2024,2024-08,0
+68,APG/0081,02-Sep-2024,Kapil Jhajhava,,Gaurav Sharma,,Eagle,EKASA Flower,"4,500",9887541842,,29-Mar-1985,Jaipur,02-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,02-Sep-2024,2024-09,0
+69,APG/0082,05-Sep-2024,Chaaru Arya,,Poonam,,Eagle,EKASA Flower,"4,500",7976407585,,10-Jul-1989,Jaipur,05-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will call back,1,0,,05-Sep-2024,2024-09,0
+70,APG/0083,08-Sep-2024,Naveen Sharma,,Amit Sir,,Dove,EKASA Seed,,9785106999,Nsaxena0408@gmail.com,06-Jul-1981,Jaipur,08-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activity from now,1,0,,08-Sep-2024,2024-09,0
+71,APG/0084,14-Sep-2024,Kriti Singh,,Amit Sir,,Peacock,EKASA Seed,"4,500",9358186768,,07-Jan-2001,Jaipur,14-Sep-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activity from now,1,0,,14-Sep-2024,2024-09,0
+72,APG/0085,10-Oct-2024,Surendra Lalwani,,Amit Sir,,Eagle,EKASA Flower,,9829012430,,04-Nov-1978,Jaipur,10-Oct-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,10-Oct-2024,2024-10,0
+73,APG/0086,10-Oct-2024,Santosh Gaur,,Amit Sir,,Owl,EKASA Flower,,9828645907,,29-Dec-1979,Jaipur,10-Oct-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has paralysis, but will still try",1,0,,10-Oct-2024,2024-10,0
+74,APG/0087,15-Oct-2024,Neeraj Ji,,Amit Sir,,Eagle,EKASA Seed,,9057331212,,25-Jan-1979,Jaipur,15-Oct-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"haven't done any activities, but will start from now",1,0,,15-Oct-2024,2024-10,0
+75,APG/0088,15-Oct-2024,Deepshikha Butola,,team,,Eagle,EKASA Seed,,7973559768,,12-Mar-1997,Jaipur,15-Oct-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,15-Oct-2024,2024-10,0
+76,APG/0089,26-Oct-2024,Shivam Thakur,,Amit Sir,,Eagle,EKASA Seed,,9314184424,,25-Nov-1992,Jaipur,26-Oct-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,26-Oct-2024,2024-10,0
+77,APG/0090,04-Nov-2024,Anil Kumar,,Amit Sir,,Dove,EKASA Seed,,9414243012,,10-Dec-1955,Jaipur,04-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,04-Nov-2024,2024-11,0
+78,APG/0091,05-Nov-2024,Mangla,,Amit Sir,,Dove,EKASA Flower,,9660925343,,13-Jun-2010,Jaipur,05-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,05-Nov-2024,2024-11,0
+79,APG/0092,05-Nov-2024,Pallavi Arya,,Poonam,,Eagle,EKASA Flower,"4,500",8824864113,,29-Sep-1989,Jaipur,05-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,05-Nov-2024,2024-11,0
+80,APG/0093,05-Nov-2024,Sujith Ji,,Amit Sir,,Dove,EKASA Seed,,9289810420,,13-May-1972,Jaipur,05-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,05-Nov-2024,2024-11,0
+81,APG/0094,06-Nov-2024,Meena Ji,,Meenakshi,,Eagle,EKASA Flower,"2,100",9829663694,,27-Apr-1977,Jaipur,06-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Nov-2024,2024-11,0
+82,APG/0095,07-Nov-2024,Manisha Saxsena,,Poonam,,Eagle,EKASA Seed,,7708479190,,04-Mar-1971,Jaipur,07-Nov-2024,,,,,,,,,Not done,,,,,,,,,,,,,,,,,,,,0,0,,07-Nov-2024,2024-11,0
+83,APG/0096,08-Nov-2024,Vihaan Goyal,,Vasudha,,Eagle,EKASA Seed,,9929445000,,23-Nov-2011,Jaipur,08-Nov-2024,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,08-Nov-2024,2024-11,0
+84,APG/0097,08-Nov-2024,Vansh Agarwal,Office,Vasudha,,Owl,EKASA Seed,,7412086252,,12-May-2011,Jaipur,08-Nov-2024,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,08-Nov-2024,2024-11,0
+85,APG/0098,13-Nov-2024,Ajay Choudhary,Amit,Amit Sir,,Peacock,EKASA Flower,,9983468888,,22-Dec-1967,Jaipur,13-Nov-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,13-Nov-2024,2024-11,0
+86,APG/0099,05-Dec-2024,Renu Singh,Amit,Amit Sir,,,HRV,,,,,Jaipur,05-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,05-Dec-2024,2024-12,0
+87,APG/0100,06-Dec-2024,Dr. Pankaj Verma,Amit,Amit Sir,,Dove,EKASA Flower,,9717786615,,28-Feb-1986,Jaipur,06-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Dec-2024,2024-12,0
+88,APG/0101,08-Dec-2024,Gargi Rawat,Amit,Amit Sir,,Dove,EKASA Seed,,9649911004,,01-Sep-1993,Jaipur,08-Dec-2024,,,,,,,,,Not done,,,,,,,,,,,,,,,,,,,,0,0,,08-Dec-2024,2024-12,0
+89,APG/0102,10-Dec-2024,Anupam Nidhi,Amit,Amit Sir,,Dove,EKASA Seed,,9320294591,,21-May-1976,Jaipur,10-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,10-Dec-2024,2024-12,0
+90,APG/0103,16-Dec-2024,Ravi Verma,Team,Team,,Dove,EKASA Seed,,8503067198,,24-Dec-1995,Jaipur,16-Dec-2024,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has been doing activities, sometimes due to work they forget doing, but he's a regular",1,0,,16-Dec-2024,2024-12,0
+91,APG/0104,07-Jan-2025,Priyal Gupta,Poonam,Poonam,,Dove,EKASA Seed,"2,100",9636703177,,18-Mar-2003,Jaipur,07-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,07-Jan-2025,2025-01,0
+92,APG/0105,,Priyal Gupta,Poonam,Poonam,,Dove,EKASA Flower,,9166550509,,05-Aug-2006,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+93,APG/0106,20-Jan-2025,Vineet Singh Ranawat,,Amit Sir,"Manager,Kanha",Dove,EKASA Blossom,,8825979421,,08-Jul-1964,Jaipur,20-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,20-Jan-2025,2025-01,0
+94,APG/0107,16-Jan-2025,Pratima Nathani,,Poonam Ma'am,Laghu Udyog president of Jaipur division,Dove,EKASA Flower,"2,100",9828182813,,10-Jun-1960,Jaipur,16-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,16-Jan-2025,2025-01,0
+95,APG/0108,24-Jan-2025,Dr Anshu Surana,,Amit Sir,CMD Deepshika University,Eagle,EKASA Blossom,,9414228836,,15-Apr-1983,Jaipur,24-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,24-Jan-2025,2025-01,0
+96,APG/0109,27-Jan-2025,Anish Ahuja,,Pratima Nathani,Merchant navy,Eagle,EKASA Flower,,8558888388,,08-Feb-1994,Jaipur,27-Jan-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,switched off,1,0,,27-Jan-2025,2025-01,0
+97,APG/0110,03-Feb-2025,Gauransh Sharma,,Neha Ma'am,Student,Dove,EKASA Seed,,8949511671,,05-Apr-2013,Jaipur,03-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not doing activities,1,0,,03-Feb-2025,2025-02,0
+98,APG/0111,04-Feb-2025,Tanya Maniktala,,Amit Sir,Actress,Eagle,EKASA Blossom,,9982507555,,07-Jul-1997,Jaipur,04-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,04-Feb-2025,2025-02,0
+99,APG/0112,08-Feb-2025,Mukesh Patel,,Amit Sir,Heartfulness Member,Dove,EKASA Blossom,,9166550509,mukeshmastersgrace@gmail.com,13-Sep-1975,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,08-Feb-2025,2025-02,0
+100,APG/0113,08-Feb-2025,Mangla Patel,,Amit Sir,14 yr old Student,Dove,EKASA Flower,,6367684459,manglapatel1313@gmail.com,13-Jun-2010,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,switched off,1,0,,08-Feb-2025,2025-02,0
+101,APG/0114,10-Feb-2025,Nupur Sharma,,Neha Ma'am,House Wife,Eagle,EKASA Flower,"2,100",9828099765,pnupur1993@gmail.com,05-Oct-1993,Jaipur,10-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not doing activities,1,0,,10-Feb-2025,2025-02,0
+102,APG/0115,06-Feb-2025,Damodar Bansal,,Vijay Goel Ji,Business Man,Dove,EKASA Blossom,,8078609359,damsanbansal@gmail.com,18-Nov-1969,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,08-Feb-2025,2025-02,0
+103,APG/0116,14-Feb-2025,Raksha Saria,,Shiti,Student,Dove,EKASA Flower,,9784229382,sariaraksha1@gmail.com,30-Aug-2004,Jaipur,14-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,14-Feb-2025,2025-02,0
+104,APG/0117,14-Feb-2025,Poonam Bhatnagar,,Shiti,Business Woman,Eagle,EKASA Flower,,7773001875,poonambhtngr@gmail.com,25-Jun-1966,Jaipur,14-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,14-Feb-2025,2025-02,0
+105,APG/0118,14-Feb-2025,Hridyansh Surana,,Dr. Anshu Surana,11 yr old Student,Dove,EKASA Seed,"15,000",9982076067,,29-Sep-2013,Jaipur,14-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,14-Feb-2025,2025-02,0
+106,APG/0119,14-Feb-2025,Gargi Surana,,Dr. Anshu Surana,Psychologist,,Aura Analysis,,7728855284,,,Jaipur,14-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,14-Feb-2025,2025-02,0
+107,APG/0120,15-Feb-2025,Kanchan Sharma,,Poonam Ma'am,Govt Job,Eagle,EKASA Flower,"6,000",9982076067,Kanchan.ifms@gmail.com,30-Jan-1988,Jaipur,15-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,15-Feb-2025,2025-02,0
+108,APG/0121,17-Feb-2025,Kishan Singh Malhotra,,Poonam Ma'am,Business Man,Owl,EKASA Flower,,9351738097,kishanmalhotra83@gmail.com,,Jaipur,17-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do from now,1,0,,17-Feb-2025,2025-02,0
+109,APG/0122,20-Feb-2025,Asha Sharma,,Neha Ma'am,Home Maker,Dove,EKASA Flower,,7821018880,Ns54025@gmail.com@g,09-Apr-1968,Jaipur,20-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,has done some activities will do regularly now,1,0,,20-Feb-2025,2025-02,0
+110,APG/0123,21-Feb-2025,Prakhar Ranjan,,Shiti,Financial Advisor,Dove,EKASA Flower,,9649162668,Prakhar.ranjan93@gmail.com,18-Oct-1993,Jaipur,21-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,21-Feb-2025,2025-02,0
+111,APG/0124,21-Feb-2026,Chintan Bapna,,Preeti Bapna,Business,Eagle,EKASA Seed,,9799960100,chintanbapna@gmail.com,27-Sep-1979,Jaipur,21-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,21-Feb-2026,2026-02,0
+112,APG/0125,,Atika Bapna,,Preeti Bapna,House Wife,Eagle,EKASA Seed,,9799960100,atikabapna@gmail.com,25-Mar-1981,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+113,APG/0126,,Divisha Bapna,,Preeti Bapna,Student,Dove,EKASA Seed,,9829060100,chintanbapna@gmail.com,12-May-2010,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+114,APG/0127,,Akash Sharma,,Devesh Khandelwal,Student,,EKASA Flower,,6376774672,aakashsharma201103@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+115,APG/0128,21-Feb-2025,Monica Udaiwal,,Dr. Pankaj Verma,Business,Owl,EKASA Flower,,7568000885,,25-Aug-1981,Jaipur,21-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,21-Feb-2025,2025-02,0
+116,APG/0129,22-Feb-2025,Nidhi Sharma,,Neha Ma'am,Teacher,Owl,EKASA Flower,"2,100",7986124633,mishranidhi337@gmail.com,12-Oct-1989,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,22-Feb-2025,2025-02,0
+117,APG/0130,22-Feb-2025,Harshit Sharma,,Neha Ma'am,Manager,Eagle,EKASA Flower,,8696223322,haraunak@gmail.com,07-May-1989,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,22-Feb-2025,2025-02,0
+118,APG/0131,22-Feb-2025,Ziva Sharma,,Neha Ma'am,Student,Eagle,EKASA Seed,,8696223322,haraunak@gmail.com,21-Aug-2018,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-Feb-2025,2025-02,0
+119,APG/0132,22-Feb-2025,Khushboo Jain,,Amit Sir,Buisness,Dove,EKASA Flower,,9521134556,khushebujain@gmail.com,19-Jul-1982,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,22-Feb-2025,2025-02,0
+120,APG/0133,22-Feb-2025,Anvi Bhatnagar,,Shiti,Student,Eagle,EKASA Flower,,8966833353,mandira4bhatnagar@gmail.com,27-Apr-2013,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-Feb-2025,2025-02,0
+121,APG/0134,22-Feb-2025,Arnit Jajoo,,Shiti,Kid,Dove,EKASA Seed,,9799440829,aanchalm869@gmail.com,04-May-2020,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-Feb-2025,2025-02,0
+122,APG/0135,22-Feb-2025,Prateek Jajoo,,Shiti,Sr Data Analyst,Dove,EKASA Flower,,9560631365,jajooprateek7@gmail.com,04-Jul-1989,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-Feb-2025,2025-02,0
+123,APG/0136,22-Feb-2025,Aaushi Maheshwari,,Shiti,Business,Eagle,EKASA Flower,"1,000",9928829769,Aaushi.maheshwari13@gmail.com,13-Oct-1992,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,22-Feb-2025,2025-02,0
+124,APG/0137,22-Feb-2025,Yashika Ranjan,,Shiti,Content Marketer,Eagle,EKASA Flower,,9672446318,yashikarnjn@gmail.com,18-Jul-1997,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,22-Feb-2025,2025-02,0
+125,APG/0138,22-Feb-2025,Anchal Maheshwari,,Shiti,Business,Peacock,EKASA Flower,,9799440829,aanchalm869@gmail.com,09-Nov-1992,Jaipur,22-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-Feb-2025,2025-02,0
+126,APG/0139,25-Feb-2025,Arjun Hukku,,Ajeet Ji,BDM,,Tarot,,8209159076,Arjun.hukku87@gmail.com,,Jaipur,25-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,25-Feb-2025,2025-02,0
+127,APG/0140,26-Feb-2025,Neha Sharma,,Mr. Arjun(Friend),Teacher,Owl,EKASA Flower,500,7976039871,nehas1397@gmail.com,12-Oct-1993,Jaipur,26-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,26-Feb-2025,2025-02,0
+128,APG/0141,26-Feb-2025,Trilok Udaiwal,,Monica ji,Business,Dove,EKASA Flower,,9887281611,tinx.udai@gmail.com,11-Oct-1985,Jaipur,26-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,26-Feb-2025,2025-02,0
+129,APG/0142,28-Feb-2025,Aridaman Bhatnagar,,Shiti,Business Head,Eagle,EKASA Flower,,7000829007,aridamanbhtngr@gmail.com,25-Nov-1999,Jaipur,28-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,28-Feb-2025,2025-02,0
+130,APG/0143,28-Feb-2025,Charushila Bhatnagar,,Shiti,Business,Eagle,EKASA Flower,"1,000",9314112800,,19-Jan-1970,Jaipur,28-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,her mother-in-law expired so she's busy there,1,0,,28-Feb-2025,2025-02,0
+131,APG/0144,28-Feb-2025,Aakash Jain,,Rakesh Jain,Job,Eagle,EKASA Flower,,8112213192,Aakashkasliwal@gmail.com,09-Feb-1989,Jaipur,28-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,28-Feb-2025,2025-02,0
+132,APG/0145,10-Mar-2025,Pradeep Goyal,,Amit Sir,Business,Owl,EKASA Flower,"15,000",9414004611,,17-Jul-1966,Jaipur,10-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not doing activities will do from now,1,0,,10-Mar-2025,2025-03,0
+133,APG/0146,11-Mar-2025,Khushi,,team,Job,,Physiotherapy – Dr Rashmi,,,,,Jaipur,11-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,11-Mar-2025,2025-03,0
+134,APG/0147,24-Mar-2025,Ajay Choudhary,,team,Sales & Marketing,Peacock,EKASA Flower,,9983468888,ajaaychoudharry@gmail.com,22-Dec-1967,Jaipur,24-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,24-Mar-2025,2025-03,0
+135,APG/0148,24-Mar-2025,Nandini,,team,Sales & Marketing,Eagle,EKASA Flower,,8209470259,Nandinikakrate@gmail.com,01-Jul-2000,Jaipur,24-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,24-Mar-2025,2025-03,0
+136,APG/0149,25-Mar-2025,Satvik Gupta,,Shimla Bhardwaj,Student,Eagle,EKASA Seed,"2,100",6376983364,ree1980gupta@gmail.com,21-Mar-2009,Jaipur,25-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,25-Mar-2025,2025-03,0
+137,APG/0150,28-Mar-2025,Ekta Bourdelique,,Amit Sir,Wellness by Heartfulness Member,Dove,EKASA Flower,,8238969058,ektabouderlique.official@gmail.com,16-Apr-1974,Jaipur,28-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Mar-2025,2025-03,0
+138,APG/0151,28-Mar-2025,Kamalakannan TV,,Amit Sir,CEO of Kanha Shantivanam,Dove,EKASA Flower,,9841065923,kkprabha@gmail.com,01-Jul-1961,Jaipur,28-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,28-Mar-2025,2025-03,0
+139,APG/0152,29-Mar-2025,Piyush Sharma,,Neha Ma'am,,Dove,EKASA Seed,,9509591211,jiyapiyush@gmail.com,06-Oct-1983,Jaipur,29-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,phone is switched off,1,0,,29-Mar-2025,2025-03,0
+140,APG/0153,29-Mar-2025,Satya Singh,,Neha Ma'am,,Eagle,EKASA Seed,,9509922914,satyahs14@gmail.com,14-Mar-1995,Jaipur,29-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,Wrong number,1,0,,29-Mar-2025,2025-03,0
+141,APG/0154,31-Mar-2025,Ar Shreya Agarwal,,Amit Sir,Architect,Dove,EKASA Flower,,9205249278,,14-Oct-1990,Jaipur,31-Mar-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"not doing regularly, will do from now",1,0,,31-Mar-2025,2025-03,0
+142,APG/0155,03-Apr-2025,Vijay Kumar,,Anil Sir,Business,,EKASA Flower,,8369656162,vjbhalke@gmail.com,,Jaipur,03-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,03-Apr-2025,2025-04,0
+143,APG/0156,03-Apr-2025,Rajendra Pawar,,Anil Sir,Ayurveda Doctor,,EKASA Flower,,8483806755,urjastroat@gmail.com,,Jaipur,03-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,03-Apr-2025,2025-04,0
+144,APG/0157,06-Apr-2025,Prithvi Singh Mehra,,Social Media,Govt Teacher,Eagle,EKASA Flower,"8,000",9829264225,prithvisinghmehra@gmail.com,01-Jan-1980,Jaipur,06-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Apr-2025,2025-04,0
+145,APG/0158,06-Apr-2025,Aaditya Mehra,,Social Media,Govt Service,Dove,EKASA Flower,"8,000",9887339937,mehraaditya@gmil.com,04-Nov-1983,Jaipur,06-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,06-Apr-2025,2025-04,0
+146,APG/0159,06-Apr-2025,Hashwin Mehra,,Social Media,Student,Dove,EKASA Flower,"8,000",9829264225,prithvisinghmehra@gmail.com,06-Aug-2015,Jaipur,06-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Apr-2025,2025-04,0
+147,APG/0160,06-Apr-2025,Harmayni Mehra,,Social Media,Kid,Dove,EKASA Flower,"8,000",9887339937,mehraaditya@gmil.com,03-Jul-2019,Jaipur,06-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,06-Apr-2025,2025-04,0
+148,APG/0161,22-Dec-2024,Pratima Nathani,,Influencer,MSME guest,Dove,Physiotherapy – Dr Naresh,,9828182813,,10-Jun-1960,Jaipur,11-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,11-Apr-2025,2025-04,0
+149,APG/0162,15-Apr-2025,Rudra Uttam Chandani,,Rakshita Ji,Student,Owl,EKASA Flower,,9413849675,joy.ronny@gmail.com,07-May-2009,Jaipur,15-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,15-Apr-2025,2025-04,0
+150,APG/0163,17-Apr-2025,Rakesh Pooran,,Walk In,,,Physiotherapy – Dr Rashmi,,,,,Jaipur,17-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,17-Apr-2025,2025-04,0
+151,APG/0164,28-Apr-2025,Suresh Singh Rawat,,Amit Sir,Water Resource Minister,Dove,EKASA Flower,,,,27-Dec-1980,Jaipur,28-Apr-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,28-Apr-2025,2025-04,0
+152,APG/0165,13-May-2025,Shweta Sharma,,,,,Physiotherapy – Dr Naresh,,,,,Jaipur,13-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,13-May-2025,2025-05,0
+153,APG/0166,24-May-2025,Pratima Vijayvargya,,Vijay Goel Ji,,,Astrology-Vijay Goel Ji,,,,,Jaipur,24-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,24-May-2025,2025-05,0
+154,APG/0167,22-May-2025,Rekha Rawat Ji,,Suresh Ji,,Dove,EKASA Blossom,,8769426482,rekhakhushi53@rediffmail.com,27-Mar-1984,Jaipur,22-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do,1,0,,22-May-2025,2025-05,0
+155,APG/0168,22-May-2025,Aryamann Rawat,,Suresh Ji,,Dove,EKASA Blossom,,6376248695,aryamannrawat@gmail.com,29-Dec-2009,Jaipur,22-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,22-May-2025,2025-05,0
+156,APG/0169,22-May-2025,Aarush Rawat,,Suresh Ji,,Dove,EKASA Blossom,,8769426482,rawataarush88@gmail.com,09-Nov-2011,Jaipur,22-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,22-May-2025,2025-05,0
+157,APG/0170,26-May-2025,Lakshya Madhukar,,Amit Sir,Student,Eagle,EKASA Flower,,9309394085,Kapil.shishodia1121@gmail.com,10-Mar-2011,Jaipur,26-May-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,26-May-2025,2025-05,0
+158,APG/0171,28-Jun-2025,Ramchandra Gurjar,,Client-Ramniwas Ji,Student,Dove,EKASA Blossom,"15,000",7878013559,ramgurjar24feb@gmail.com,24-Feb-2005,Jaipur,28-Jun-2025,,,,,,,,,Not done (report completed),,,,,,,,,,,,,,,,Done,,,not picking,0,0,,28-Jun-2025,2025-06,0
+159,APG/0172,12-Jul-2025,Nandita Mathur,,Poonam Ma'am,Consultant,Dove,EKASA Blossom,,9619922969,,01-Jan-1977,Jaipur,12-Jul-2025,,,,,,,,,Not done (report completed),,,,,,,,,,,,,,,,Done,,,not picking,0,0,,12-Jul-2025,2025-07,0
+160,APG/0173,10-Jul-2025,Veena Ji,,Poonam Ma'am,,,Physiotherapy – Dr Rashmi,,9785946871,,,Jaipur,10-Jul-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,10-Jul-2025,2025-07,0
+161,APG/0174,14-Jul-2025,Ananya Methi,,Neha Ma'am,Student,,EKASA Blossom,"15,000",8302189332,,,Jaipur,14-Jul-2025,,,,,,,,,Done (3 counsellings),,,,,,,,,,,,,,,,Done,,,wrong number,1,0,,14-Jul-2025,2025-07,0
+162,APG/0175,02-Aug-2025,Dinesh Chand Gupta,,Satveer Bhaiya,Shopkeeper,,Physiotherapy – Dr Rashmi,,,,,Jaipur,02-Aug-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,02-Aug-2025,2025-08,0
+163,APG/0176,05-Aug-2025,Lalit Bharti,,Walk In,Client,,Physiotherapy – Dr Rashmi,,,,,Jaipur,05-Aug-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,05-Aug-2025,2025-08,0
+164,APG/0177,02-Sep-2025,Kapil Anand,,Mukesh Patel ji,,Dove,EKASA Elite,"3,500",9414267235,,22-Sep-1979,Jaipur,02-Sep-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,busy,1,0,,02-Sep-2025,2025-09,0
+165,APG/0178,23-Sep-2025,Chirag Bhasin,,Amit Sir,Business,,EKASA Elite,"3,500",9829714477,chirag@timberstone.in,27-Dec-1982,Jaipur,23-Sep-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,23-Sep-2025,2025-09,0
+166,APG/0179,13-Oct-2025,Saumya Singh,,Poonam Ma'am,Student,,EKASA Elite,"3,500",9057543144,saumyasinghjpr2007@gmail.com,19-Dec-2007,Jaipur,13-Oct-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"Continuously doing activities, and will send photos and videos for the same",1,0,,13-Oct-2025,2025-10,0
+167,APG/0180,13-Oct-2025,Harshvardhan Singh,,Poonam Ma'am,Student,,EKASA Elite,"3,500",9057543144,ranjanasingh00674@gmail.com,10-Apr-2009,Jaipur,13-Oct-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"Continuously doing activities, and will send photos and videos for the same",1,0,,13-Oct-2025,2025-10,0
+168,APG/0181,17-Oct-2025,Kritika Gupta,,Poonam Ma'am,Heartfulness Trainer,,EKASA Elite,,8299640561,kritikakrishna91@gmail.com,29-Jul-1991,Jaipur,17-Oct-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,17-Oct-2025,2025-10,0
+169,APG/0182,17-Oct-2025,Bhim Singh,,Amit Sir,Business Man,,EKASA Elite,,9784880444,bhimsingh9607@gmail.com,24-Apr-1981,Jaipur,17-Oct-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,17-Oct-2025,2025-10,0
+170,APG/0183,17-Oct-2025,Chetna Kandoi,,Amit Sir,Business Woman,,EKASA Elite,,8947940506,Chetanaagarwal7@gmail.com,,Jaipur,17-Oct-2025,,,,,,,,,Not done (report completed),,,,,,,,,,,,,,,,,,,,0,0,,17-Oct-2025,2025-10,0
+171,APG/0184,17-Oct-2025,Shivam Kandoi,,Amit Sir,Business Man,,EKASA Elite,,9953066651,kandoishivam@gmail.com,19-Apr-1994,Jaipur,17-Oct-2025,,,,,,,,,Not done (report completed),,,,,,,,,,,,,,,,,,,,0,0,,17-Oct-2025,2025-10,0
+172,APG/0185,03-Nov-2025,Vijay Sihag,,Bhim Singh,Business Man,,EKASA Elite,,9983499934,Vijaysihag2009@gmail.com,,Jaipur,03-Nov-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,03-Nov-2025,2025-11,0
+173,APG/0186,04-Nov-2025,Diksha Gupta,,Amit Sir,Entrepreneur,,EKASA Elite,,7427822636,flyingminds4u@gmail.com,17-Jun-1995,Jaipur,04-Nov-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,04-Nov-2025,2025-11,0
+174,APG/0187,,Advik Nigam,Referral,Anil Sinha,Student,Eagle,EKASA Seed,,7017857150,,22-Jun-2005,Prayagraj,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+175,,,Anvay Nigam,,Anil Sinha,,Peacock,EKASA Seed,,5105656495,,28-Oct-2010,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+176,,,Manju Nigam,,Anil Sinha,,Owl,EKASA Seed,,9335577504,,02-Sep-1952,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+177,,,Vijay Laxmi Sinha,,Anil Sinha,,Dove,EKASA Seed,,7417131996,,27-Jan-1963,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+178,,,Anil Sinha,,Anil Sinha,,Eagle,EKASA Seed,,,,01-Aug-1957,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+179,,,Gaurav Sharma,,Amit Sir,,Dove,EKASA Flower,,9829220446,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+180,,,Meenakshi Sharma,,Amit Sir,,Owl,EKASA Flower,,9929085446,,27-Apr-1997,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+181,,,Priyanshi Sharma,,Amit Sir,,Dove,EKASA Flower,,9256420446,,14-Jul-2005,,,,,,,,,,,,,,,,,,,,,,,,,,,Done,,,,0,0,,,,0
+182,,,Pragya Upadhyay,,Amit Sir,,Dove,Holistic Wellness Report,,9649721407,,08-Mar-1997,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+183,,,Anjali Singh,,Amit Sir,,Eagle,Holistic Wellness Report,"4,500",9928200054,,21-Sep-1981,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+184,,,Vishnu Bareth,,Amit Sir,,Owl,Holistic Wellness Report,,9887050088,,21-May-1975,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+185,,,Vishnu Kant,,Amit Sir,,Owl,Holistic Wellness Report,,9660090999,,20-Aug-1977,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+186,,,Lata Patel,,Amit Sir,,Dove,Holistic Wellness Report,,9660925343,,21-Nov-1980,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+187,,,Yogendra Singh,,Amit Sir,,Peacock,EKASA Seed,,9930576444,,11-Aug-1981,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+188,,,Chaaru Arya,,,,Eagle,EKASA Seed,"4,500",7976407585,,10-Jul-1989,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+189,,,Ajit Krishnan,,,,Eagle,Holistic Wellness Report,,,,23-Jan-1981,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+190,,,Rohit Nagia,,,,Eagle,Holistic Wellness Report,,9312071639,,13-Sep-1973,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+191,,,Ritu Jangid,,,,Eagle,Holistic Wellness Report,,7425067907,,08-Jan-1999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+192,,,Alpana Saxena,,,,Dove,Holistic Wellness Report,,8271950064,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+193,,,Meghanshi Shukla,,,,Eagle,Holistic Wellness Report,,8386076235,,02-Jan-1994,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+194,,,Ram Ishwar Sah,,,,Dove,Holistic Wellness Report,,8271950064,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+195,,,Anchal Maheshwari,,,,Peacock,Holistic Wellness Report,,9799440829,,09-Nov-1992,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+196,,,Neha Sharma 2,,,,Owl,Holistic Wellness Report,,7976039871,,12-Oct-1993,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+197,,,Shilpa Bansal,,,,Dove,Holistic Wellness Report,,6378356665,,09-Jul-2002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+198,,,Sanjay Yadav,,,,Eagle,Holistic Wellness Report,,7292803424,,16-May-1973,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+199,,,Lakshmi,,,,Eagle,Holistic Wellness Report,,7597973626,,30-Sep-2002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+200,,,Mehul Gupta,,,,Dove,Holistic Wellness Report,,8949467164,,07-May-2001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+201,,,Naveen Saxena,,,,Owl,Holistic Wellness Report,,9166860089,,12-May-1982,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+202,,,Ruhaan Sinha Pareek,,,,Owl,Holistic Wellness Report,,,,05-Dec-2016,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+203,,,Kenisha Verma,,,,Eagle,Holistic Wellness Report,,,,11-Jul-2012,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+204,APG/0238,25-Feb-2025,Ankit Vijayvargiya,,,Teacher,,Palmistry Workshop,,9462201992,ruja.1920@gmail.com,,Jaipur,25-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,25-Feb-2026,2026-02,0
+205,APG/0239,25-Feb-2025,Priya Vijay,,Social Media,House wife,,Palmistry Workshop,,9462201992,ruja.1920@gmail.com,,Jaipur,25-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,25-Feb-2026,2026-02,0
+206,APG/0240,25-Feb-2025,Arti,,Social Media,Job,,Palmistry Workshop,,7017709938,artichahar378@gmail.com,,Jaipur,25-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,25-Feb-2026,2026-02,0
+207,APG/0241,26-Feb-2025,Amit Khandelwal,,Social Media,SBI home loan,,Palmistry Workshop,,9571035730,amit.domain113@gmail.com,,Jaipur,26-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,26-Feb-2026,2026-02,0
+208,APG/0242,26-Feb-2025,Anjana Saxena,,Nagendra Saxena,House wife,,Palmistry Workshop,,8769170695,pro.prakhar123098@gmail.com,,Jaipur,26-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,26-Feb-2026,2026-02,0
+209,APG/0243,06-Feb-2025,Manish Mittal,,Social Media,Business,,Numerology Workshop,,9414063872,manishmittal3012@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+210,APG/0244,06-Feb-2025,Utkarsh Sharma,,Social Media,Business,,Numerology Workshop,,9829135333,utkarsh030693@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+211,APG/0245,06-Feb-2025,Mahesh Kumar Soni,Maharaja College,Social Media,Private Sector - Service,,Numerology Workshop,,9560400935,mk1mahesh@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+212,APG/0246,06-Feb-2025,Anil Chandwar,,Social Media,Jewellery,,Numerology Workshop,,9829034753,anilchandwar@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+213,APG/0247,06-Feb-2025,Naval,,Social Media,Self employed,,Numerology Workshop,,9828222333,naval99@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+214,APG/0248,06-Feb-2025,Abhishek Kumar Goyal,,My Senior,Working in Health department,,Numerology Workshop,,9461456284,abhishekgoyal591@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+215,APG/0249,06-Feb-2025,Anil Mathur,,Social Media,Retired,,Numerology Workshop,,9057375111,anilgkt365@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+216,APG/0250,06-Feb-2025,Amit Shrivastav,,Social Media,Self occupied,,Numerology Workshop,,6375902060,amitshrivastava303@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+217,APG/0251,07-Feb-2025,Purshottam Sharma,,Social Media,Retired,,Numerology Workshop,,9588276187,spurshottam49@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+218,APG/0252,08-Feb-2025,Mahendra Kumar Dadhich,,"Social Media (WhatsApp, Instagram)",Advocate and Tax consultant,,Numerology Workshop,,9462392863,mahendra.dadhich14@gmail.com,,Jaipur,08-Feb-2025,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,08-Feb-2025,2025-02,0
+219,APG/0253,,Anshuman Upadhyay,,Amit Sir,,,EKASA Seed,,9897771447,mail.anshuman3@gmail.com,,Agra,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+220,APG/0254,,Dimple Shahani,,Social Media,Entrepreneur,,Sound Healing Workshop,,9829731110,dimpleshahani1728@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+221,APG/0255,30-Jul-2025,Gaurav Swami,,Pragya,,Owl,EKASA Flower,,8559899921,,12-Sep-1991,Jaipur,30-Jul-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"haven't even checked their whatsapp, will check and then will follow",1,0,,30-Jul-2026,2026-07,0
+222,APG/0268,,Ritu Rawat,,Rawat Ji,,Dove,EKASA Flower,,8003006110,ritutanisha10@gmail.com,10-Sep-1975,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,,,0
+223,APG/0269,,Jyoti,,Rawat Ji,,Owl,EKASA Flower,,7073828294,jyotirawatrd@gmail.com,18-May-1987,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has no time, but still will try to do",1,0,,,,0
+224,APG/0270,,Ghanshyam Ji,,Amit Sir,,Dove,EKASA Seed,"4,000",9829173842,,16-Jan-1971,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"has been doing some of the activities, will tell when can we have 3rd counselling",1,0,,,,0
+225,APG/0271,,Tanvi Khandelwal,,Amit Sir,,,EKASA Seed,,7357340171,,05-Oct-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"did some of them, but because of a busy schedule shes not able to do it regularly",1,0,,,,0
+226,APG/0272,,Palak Khandelwal,,Amit Sir,,Dove,EKASA Seed,,8385027571,,13-Dec-1998,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+227,APG/0273,,Poonam Jain Ji Client,,Amit Sir,,Owl,EKASA Seed,,9829170353,,23-Feb-1959,Jaipur,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,,,0
+228,APG/0274,,Deepak Sharma,,Amit Sir,,Dove,EKASA Seed,,8290178489,,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+229,APG/0275,,Neelam Mittal,,Amit Sir,,Dove,EKASA Seed,"8,000",9351470000,,07-Jul-1980,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,has no time for activites but will contact after 16 may 2026,1,0,,,,0
+230,APG/0276,,Shreya Mahamiya,,Deepak,,Dove,EKASA Seed,"7,200",9460024425,,19-May-2009,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+231,APG/0277,,Pradeep Chaudhary,,Amit Sir,,Dove,EKASA Seed,,9166611114,,08-Jun-1984,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+232,APG/0278,,Akshita Sharma,,Team,,Eagle,EKASA Seed,,7976479433,,30-Jul-2004,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+233,APG/0279,,Keshav Raj,,Team,,Eagle,EKASA Seed,,9314536760,,25-Jan-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,,,0
+234,APG/0280,,Dr. P.K Upadahyay,,Anshuman,,Dove,EKASA Seed,,8433118843,,31-Dec-1969,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+235,APG/0281,,Neha Baghel,,Team,,Dove,EKASA Seed,,8619873114,bagelnehaa03@gmail.com,03-Mar-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will do activites from now,1,0,,,,0
+236,APG/0282,,Swati Sharma,,Team,Team,Owl,EKASA Seed,,9352644736,sharmaswatibhanu@gmail.com,24-Jul-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+237,APG/0283,,Srajan Mishra,,Team,Team,Owl,EKASA Seed,,8696462622,,28-Oct-1995,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+238,APG/0284,,Aditya Sharma,,Team,Team,Dove,EKASA Seed,,7300006637,adityasharma63979@gmail.com,08-Sep-2004,Jaipur,,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,,,0
+239,APG/0285,,Divyansh Torani,,Team,Team,Dove,EKASA Seed,,8529729291,toranidivyanshkumar@gmail.com,01-Jun-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,,,0
+240,APG/0286,,Ram Singh Meena,,Team,Team,Dove,EKASA Seed,,8302822779,ramshingji1223@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+241,APG/0287,,Sandep Nayyar,,Amit Sir,,Dove,EKASA Seed,,9649920307,nayyar.sandeep@gmail.com,12-Aug-1964,Jaipur,,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,,,0
+242,APG/0288,,Mohit Sharma,,Amit Sir,,Dove,EKASA Seed,"8,000",7300055466,upadhyaymohit60@gmail.com,22-Oct-2003,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will talk later,1,0,,,,0
+243,APG/0289,,Rohit Rastogi,,Anshuman,,Owl,EKASA Seed,,9719993334,rohitxler@gmail.com,11-May-1986,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,will talk at 7,1,0,,,,0
+244,APG/0290,,Ram Lal Nayak,,,,Eagle,EKASA Seed,,9216811906,ramlalnayak049@gmail.com,23-Apr-2005,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+245,APG/0291,,Sakshi Mahamia,,Deepak Ji,,,EKASA Seed,"7,200",9460024425,soniamahamiasss@gmail.com,,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,,,0
+246,APG/0292,,Puneet Khandelwal,,Amit Sir,,,EKASA Seed,,9573202848,,24-Nov-1989,Jaipur,,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,not picking,1,0,,,,0
+247,APG/0293,02-Feb-2026,Kunal Sharma,,Amit Sir,,,EKASA Seed,"5,000",7791023105,sharmakunal983@gmail.com,,Jaipur,02-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,"Doing activities, and want to have the next counselling session probably next month and also wanna know more about astrological aspects",1,0,,02-Feb-2026,2026-02,0
+248,APG/0294,05-Feb-2026,Hemant Sharma,,Team,,,EKASA Seed,,89499 03914,,,Jaipur,05-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,,,,,1,0,,05-Feb-2026,2026-02,0
+249,APG/0295,06-Feb-2026,Rekha Rajoria,,Anshuman,,,EKASA Seed,,7340198448,rekharajoria98@gmail.com,,Jaipur,06-Feb-2026,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,06-Feb-2026,2026-02,0
+250,APG/0296,11-Feb-2026,Vartika Maheshwari,,Team,,,EKASA Seed,,9309347061,vartika.libra20@gmail.com,,Jaipur,11-Feb-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,11-Feb-2026,2026-02,0
+251,APG/0297,09-Mar-2026,Yogendra Singh,,Team,,,EKASA Seed,,7409917300,yogndrakuntal988@gmail.com,,Jaipur,09-Mar-2026,,,,,,,,,Done,,,,,,,,,,,,,,,,Done,,,,1,0,,09-Mar-2026,2026-03,0
+252,APG/0298,17-Mar-2026,Dinesh Kukreja,,Amit Sir,,Dove,EKASA Seed,,9073152825,dineshkkukreja@gmail.com,,Jaipur,17-Mar-2026,,,,,,,,,Not done,,,,,,,,,,,,,,,,Done,,,,0,0,,17-Mar-2026,2026-03,0
+253,APG/0299,26-Mar-2026,Yatharth Goyal,,Amit Sir,,,EKASA Seed,,8955469100,yashugoyal501@gmail.com,,Jaipur,26-Mar-2026,,,,,,,,,Done,,,,Done,,,Done,,,,,,,,,Done,,,"Continuously doing activities, and will send photos and videos for the same",3,0,,26-Mar-2026,2026-03,0
+254,APG/0300,,Gunjan Choudhary,,Shimla Bhardwaj,Client,Eagle/Dove,EKASA Seed,"8,000",9021281682,hrkharra@gmail.com,18-Feb-2014,Jaipur,,,,,,,,,,Done,,,,Done,,,Done,,,,,,,,,Done,,,"Continuously doing activities, and also sending photos and videos",3,0,,,,0
+255,APG/0301,04-May-2026,Prakash Mishra,,Amit Sir,Client,,EKASA Flower,"12,000",9351006505,prakashmishra675@gmail.com,22-Nov-2007,Kota,04-May-2026,,,,,,,,,Done,,,,Done,,,Pending,,,,,,,,,Done,,,"Continuously doing activities, and will send photos and videos for the same",2,0,,04-May-2026,2026-05,0
+256,APG/0302,25-Apr-2026,Bhavya Vaswani,,Poonam Ma'am Status,Client,Dove/Peacock,EKASA Seed,"8,000",7357625015,,03-Nov-2008,Beawar,25-Apr-2026,,,,,,,,,Done,,,,Done,,,Done,,,,,,,,,Done,,,"Doing all activities given by team ekasa, dealing with stress and anxiiety",3,0,,25-Apr-2026,2026-04,0
+257,APG/0303,22-May-2026,Mohit Singh,,Amit Sir,Client,,EKASA Seed,"8,000",9116900417,,24-Nov-2006,Jaipur,22-May-2026,,,,,,,,,Done,,,,Done,,,Pending,,,,,,,,,Done,,,Doing great and done activites and more focused on buisiness,2,0,,22-May-2026,2026-05,0
+258,APG/0304,17-Jul-2022,Vatsal Goyal,,Yatarth mom,Client,Peacock,EKASA Flower,"14,000",9664464345,,08-Aug-2010,Jaipur,17-Jul-2022,,,,,,,,,Done – 7 days follow up,,,,Done,,,,,,,,,,,,,,,"Postive changes are noted in vatsal and family, vatsal mother want's to have more session's for vatsal but his father had noted many  positive changes",2,0,,17-Jul-2022,2022-07,0
+259,APG/0305,30-Jul-2026,Mohul Agrawal,,Vatsal G mom,Client,Peacock,EKASA Flower,"14,000",9983977773,,21-Aug-2009,Jaipur,30-Jul-2026,,,,,,,,,Done – 7 days follow up,,,,,,,,,,,,,,,,,,,"Doing activites as Mohul and his mother too, and activtly participating in given activity",1,0,,30-Jul-2026,2026-07,0
+260,APG/0306,08-Aug-2026,Vivaan Kataria,,Ashok Goyal,Client,Dove,EKASA Flower,7500 paid / 7500 due,9694949200,,11-Dec-2011,Jaipur,08-Aug-2026,,,,,,,,,Done – 7 days follow up,,,,,,,,,,,,,,,,,,,"Performing very well and doing all ekasa activity, Vivaan and family as well",1,0,,08-Aug-2026,2026-08,0
+261,APG/0307,10-Oct-2026,Umesh Rao,,Amit Sir,Business,,EKASA Seed + BrainTap,,9887776099,umeshrao11111@gmail.com,07-Jul-1992,Jaipur,10-Oct-2026,Done,Done,Done,,16-Oct-2026,,,,,Report given no counseling was done as this was discussed later,,,,,,,,done,,,,,,,,,,,0,1,,10-Oct-2026,2026-10,1
+262,APG/0308,10-Oct-2026,Gajendra Ji,,Amit Sir,,,BrainTap,,,,,,10-Oct-2026,,,,,,,,,,,,,,,,,,Done,,,,,,,,,,,0,1,,10-Oct-2026,2026-10,1
+263,APG/0309,10-Oct-2026,Mukesh Ji (Heartfulness),,Amit Sir,,,BrainTap,,,,,Jaipur,10-Oct-2026,Done,Done,Done,,,,,,,,,,,,,,,Done,,,,,,,,,,,0,1,,10-Oct-2026,2026-10,1
+264,APG/0315,10-Oct-2026,Komal Singh,,Amit Sir,Real Estate,,BrainTap,,9875138434,komalmahour2015@gmail.com,10-Oct-1995,,10-Oct-2026,,,,,,,,,,,,,,,,,,Done,,,,,,,,,,,0,1,,10-Oct-2026,2026-10,1
+265,APG/0316,13-Oct-2026,Aditya,,Amit Sir,"Agriculture Business, Airbnb",,EKASA Seed + BrainTap,,8905781661,aadityabhadu@gmail.com,29-Sep-1994,,13-Oct-2026,,,,,22-Oct-2026,,other,,Report given no counseling was done as this was discussed later,,,,,,,,,Done,,,,,,,,,,,0,1,,13-Oct-2026,2026-10,1
+266,APG/0317,13-Oct-2026,Mahima Narang,Referral,Amit Sir,Interior Designer,Dove,EKASA Flower + BrainTap,,8905942030,mahimanarang.m22@gmail.com,22-Nov-1996,Jaipur,13-Oct-2026,Done,Done,Done,,23-Oct-2026,,,,Report given no counseling was done as this was discussed later,Ask Amit Sir for counselling,,,,,,,,,,,,,,,,,,,0,0,,13-Oct-2026,2026-10,1
+267,APG/0310,26-Oct-2026,Esther Sheron,,Amit Sir,Entrepreneur,Eagle/Peacock,EKASA Flower + BrainTap,,9887895444,estherjmathews1@gmail.com,29-Jul-1988,Jaipur,26-Oct-2026,Done,Done,Done,Offline,02-Nov-2026,,"other, she was available and prior discussion was done for monday only ",02-Nov-2026,"""Heyy Himanshi.. yes yes I told ma’am it was a great eye opener for me.. was able to do a very deep analysis on myself 😍 thank u to u for helping with that..""- By Client",,Yes,,,,,,,Done,,,,,,,,,,,1,1,,26-Oct-2026,2026-10,1
+268,APG/0311,27-Oct-2026,Riddhi Sheth,Referral,Amit Sir,Professional,Eagle,EKASA Flower,,9870170616,riddhisheth18@gmail.com,18-Aug-1988,Mumbai,27-Oct-2026,Done,Done,Done,Online,05-Nov-2026,,She was available at this schdule only,05-Nov-2026,"""Thank you for making my ekasa report it was wonderful getting to know about mysef, thank you amit sir and himanshi and ekasa team""- by client( testimonial given)",Himanshi (Given),Yes,,,,,,,,,,,,,,,,,counseling session was done now I'll go futher with ekasa dost sessions (12-11-26),1,0,1,27-Oct-2026,2026-10,0
+269,APG/0312,29-Oct-2026,Ajit Gaur,Referral,Amit Sir,Professional,Dove/Peacock,EKASA Flower + BrainTap,,7000215611,akash.prabhatam@gmail.com,29-Jun-1990,Jaipur,29-Oct-2026,Done,Done,Done,Offline,13-Nov-2026,,he had scheduled this for today that is 13/11/26,13-Nov-2026,"it was good and insightful report 70-80% accurate , for once people should go for it",Himanshi (Given),Yes,,,,,,,Done,,,,,,,,,,,1,1,,29-Oct-2026,2026-10,1
+270,APG/0313,29-Oct-2026,Ram Prakash,,Amit Sir,Professional,Dove,EKASA Flower + BrainTap,,9828170888,rp.batu@gmail.com,04-May-1983,Jaipur,29-Oct-2026,Done,Done,Done,,05-Nov-2026,,"msg was sent prior about repot but he hasn't respond, today 16th Nov, report was sent as he was not responding",,,,,,,,,,,Done,,,,,,,,,,,0,1,,29-Oct-2026,2026-10,1
+271,APG/0314,31-Oct-2026,Jeet Sethi,,Amit Sir,Entrepreneur,Dove,EKASA Flower,,9351046635,sethijeet09@gmail.com,23-Sep-1996,,31-Oct-2026,Done,Done,Done,,05-Nov-2026,,Reprt sent (amit sir wil take counseling as dicussed with sir),,,,Yes,,,,,,,Done,,,,,,,,,,,0,1,,31-Oct-2026,2026-10,0
+272,,31-Oct-2026,Gunjan Saraswat,,Amit Sir,Professional,Dove,EKASA Flower,,7073496849,gunjan.saraswat19@gmail.com,19-Jun-1992,Jaipur,31-Oct-2026,Done,Done,Done,,06-Nov-2026,,"Report msg was sent but no reply, so have send report on 12-11-26",,,,,,,,,,,Done,,,,,,,,,,,0,1,,31-Oct-2026,2026-10,0
+273,APG/0320,04-Nov-2026,Suresh Singh Rawat,,Amit Sir,Other (Political Leader),,BrainTap,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,04-Nov-2026,2026-11,1
+274,,04-Nov-2026,Rajendra Singh,,Amit Sir (Suresh Rawat sir PA),Professional,Eagle,EKASA Seed,,9783707104,rajendrasinghm07@gmail.com,15-Jul-1987,,05-Nov-2026,Done,Done,Done,,06-Nov-2026,,"Report msg was sent but no reply, so have send report on 12-11-26",,,,,,,,,,,,,,,,,,,,,,0,0,,05-Nov-2026,2026-11,0
+275,APG/0318,12-Nov-2026,Kaustubh bansal,,Amit Sir,Student,Eagle,EKASA Flower,,8005810353,Kaustubhb2005@gmail.com,20-Feb-2005,Jaipur,12-Nov-2026,Done,Done,Done,Online,17-Nov-2026,,On Time / Follow for Review,17-Nov-2026,was fine 60-70% was accurate nd ,,Not Comfortable,,,,,,,,,,,,,,,,,,1,0,,12-Nov-2026,2026-11,0
+276,APG/0319,12-Nov-2026,Abhishek Bansal,,Amit Sir,Business,,BrainTap,,9887595221,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,12-Nov-2026,2026-11,1
+277,APG/0321,18-Nov-2026,Vardan,,Amit Sir,Student,Dove,EKASA Seed,,9983210387,,01-Jan-2015,Jaipur,18-Nov-2026,Done,Done,,,,,(msg already dropped whenever they are avialble will give that report 19/11/26),,,,,,,,,,,,,,,,,,,,,,0,0,,18-Nov-2026,2026-11,0
+278,APG/0322,20-Nov-2026,Anil Kumar Rawat,,Vartka maam,Retired,Dove/Eagle,EKASA Flower + BrainTap,,8696934090,,,Dausa,20-Nov-2026,Done,Done,,,20-Nov-2026,0,"Report given same day as first session , He will come on 3 Dec",,,,,,,,,,,,,,,,,,,,,,0,0,,20-Nov-2026,2026-11,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0
+
+## Sheet name: Dashboard
+,EKASA Member Dashboard
+,Arch Point Wellness · updates automatically from the Member Tracker tab. Change the From / To dates or the Service filter to filter everything below.
+
+,From,01-Jan-2024,To,30-Nov-2026,Service,BrainTap,,Members with no date (not counted in date filter):,,,63
+
+,Members,Counselling Sessions,BrainTap Sessions,EKASA Dost Sessions,Online Counselling,Offline Counselling,Payment (₹),Avg Report TAT (days),Reports Before Time,Reports On Time,Reports Delayed
+,12,2,8,0,0,2,₹0,0,0,0,0
+
+,REPORT TURNAROUND (from TAT Remark),,,SERVICE TAKEN,,,MODE OF COUNSELLING,,,RULE
+,Status,Members,,Service,Members,,Mode,Members,,Counts come from what you type in TAT Remark on the Member Tracker.
+,Before Time (≤ 3 days),0,,EKASA Flower,5,,Online,0,,Before Time = given within 3 days
+,On Time (4–5 days),0,,EKASA Seed,2,,Offline,2,,On Time = given on day 4 or 5
+,Delayed (> 5 days),0,,EKASA Dost,0,,Not set,10,,Delayed = given after day 5
+,"In Progress (≤ 5 days, no report yet)",0,,BrainTap,12,,,,,Overdue = no report date yet and more than 5 days passed
+,"Overdue (no report, > 5 days)",0,,EKASA Blossom / Elite,0
+,,,,"Other (workshops, physio etc.)",0
+
+,CLIENTS PER MONTH,,CLIENTS PER DAY (last 31 days of the range)
+
+,Month,Clients,Date,Clients
+,2026-10,9,04-Nov-26,1
+,2026-11,3,12-Nov-26,1
+,,,20-Nov-26,1
+
+,"MEMBER LIST (filtered, newest first)"
+,Member ID,Name,Mobile,Service,Mode of Counselling,First Session,Report Given,TAT (days),TAT Remark,Counselling Count,BrainTap Count,Dost Sessions,Counselling 1,Counselling 2,Counselling 3
+,APG/0322,Anil Kumar Rawat,8696934090,EKASA Flower + BrainTap,,20-Nov-2026,20-Nov-2026,0,"Report given same day as first session , He will come on 3 Dec",0,0
+,APG/0312,Ajit Gaur,7000215611,EKASA Flower + BrainTap,Offline,29-Oct-2026,13-Nov-2026,,he had scheduled this for today that is 13/11/26,1,1,,13-Nov-2026
+,APG/0313,Ram Prakash,9828170888,EKASA Flower + BrainTap,,29-Oct-2026,05-Nov-2026,,"msg was sent prior about repot but he hasn't respond, today 16th Nov, report was sent as he was not responding",0,1
+,APG/0310,Esther Sheron,9887895444,EKASA Flower + BrainTap,Offline,26-Oct-2026,02-Nov-2026,,"other, she was available and prior discussion was done for monday only ",1,1,,02-Nov-2026
+,APG/0316,Aditya,8905781661,EKASA Seed + BrainTap,,13-Oct-2026,22-Oct-2026,,other,0,1
+,APG/0317,Mahima Narang,8905942030,EKASA Flower + BrainTap,,13-Oct-2026,23-Oct-2026,,,0,0
+,APG/0307,Umesh Rao,9887776099,EKASA Seed + BrainTap,,10-Oct-2026,16-Oct-2026,,,0,1
+,APG/0308,Gajendra Ji,,BrainTap,,10-Oct-2026,,,,0,1
+,APG/0309,Mukesh Ji (Heartfulness),,BrainTap,,10-Oct-2026,,,,0,1
+,APG/0315,Komal Singh,9875138434,BrainTap,,10-Oct-2026,,,,0,1
+,APG/0320,Suresh Singh Rawat,,BrainTap,,,,,,0,0
+,APG/0319,Abhishek Bansal,9887595221,BrainTap,,,,,,0,0
+
+## Sheet name: APW Account
+Sr,Date,Member ID,Name,Service Taken,Amount (₹),Mode of Payment,Remark (Ref by),Payment Status,Amit Sir Paid? ☑,,Month,Members,Revenue (₹),Cash (₹),UPI (₹),Cheque (₹),Cards (₹)
+1,10-Oct-2026,APG/0307,Umesh Rao,EKASA Seed + BrainTap,"9,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Oct-2026,12,"133,000","118,000","15,000",0,0
+2,10-Oct-2026,APG/0308,Gajendra Ji,BrainTap,"1,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Nov-2026,6,"49,000","49,000",0,0,0
+3,10-Oct-2026,APG/0309,Mukesh Ji (Heartfulness),BrainTap,"1,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Dec-2026,0,0,0,0,0,0
+4,10-Oct-2026,APG/0315,Komal Singh,BrainTap,"1,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Jan-2027,0,0,0,0,0,0
+5,13-Oct-2026,APG/0316,Aditya,EKASA Seed + BrainTap,"9,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Feb-2027,0,0,0,0,0,0
+6,13-Oct-2026,APG/0317,Mahima Narang,EKASA Flower + BrainTap,"16,000",Cash,"Ref: Amit Sir, 1,000 discount ",Amit Sir to pay,FALSE,,Mar-2027,0,0,0,0,0,0
+7,26-Oct-2026,APG/0310,Esther Sheron,EKASA Flower + BrainTap,"16,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Apr-2027,0,0,0,0,0,0
+8,27-Oct-2026,APG/0311,Riddhi Sheth,EKASA Flower + EKASA DOST,"18,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,May-2027,0,0,0,0,0,0
+9,29-Oct-2026,APG/0312,Ajit Gaur,EKASA Flower + BrainTap,"16,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Jun-2027,0,0,0,0,0,0
+10,29-Oct-2026,APG/0313,Ram Prakash,EKASA Flower + BrainTap,"16,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Jul-2027,0,0,0,0,0,0
+11,31-Oct-2026,APG/0314,Jeet Sethi,EKASA Flower,"15,000",UPI,Paid,Paid,FALSE,,Aug-2027,0,0,0,0,0,0
+12,31-Oct-2026,,Gunjan Saraswat,EKASA Flower,"15,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Sep-2027,0,0,0,0,0,0
+13,04-Nov-2026,APG/0320,Suresh Singh Rawat,BrainTap,"1,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Total,18,"182,000","167,000","15,000",0,0
+14,05-Nov-2026,,Rajendra Singh,EKASA Seed,"8,000",Cash,Ref: Amit Sir (Suresh Rawat Sir's PA),Amit Sir to pay,FALSE
+16,12-Nov-2026,APG/0318,Kaustubh Bansal,EKASA Flower,"15,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE
+17,12-Nov-2026,APG/0319,Abhishek Bansal,BrainTap,"1,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Referral Settlement,Members,Amount (₹)
+18,18-Nov-2026,APG/0321,Vardan Sharma,EKASA Seed,"8,000",Cash,Ref: Amit Sir,Amit Sir to pay,FALSE,,Amit Sir to pay (pending),16,"151,000"
+15,20-Nov-2026,APG/0322,Anil Kumar Rawat,EKASA Flower + BrainTap,"16,000",Cash,Ref: Vartika Ma'am,Referred: Vartika Ma'am,FALSE,,Received from Amit Sir,0,0
+,,,,Total,"182,000",,,,,,Other referrals,1,"16,000"
+,,,,,,,,,,,Paid directly,1,"15,000"
+,,,,,,,,,,,Total,18,"182,000"
+
+## Sheet name: EKASA Prospects
+Sr,Name,Mobile,Organisation / Location,Interested In,Type,Notes,Next Follow-up
+1,Ashutosh Ji,9413330765,,EKASA Flower,Prospect,Will connect after 10th dec
+2,Vishal Ji,9983333788,,EKASA,Prospect,will connect in 1-2 days (once confirmed with amit sir)
+3,Mukesh Ji,9828112304,,EKASA,Prospect,had connect again but call not picked 26th nov
+4,Abhishek Ji (O General),8209963451,,EKASA,Prospect,No Response
+5,Rajkumar Ji / Shobha Ji,9571798912,,EKASA,Prospect,will connect with them on 28th (after poonam maam confirmation)
+6,Jai ji JCB,9829938383
+7,Renwal Ji (Bootcamp),9783396673,,,,call not picked
+8,Nymph Academy,,,,,initial calling has done and if they will talk to their management first then will let us know
+9,Vardhman International School,7300094999,School/jaipur,,,"meeting done with academic coordinator, she will connect with principal and will revert us"
+10,Shree Ram School,,,,,pending
+11,Warren Academy,,,,,as discussed with piyush ji he will try to connect with them and do let us know
+12,Mayur School,,,,,as discussed with piyush ji he will try to connect with them and do let us know
+13,Mayo Ajmer,,,,,as discussed with piyush ji he will try to connect with them and do let us know
+14,Amit Soni,,,,,amit sir will connect with them
+15,⁠Jyesh Bhatt,,,,,amit sir will connect with them
+
+## Sheet name: Thursday Overview
+EKASA,WEEKLY THURSDAY OVERVIEW  (one row per Thursday · type each week's numbers in its row)
+,BUSINESS & OPERATIONS,,,,,,,,,,,,SOCIAL MEDIA & NETWORKING,,,,,TECHNOLOGY & FINANCIALS
+Thursday,Client Visits,EKASA Done,Amount ₹,DOST Done,School Visits,Corporate Visits,Workshop In,Workshop Out,Brain Tech Demos,Indiv. Enquiries,Group Enquiries,Branding Meetings,Insta Followers,Insta Growth (10d),Testimonials,YouTube +Subs (10d),Networking Mtgs (10d),AI Report Status,Addl. Exp ₹,Other Exp ₹,Fixed Exp ₹
+26-Nov-2026,6/26,4/26,15000,00/26,02/26,00/26,00/26,00/26,03/26,15/26,9/26,1/26,2870 (360th),+7,6,100,1/26,90%,0,250,150000
+03-Dec-2026
+10-Dec-2026
+17-Dec-2026
+24-Dec-2026
+31-Dec-2026
+07-Jan-2027
+14-Jan-2027
+21-Jan-2027
+28-Jan-2027
+04-Feb-2027
+11-Feb-2027
+18-Feb-2027
+25-Feb-2027
+04-Mar-2027
+11-Mar-2027
+18-Mar-2027
+25-Mar-2027
+01-Apr-2027
+08-Apr-2027
+15-Apr-2027
+22-Apr-2027
+29-Apr-2027
+06-May-2027
+13-May-2027
+20-May-2027
+27-May-2027
+03-Jun-2027
+10-Jun-2027
+17-Jun-2027
+24-Jun-2027
+01-Jul-2027
+08-Jul-2027
+15-Jul-2027
+22-Jul-2027
+29-Jul-2027
+05-Aug-2027
+12-Aug-2027
+19-Aug-2027
+26-Aug-2027
+02-Sep-2027
+09-Sep-2027
+16-Sep-2027
+23-Sep-2027
+30-Sep-2027
+07-Oct-2027
+14-Oct-2027
+21-Oct-2027
+28-Oct-2027
+04-Nov-2027
+11-Nov-2027
+18-Nov-2027
+
+## Sheet name: All EKASA Member till oct'26
+S.No,,,Client name,Verticals,Referred by,Mobile no,Birthdays,Mail id,City,Revenue,Role,Enquiry Mode,Enquiry Date,Date of visit-1,Service Type,Service taken,personality,Counselling 1,Remarks,Counselling 2,Remarks,Counselling 3,Remarks,60 Days Follow-ups,Follow-up call 1: Remarks ,Follow-up call 2: Remarks,90 days Follow-ups,Remarks
+,APG/0001,APG/0001,Amit Khandelwal,APG,Team,96940 55555,26 -12-1979,worldamit01@gmail.com,Jaipur,office,Team,office,06-05-2005,10-07-24,EKASA Flower,EKASA Flower,Eagle/Dove,done,,,,,,yes
+,APG/0002,APG/0002,Poonam Jain,APG,Team,96946 66669,28-12-1980,poonamarchpoint@gmail.com,Jaipur,office,Team,office,10.02.2007,10-07-24,EKASA Flower,EKASA Flower,Dove/Dove,done,,,,,,yes
+,APG/0003,APG/0003,Pratap Khandelwal,APG,Team,8005814535,29-03-2012,worldpratap29@gmail.com,Jaipur,office,Team,office,,,EKASA Flower,EKASA Flower,Dove/Dove
+,APG/0004,APG/0003,Nagendra Saxena,APCL,Team,9785226999,29-06-1979,saxenanagendra1@gmail.com,Jaipur,office,Team,office,1.09.2005,08-09-24,EKASA Flower,EKASA Flower,Dove/Dove,done
+,APG/0005,APG/0004,Vasudha Goyal,APCL,Team,99294 99000,21-09-1983,vasudhagoyal85@gmail.com,Jaipur,office,Team,office,04.01.2023,03-08-24,EKASA Flower,EKASA Flower,Eagle/Eagle,done,,,,,,yes
+,APG/0006,APG/0005,Neha Sharma,APG,Team,8949511671,07-07-1988,Ns54025@gmail.com,Jaipur,office,Team,office,04.09.2024,31-08-24,EKASA Flower,EKASA Flower,Eagle/Owl,done,,,,,,yes
+,APG/0007,APG/0006,Divya Baid,APG,Team,8956826565,30th Jan 2001,dvyjn143@gmail.com,Jaipur,office,Team,office,02.12.2024,05-12-24,EKASA Flower,EKASA Flower,Owl/Owl,done,,,,,,yes
+,APG/0008,APG/0007,Ayushi Sharma,APCL,Team,9785328542,25th July 2000,AS.AYUSHI25@GMAIL.COM,Jaipur,office,Team,office,24.04.2024,08-09-24,EKASA Flower,EKASA Flower,Eagle/Eagle,done
+,APG/0009,APG/0008,Dolly Sharma,APCL,Team,9672612990,26th Dec 1999,interiordesigner0769@gmail.com,Jaipur,office,Team,office,24.04.2024,08-09-24,EKASA Flower,EKASA Flower,Dove/Dove,done
+,APG/0010,APG/0009,Nitesh Bohra,APCL,Team,9079725989,23rd Jan 1998,niteshbohra199823@gmail.com,Jaipur,office,Team,office,11.03.2024,08-09-24,EKASA seed,EKASA Seed,Owl/Owl,done,,,,,,yes,not picking
+,APG/0011,APG/0010,Vijay Brahmbhatt,APCL,Team,8824533353,15th Jan 1996,bharmbhattvijay@gmail.com,Jaipur,office,Team,office,10.03.2024,08-09-24,EKASA seed,EKASA Seed,Owl/Owl,done,,,,,,yes,"has done some activities, right now is busy, will continue soon"
+,APG/0012,APG/0011,Tushar Muchhal,APCL,Team,8442004019,3 April 2004,tusharmuchhal89788@gmail.com,Jaipur,office,Team,office,16.12.2024,17.05.2025,EKASA seed,EKASA Seed,Dove/Dove,done,,,,,,yes,"has been doing activites, but not regularly, might come for testimonial"
+,APG/0013,APG/0012,Palak Sharma,APW,Team,6377436545,21 Sep 2005,palaksharma4869@gmail.com,Jaipur,office,Team,office,04.08.2025,05.08.2025,EKASA Flower,EKASA,Eagle,done,,,,,,yes
+,APG/0014,APG/0013,Shairal Chhabra,APW,Team,6367403116,20 Apr 2005,shairalchhabra4316@gmail.com,Jaipur,office,Team,office,23.09.2025,23.09.2025,,EKASA,Owl/Owl,done
+,APG/0015,APG/0014,Shiti Bhatanagar,APW,Team,9833107173,31st July 1990,shtbhatnagar@gmail.com,Jaipur,office,Team,office,21.11.2024,19-11-24,EKASA Flower,EKASA Flower,Eagle,done,,,,,,yes
+,APG/0016,APG/0015,Trupti Zawar,APCL,Team,9373060938,16 Nov 2000,truptizawar16@gmail.com,Jaipur,office,Team,office,21.03.2024,12.05.2025,EKASA Flower,EKASA Flower,Dove/Dove,done,,,,,,yes,"not doing, but will do from now"
+,APG/0017,APG/0016,Satveer Singh,APG,Team,8955633775,1 June 1988,Satveersingh@gmail.com,Jaipur,office,Team,office,01.09.2008,03.06.2025,EKASA Flower,EKASA Flower,Dove,done
+,APG/0018,APG/0017,Ravi yogi,APCL,Team,7976263484,4 Jan 2003,Ravikumar@gmail.com,Jaipur,office,Team,office,14-May-2024,15.05.2025,EKASA seed,EKASA seed,Dove,done
+,APG/0019,APG/0018,Parul Gupta,APCL,Team,9929596602,28 April 1988,Gupta.parul39@gmail.com,Jaipur,office,Team,office,13-Nov-2024,23.04.2025,EKASA seed,EKASA seed,Dove,done,,,,,,yes,not picking
+,APG/0020,APG/0019,Mamta Choudhary,APCL,Team,7661972963,3 July 1997,mamtachoudhary199703@gmail.com,Jaipur,office,Team,office,15-May-2025,15.05.2025,EKASA seed,EKASA seed,Dove,done,,,,,,yes,not picking
+,APG/0021,APG/0020,Praveen Sharma,APCL,Team,8005923785,,pvssharma92@gmail.com,Jaipur,office,Team,office,10-Nov-2025,12.11.2025,EKASA Seed,EKASA Seed,,done
+,APG/0022,APG/0021,Nelli Vinay Rao,APCL,Team,7606831323,9th Jan 1998,nellivinay0901@gmail.com,Nagpur,office,Team,office,01.04.2025,02-04-2025,EKASA Flower,EKASA Flower,Eagle,done,,,,,,yes,incoming calls not available
+,APG/0023,APG/0022,Sujay Tavhare,APCL,Team,7558408959,5th Nov 2001,sujaytavhare2374@gmail.com,Nagpur,office,Team,office,01.04.2025,02-04-2025,EKASA Flower,EKASA Flower,Dove,done,,,,,,yes,"He is doing activities, and might send a testimonial video too"
+,APG/0024,APG/0024,Muskan Yadav,APCL,Team,63786 36017,10 Dec 2003,Muskan.y1012@gmail.com,Jaipur,office,Team,office,9-Jun-2025,4.09.2025,EKASA seed,EKASA seed,Owl,done,,,,,,yes,not picking
+,APG/0025,APG/0025,Kanishka Tambi,APW,Team,861 909 3598,29th Nov 2004,kanishkatambi22@gmail.com,Jaipur,office,Team,office,16-Dec-2024,23-12-24,EKASA seed,EKASA seed,Eagle,done,,,,,,yes
+,APG/0026,APG/0026,Harsh Agarwal,APW,Team,70142 07724,,Harshagrawal6000.32@gmail.com,Jaipur,office,Team,office,6-Jan-2025,3.02.2025,EKASA Flower,"DMIT,HRV,Astro Numero,Palmistry,DASS-21,Tarot",Owl,done,,,,,,yes,not picking
+,APG/0027,APG/0027,Yati Mathur,APW,Team,83029 26217,15th June 2003,yatimathur003@gmail.com,Jaipur,office,Team,office,6-Jan-2025,4.02.2025,EKASA Flower,"DMIT.SAT,Astro-Numero,Palmistry,DASS-21,Tarot",Dove,done,,,,,,yes,not picking
+,APG/0028,APG/0030,Lekhraj Jonwal,APCL,Team,9783183579,15 Aug 1967,,Jaipur,office,Team,office,23.04.2025,15.05.2025,EKASA seed,DMIT,Dove,done,,,,,,yes,not picking
+,APG/0029,APG/0031,Nandini Kakrate,APW,Team,,1st July 2000,,Jaipur,office,Team,office,24.03.2025,27.03.2025,EKASA Flower,"DMIT, HRV",Eagle,done,,,,,,yes,not picking
+,APG/0030,APG/0032,Nilay Trivedi,APCL,Team,93525 76988,,nilayindia01@gmail.com,Jaipur,-,Team,office,06.03.2025,,EKASA seed,DMIT,,done
+,APG/0031,APG/0033,Mahesh Kumar Soni,APCL,Team,90014 79378,,maheshdesigner999@gmail.com,Jaipur,-,Team,office,1-Feb-2025,,EKASA seed,DMIT,,done
+,APG/0032,APG/0034,Nitin Kumar,APCL,Team,90014 79378,,,Jaipur,-,Team,office,21-Dec-2024,,EKASA seed,DMIT,,done
+,APG/0033,APG/0035,Sonu Singh Gurjar (officeboy),APCL,Team,78519 51824,13 Feb 2006,,Jaipur,-,Team,office,29.10.2025,20.11.2025,EKASA seed,DMIT,Owl,done,,,,,,yes
+,APG/0034,APG/0037,Mandira Bhatnagar,APG,Team,89668 33353,5th Aug 1976,mandira4bhatnagar@gmail.com,Jaipur,-,Team,office,15-Dec-2024,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Astro-Numero,Palmistry",Eagle,done,,,,,,yes,not picking
+,APG/0035,APG/0038,Rishabh Goyal,APCL,Team,8306191080,21st Oct 1994,,Jaipur,-,Team,office,02-Dec-2024,04-01-24,EKASA seed,DMIT,Dove,done,,,,,,yes
+,APG/0036,APG/0046,Saloni Saxena,APW,Team,77289 77566,4 Jan 1996,salonisaxena0004@gmail.com,Jaipur,-,Team,office,16-May-2025,16.05.2025,EKASA seed,DMIT,Dove,done
+,APG/0037,APG/0047,Aryan Vaid,APCL,Team,7296999169,27 Nov 2004,aryanvaid004@gmail.com,Jaipur,-,Team,office,12-May-2025,12.05.2025,EKASA Flower,EKASA,Dove,done,,,,,,yes,"has been doing activities, havent been doing lately, is busy in exams right now"
+,APG/0038,APG/0051,Shubham Detwal,APCL,Team,6367097556,12th Mar 2003,shubhamdetwal45@gmail.com,Jaipur,-,Team,office,1-Mar-2024,28.09.2025,EKASA seed,DMIt,Dove,done
+,APG/0039,APG/0055,Devesh khandelwal,APW,Team,83025 61716,15th Mar 2004,khandelwaldevesh15@gmail.com,Jaipur,-,Team,office,10.01.2025,11-01-2025,EKASA Flower,"DMIT,HRV,Astro-Numero,Palmistry,DASS-21.Tarot",Peacock,done,,,,,,yes,"not doing activity very frequently, also will come for the testimonial probably next month"
+,APG/0040,APG/0056,Shivangi Dadhich,APW,Team,96723 62330,12th Sep 1992,shivangi92dadhich@gmail.com,Jaipur,-,Team,office,16-Jun-2024,08-09-24,EKASA seed,DMIT,Dove,done
+,APG/0041,APG/0057,Preeti Bapna,APW,Team,98285 10369,21st Mar 1979,bapna.777906@gmail.com,Jaipur,-,Team,office,Holistic Healer counselor and Therapist,08-09-24,EKASA Flower,DMIT +Numerology Workshop,Eagle,done
+,APG/0042,APG/0058,Archana Sharma,APW,Team,99280 94205,7th Nov 1970,Archanasharma.palmist@gmail.com,Jaipur,-,Team,office,20-May-2024,08-09-24,EKASA seed,DMIT,Dove,done,,,,,,yes,not picking
+,APG/0043,APG/0059,Rashmi Goyal,APW,Team,95879 08428,30th July 1997,drrashmigoyal9@gmail.com,Jaipur,-,Team,office,1-Jul-2024,08-09-24,EKASA seed,DMIT,Dove,done,,,,,,yes
+,APG/0044,APG/0060,Naresh Chelawal,APW,Team,99287 56643,31st May 1998,gurjardrnaresh@gmail.com,Jaipur,-,Team,office,1-Jul-2024,08-09-24,EKASA seed,DMIT,Eagle,done,,,,,,yes
+,APG/0045,APG/0061,Kirti Jain,APW,Team,98843 15705,24th Sep 1982,kirti.lsf@gmail.com,Jaipur,-,Team,office,1-Jun-2024,08-09-24,EKASA seed,DMIT,Eagle,done,,,,,,yes
+,APG/0046,APG/0062,Vijay Goel,APW,Team,80030 04666,6th Feb 1974,goelvj@gmail.com,Jaipur,-,Team,office,1-Jan-2019,,EKASA seed,DMIT,Eagle/Eagle,done,,,,,,yes,"will send these activities to his students, liked the activities too"
+,APG/0047,APG/0063,Shivalik Bhatia,APCL,Amit ,,,,Jaipur,4500,Business man,,,31-07-24,EKASA Flower,Holistic Wellness Report,Owl,done,,,,,,yes,will do activities from now
+,APG/0048,APG/0064,Rajkumar Dubey,APW,Amit ,9521462321,1st Jan 1978,,Jaipur,4500,,,,02-08-24,EKASA Flower,Holistic Wellness Report,,done,,,,,,yes,will do activities from now
+,APG/0049,APG/0065,Dinesh Jain,APW,Amit ,9998863304,25th Jan 1996,,Jaipur,4500,,,,03-08-24,EKASA Flower,Holistic Wellness Report,Owl,done
+,APG/0050,APG/0066,Rohit,APW,Amit ,9929309333,7th April 1989,,Jaipur,-,,,,03-08-24,EKASA Flower,Holistic Wellness Report,Dove,done
+,APG/0051,APG/0067,KD Singh,APW,Amit ,9887201158,6th Dec 1977,,Jaipur,4500,,,,07-08-24,EKASA Flower,Holistic Wellness Report,Dove,done,,,,,,yes,has been doing activities 
+,APG/0052,APG/0068,Gajendra Singh,APW,Amit ,9928016530,,,Jaipur,4500,,,,09-08-24,EKASA Flower,Holistic Wellness Report,Owl,done,,,,,,yes,not picking
+,APG/0053,APG/0069,Muskan Gupta,APW,Poonam,7424948466,12th June 2002,,Jaipur,2100,,,,09-08-24,EKASA seed,DMIT,Peacock,done
+,APG/0054,APG/0070,Gauransh,APW,Poonam,9571581581,20th Sep 2013,,Jaipur,2100,,,,10-08-24,EKASA seed,DMIT,Dove,done
+,APG/0055,APG/0071,Simran Swami,APW,Poonam/Pragya,,,,Jaipur,-,,,,20-08-24,EKASA seed,DMIT,,done
+,APG/0056,APG/0072,Rahul Dadhich,APW,Amit ,9314531363,5th Aug 1984,,Jaipur,4500,,,,20-08-24,EKASA Flower,Holistic Wellness Report-2/DMIT,Dove,done,,,,,,yes,will do activities from now
+,APG/0057,,Madhu Sharma,APW,Amit ,9166136063,3rd Oct 1984,,Jaipur,4500,,,,20-08-25,EKASA Flower,Holistic Wellness Report-2/DMIT,Eagle
+,APG/0058,,Prakul Dadeech,APW,Amit ,9314531363,8th Dec 2012,,Jaipur,4500,,,,20-08-26,EKASA Flower,Holistic Wellness Report-2/DMIT,Dove,,,,,,,yes
+,APG/0059,APG/0073,Rakesh Khandelwal,APW,Amit ,7850991796,11th Feb 1980,,Jaipur,4500,,,,23-08-24,EKASA Flower,Holistic Wellness Report,Dove,done
+,APG/0060,APG/0074,Pratibha,APW,Amit ,8385979005,7th July 1986,,Jaipur,-,,,,28-08-24,EKASA seed,DMIT,Dove,done
+,APG/0061,APG/0075,Madhur Gupta,APW,Amit ,9983033000,30th May 1978,,Jaipur,4500,,,,28-08-24,EKASA Flower,Holistic Wellness Report,Dove,done
+,APG/0062,APG/0076,Yogendra Singh,APW,Amit ,9930576444,11th Aug 1981,,Jaipur,2500,,,,28-08-24,EKASA Flower,Holistic Wellness Report,Peacock,done
+,APG/0063,APG/0077,Simla Bhardwaj,APW,Poonam/Amit,8562057690,12th Aug 1975,,Jaipur,4500,,,,29-08-24,EKASA Flower,Holistic Wellness Report,Dove,done,,,,,,yes,switched off
+,APG/0064,,Rakesh Bhardwaj,APW,Poonam/Amit,9782363860,18th Feb 1974,,Jaipur,-,,,,29-08-25,EKASA Flower,Holistic Wellness Report,Eagle,not done
+,APG/0065,APG/0078,Raj Suroliya,APW,Amit ,9887805000,26th Jan 1990,,Jaipur,-,,,,30-08-24,EKASA Flower,Holistic Wellness Report,Eagle,not done,,,,,,yes,He said that his testing is not done yet but the amount was taken from him around 5k
+,APG/0066,APG/0079,Ramakant Sharma,APW,Amit ,9694066771,31st Aug 1972,,Jaipur,-,,,,30-08-24,EKASA Flower,Holistic Wellness Report,Dove,done,,,,,,yes,not picking
+,APG/0067,APG/0080,Mohit Mahipal,APW,Amit ,9314512900,1st July 1977,,Jaipur,4500,,,,30-08-24,EKASA Flower,Holistic Wellness Report,Owl,done
+,APG/0068,APG/0081,Kapil Jhajhava,APW,Gaurav Sharma,9887541842,29th Mar 1985,,Jaipur,4500,,,,02-09-24,EKASA Flower,Holistic Wellness Report,Eagle,done,,,,,,yes
+,APG/0069,APG/0082,Chaaru Arya,APW,Poonam,7976407585,10th July 1989,,Jaipur,4500,,,,05-09-24,EKASA Flower,Holistic Wellness Report,Eagle,done,,,,,,yes,will call back
+,APG/0070,APG/0083,Naveen Sharma,APW,Amit ,9785106999,6th July 1981,Nsaxena0408@gmail.com,Jaipur,-,,,,08-09-24,EKASA seed,DMIT,Dove,done,,,,,,yes,will do activity from now
+,APG/0071,APG/0084,Kriti Singh,APW,Amit ,9358186768,7th Jan 2001,,Jaipur,4500,,,,14-09-24,EKASA seed,DMIT,Peacock,done,,,,,,YES,will do activity from now
+,APG/0072,APG/0085,Surendra Lalwani,APW,Amit ,9829012430,4th Nov 1978,,Jaipur,-,,,,10-10-24,EKASA Flower,Holistic Wellness Report,Eagle,done,,,,,,yes
+,APG/0073,APG/0086,Santosh Gaur,APW,Amit ,9828645907,29th Dec 1979,,Jaipur,-,,,,10-10-24,EKASA Flower,Holistic Wellness Report,Owl,done,,,,,,yes,"has paralysis, but will still try"
+,APG/0074,APG/0087,Neeraj ji,APW,Amit ,9057331212,25th Jan 1979,,Jaipur,-,,,,15-10-24,EKASA seed,DMIT,Eagle,done,,,,,,yes,"haven't done any activities, but will start from now"
+,APG/0075,APG/0088,Deepshikha Butola,APW,team,7973559768,12th Mar 1997,,Jaipur,-,,,,15-10-24,EKASA seed,DMIT,Eagle,done
+,APG/0076,APG/0089,Shivam Thakur,APW,Amit ,9314184424,25th Nov 1992,,Jaipur,-,,,,26-10-24,EKASA seed,DMIT,Eagle,done
+,APG/0077,APG/0090,Anil Kumar,APW,Amit ,9414243012,10th Dec 1955,,Jaipur,-,,,,4-11-24,EKASA seed,DMIT,Dove,done
+,APG/0078,APG/0091,Mangla,APW,Amit ,9660925343,13th June 2010,,Jaipur,-,,,,05-11-24,EKASA Flower,DMIT+ Numerology Workshop,Dove,done,,,,,,yes
+,APG/0079,APG/0092,Pallavi Arya,APW,Poonam,8824864113,29th Sep 1989,,Jaipur,4500,,,,05-11-24,EKASA Flower,DMIT+HRV,Eagle,done
+,APG/0080,APG/0093,Sujith Ji,APW,Amit ,9289810420,13th May 1972,,Jaipur,-,,,,05-11-24,EKASA seed,DMIT,Dove,done,,,,,,yes
+,APG/0081,APG/0094,Meena ji,APW,Meenakshi ,9829663694,27th April 1977,,Jaipur,2100,,,,06-11-24,EKASA Flower,DMIT+HRV,Eagle,done
+,APG/0082,APG/0095,Manisha Saxsena,APW,Poonam,7708479190,4th March 1971,,Jaipur,-,,,,07-11-24,EKASA seed,DMIT,Eagle,not
+,APG/0083,APG/0096,Vihaan Goyal,APW,Vasudha,9929445000,23rd Nov 2011,,Jaipur,-,,,,08-11-24,EKASA seed,DMIT,Eagle,not,,,,,,yes
+,APG/0084,APG/0097,Vansh Agarwal,APW,Vasudha,7412086252,12th May 2011,,Jaipur,-,,office,,08-11-24,EKASA seed,DMIT,Owl,not,,,,,,yes
+,APG/0085,APG/0098,Ajay Choudhary,APW,Amit ,9983468888,22nd Dec 1967,,Jaipur,-,,Amit ,,13-11-24,EKASA Flower,"DMIT, HRV",Peacock,done,,,,,,yes
+,APG/0086,APG/0099,Renu Singh,APW,Amit ,,,,Jaipur,-,,Amit ,,05-12-24,HRV,HRV,,done
+,APG/0087,APG/0100,Dr. Pankaj Verma,APW,Amit ,9717786615,28th Feb 1986,,Jaipur,-,,Amit ,,06-12-24,EKASA Flower,DMIT+HRV,Dove,done
+,APG/0088,APG/0101,Gargi Rawat,APW,Amit ,9649911004,1st Sep 1993,,Jaipur,-,,Amit ,,08-12-24,EKASA seed,DMIT,Dove,not
+,APG/0089,APG/0102,Anupam Nidhi,APW,Amit ,9320294591,21st May 1976,,Jaipur,-,,Amit ,,10-12-24,EKASA seed,DMIT,Dove,done,,,,,,yes
+,APG/0090,APG/0103,Ravi Verma,APW,Team,8503067198,24th Dec 1995,,Jaipur,-,,Team,,16-12-24,EKASA seed,DMIT,Dove,done,,,,,,yes,"has been doing activities, sometimes due to work they forget doing, but he's a regular"
+,APG/0091,APG/0104,Priyal Gupta,APW,Poonam,9636703177,18th Mar 2003,,Jaipur,2100,,Poonam,,7/1/2025,EKASA seed,DMIT,Dove,done
+,APG/0092,APG/0105,Priyal Gupta,APW,Poonam,9166550509,5th Aug 2006,,Jaipur,-,,Poonam,,,EKASA Flower,DMIT,Dove,done,,,,,,yes
+,APG/0093,APG/0106,Vineet Singh Ranawat,APW,Amit Sir,8825979421,8th July 1964,,Jaipur,-,"Manager,Kanha",,,20.01.2025,EKASA Blossom,"DMIT,HRV,Physio Wellness,BMI,Aura Analysis,Tarot,Astro Numero,Wallet Healing,Relationship Card,Counselling",Dove,done,,,,,,yes
+,APG/0094,APG/0107,Pratima Nathani,APW,Poonam Ma'am,9828182813,10th June 1960,,Jaipur,2100,Laghu Udyog president of Jaipur division,,,16.01.2025,EKASA Flower,"DMIT,HRV,Astro Numero,Counseling",Dove,done,,,,,,yes
+,APG/0095,APG/0108,Dr Anshu Surana,APW,Amit Sir,9414228836,15th April 1983,,Jaipur,-,CMD Deepshika University,,,24.01.2025,EKASA Blossom,"DMIT,HRV,Aura Analysis,Inner Child Healing,Relationship Card healing,Tarot,Astro Numero,Palmistry,Counselling",Eagle,done
+,APG/0096,APG/0109,Anish Ahuja,APW,Pratima Nathani,8558888388,8th Feb 1994,,Jaipur,,Merchant navy,,,27.01.2025,EKASA Flower,"DMIT,Astro-Numero,Palmistry,Counseling",Eagle,done,,,,,,yes,switched off
+,APG/0097,APG/0110,Gauransh Sharma,APW,Neha Ma'am,8949511671,5th April 2013,,Jaipur,-,Student,,,3.02.2025,EKASA seed,"DMIT,Numerology",Dove,done,,,,,,yes,not doing activities
+,APG/0098,APG/0111,Tanya Maniktala,APW,Amit Sir,9982507555,7th July 1997,,Jaipur,-,Actress,,,4.02.2025,EKASA Blossom,"DMIT,Astro-Numero,Palmistry,Counseling",Eagle,done
+,APG/0099,APG/0112,Mukesh Patel,APW,Amit Sir,9166550509,13th Sep 1975,mukeshmastersgrace@gmail.com,Jaipur,-,Heartfulness Member,,,8.02.2025,EKASA Blossom,"DMIT,HRV,Astro-Numero,Palmistry,DASS-21",Dove,done,,,,,,yes
+,APG/0100,APG/0113,Mangla Patel,APW,Amit Sir,6367684459,13th June 2010,manglapatel1313@gmail.com,Jaipur,-,14 yr old Student,,,8.02.2025,EKASA Flower,"DMIT,HRV,Astro-Numero,Palmistry,DASS-21",Dove,done,,,,,,yes,switched off
+,APG/0101,APG/0114,Nupur Sharma,APW,Neha Ma'am,9828099765,5th Oct 1993,pnupur1993@gmail.com,Jaipur,2100,House Wife,,,10.02.2025,EKASA Flower,"DMIT,Astro-Numero,Palmistry,DASS-21",Eagle,done,,,,,,yes,not doing activities
+,APG/0102,APG/0115,Damodar Bansal,APW,Vijay Goel Ji,8078609359,18th Nov 1969,damsanbansal@gmail.com,Jaipur,-,Business Man,,6th Feb 2025,8th Feb 2025,EKASA Blossom,"Numerology Workshop DMIT,HRV,Astro Numero,Palmistry,DASS-21,Physio Wellness,Tarot,Counselling",Dove,done,,,,,,yes,not picking
+,APG/0103,APG/0116,Raksha Saria,APW,Shiti,9784229382,30th Aug 2004,sariaraksha1@gmail.com,Jaipur,-,Student,,,14.02.2025,EKASA Flower,"DMIT,Astro-Numero,Palmistry",Dove,done 
+,APG/0104,APG/0117,Poonam Bhatnagar,APW,Shiti,7773001875,25th June 1966,poonambhtngr@gmail.com,Jaipur,-,Business Woman,,,14.02.2025,EKASA Flower,"DMIT,HRV,Astro-Numero,Palmistry,Physio Wellness,Tarot",Eagle,done
+,APG/0105,APG/0118,Hridyansh Surana,APW,Dr. Anshu Surana,9982076067,29th Sep 2013,,Jaipur,15000,11 yr old Student,,,14.02.2025,EKASA Seed ,"DMIT,IQ",Dove,done,,,,,,yes,not picking
+,APG/0106,APG/0119,Gargi Surana,APW,Dr. Anshu Surana,7728855284,,,Jaipur,,Psychologist,,,14.02.2025,Aura Analysis,Aura Analysis,,done
+,APG/0107,APG/0120,Kanchan Sharma,APW,Poonam Ma'am,9982076067,30th Jan 1988,Kanchan.ifms@gmail.com,Jaipur,6000,Govt Job,,,15.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Physio Wellness,Aura Analysis,Tarot,Astro Numero,Plamistry,Counselling Tarot",Eagle,done ,,,,,,yes
+,APG/0108,APG/0121,Kishan Singh Malhotra,APW,Poonam Ma'am,9351738097,,kishanmalhotra83@gmail.com,Jaipur,-,Business Man,,,17.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Physio Wellness,Palmistry,Tarot Card,Counselling",Owl,done,,,,,,yes,will do from now
+,APG/0109,APG/0122,Asha Sharma,APW,Neha Ma'am,7821018880,9th April 1968,Ns54025@gmail.com@g,Jaipur,-,Home Maker,,,20.02.2025,EKASA Flower,"DMIT,HRV, DASS-21,Physio Wellness, Astro-Numero,Palmistry,Aura,Counselling",Dove,done,,,,,,yes,has done some activities will do regularly now
+,APG/0110,APG/0123,Prakhar Ranjan,APW,Shiti,9649162668,18th Oct 1993,Prakhar.ranjan93@gmail.com,Jaipur,-,Financial Advisor,,,21.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,(Naresh ji), Astro-Numero,Palmistry,Tarot,Aura,Counselling",Dove,done,,,,,,yes,not picking
+,APG/0111,APG/0124,Chintan Bapna,APW,Preeti Bapna,9799960100,27th Sep 1979,chintanbapna@gmail.com,Jaipur,-,Business,,,21.02.2026,EKASA Seed ,DMIT,Eagle,done
+,APG/0112,APG/0125,Atika Bapna,APW,Preeti Bapna,9799960100,25th Mar 1981,atikabapna@gmail.com,Jaipur,-,House Wife,,,21.02.2027,EKASA Seed ,DMIT,Eagle,done
+,APG/0113,APG/0126,Divisha Bapna,APW,Preeti Bapna,9829060100,12th May 2010,chintanbapna@gmail.com,Jaipur,-,Student,,,21.02.2028,EKASA Seed ,DMIT,Dove,done,,,,,,yes
+,APG/0114,APG/0127,Akash Sharma,APW,Devesh Khandelwal,6376774672,,aakashsharma201103@gmail.com,Jaipur,-,Student,,,21.02.2029,EKASA Flower,"Astro-Numero,Palmistry",,done
+,APG/0115,APG/0128,Monica Udaiwal,APW,Dr. Pankaj Verma,7568000885,25th Aug 1981,,Jaipur,-,Business,,,21.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Counselling,Aura,Inner Child healing",Owl,done
+,APG/0116,APG/0129,Nidhi Sharma,APW,Neha Ma'am,7986124633,12th Oct 1989,mishranidhi337@gmail.com,Jaipur,2100,Teacher,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Owl,done,,,,,,yes
+,APG/0117,APG/0130,Harshit Sharma,APW,Neha Ma'am,8696223322,7th May 1989,haraunak@gmail.com,Jaipur,-,Manager,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Eagle,done,,,,,,yes
+,APG/0118,APG/0131,Ziva Sharma,APW,Neha Ma'am,8696223322,21st Aug 2018,haraunak@gmail.com,Jaipur,-,Student,,,22.02.2025,EKASA Seed ,DMIT,Eagle,done
+,APG/0119,APG/0132,Khushboo Jain,APW,Amit Sir,9521134556,19th July 1982,khushebujain@gmail.com,Jaipur,-,Buisness,,,22.02.2025,EKASA Flower,"DMIT,HRV,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Dove,done,,,,,,yes
+,APG/0120,APG/0133,Anvi Bhatnagar,APW,Shiti,8966833353,27th April 2013,mandira4bhatnagar@gmail.com,Jaipur,-,Student,,,22.02.2025,EKASA Flower,"DMIT,DASS-21,Eating Habits Analysis,Astro Numero",Eagle,done
+,APG/0121,APG/0134,Arnit Jajoo,APW,Shiti,9799440829,4th May 2020,aanchalm869@gmail.com,Jaipur,,Kid,,,22.02.2025,EKASA Seed ,DMIT,Dove,done
+,APG/0122,APG/0135,Prateek Jajoo,APW,Shiti,9560631365,4th July 1989,jajooprateek7@gmail.com,Jaipur,,Sr Data Analyst,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Dove,done
+,APG/0123,APG/0136,Aaushi Maheshwari,APW,Shiti,9928829769,13th Oct 1992,Aaushi.maheshwari13@gmail.com,Jaipur,1000,Business,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Eagle,done,,,,,,yes,not picking
+,APG/0124,APG/0137,Yashika Ranjan,APW,Shiti,9672446318,18th July 1997,yashikarnjn@gmail.com,Jaipur,,Content Marketer,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling Physio- Dr. Rashmi",Eagle,done,,,,,,yes
+,APG/0125,APG/0138,Anchal Maheshwari,APW,Shiti,9799440829,9th Nov 1992,aanchalm869@gmail.com,Jaipur,,Business,,,22.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Peacock,done
+,APG/0126,APG/0139,Arjun Hukku,APW,Ajeet Ji,8209159076,,Arjun.hukku87@gmail.com,Jaipur,,BDM,,,25.02.2025,,Tarot,,done
+,APG/0127,APG/0140,Neha Sharma,APW,Mr. Arjun(Friend),7976039871,12th Oct 1993,nehas1397@gmail.com,Jaipur,500,Teacher,,,26.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness( Ravi),Astro-Numero,Palmistry, Brain Tap, Aura Analysis, Tarot,Counselling",Owl,done
+,APG/0128,APG/0141,Trilok Udaiwal,APW,Monica ji,9887281611,11th Oct 1985,tinx.udai@gmail.com,Jaipur,-,Business,,,26.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Aura Analysis,Aura,Brain Tap",Dove,done,,,,,,yes
+,APG/0129,APG/0142,Aridaman bhatnagar,APW,Shiti,7000829007,25th Nov 1999,aridamanbhtngr@gmail.com,Jaipur,-,Business Head,,,28.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Eagle,done,,,,,,yes
+,APG/0130,APG/0143,Charushila Bhatnagar,APW,Shiti,9314112800,19th Jan 1970,,Jaipur,1000,Business,,,28.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Eagle,done,,,,,,yes,her mother-in-law expired so she's busy there
+,APG/0131,APG/0144,Aakash Jain,APW,Rakesh Jain,8112213192,9th Feb 1989,Aakashkasliwal@gmail.com,Jaipur,-,Job,,,28.02.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis,Physio Wellness,Astro-Numero,Palmistry,Tarot,Aura,Counselling",Eagle,done,,,,,,yes,not picking
+,APG/0132,APG/0145,Pradeep Goyal,APW,Amit Sir,9414004611,17th July 1966,,Jaipur,15000,Business,,,10.03.2025,EKASA Flower,"DMIT,HRV,DASS-21",Owl,done,,,,,,yes,not doing activities will do from now
+,APG/0133,APG/0146,Khushi,APW,team,,,,Jaipur,-,Job,,,11.03.2025,,Physiotherapy-Dr Rashmi,,done
+,APG/0134,APG/0147,Ajay Choudhary,APW,team,9983468888,22nd Dec 1967,ajaaychoudharry@gmail.com,Jaipur,-,Sales & Marketing,,,24.03.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis",Peacock,done,,,,,,yes
+,APG/0135,APG/0148,Nandini,APW,team,8209470259,1st July 2000,Nandinikakrate@gmail.com,Jaipur,-,Sales & Marketing,,,24.03.2025,EKASA Flower,"DMIT,HRV,DASS-21,Eating Habits Analysis",Eagle,done,,,,,,yes
+,APG/0136,APG/0149,Satvik Gupta,APW,Shimla Bhardwaj,6376983364,21st Mar 2009,ree1980gupta@gmail.com,Jaipur,2100,Student,,,25.03.2025,EKASA Seed,DMIT,Eagle,done,,,,,,yes,not picking
+,APG/0137,APG/0150,Ekta Bourdelique,APW,Amit Sir,8238969058,16th April 1974,ektabouderlique.official@gmail.com,Jaipur,-,Wellness by Heartfulness Member,,,28.03.2025,EKASA Flower,"DMIT,HRV,DASS-21, Eating Habits Analysis, VPK Dosha Assessment, Physio wellness( Rashmi Ji),Aura Analysis (Healy),Brain Tap, Astro-Numero( Vijay Ji),Palmistry,Inner Child Healing(Preeti Ji)",Dove,done
+,APG/0138,APG/0151,Kamalakannan TV,APW,Amit Sir,9841065923,1st July 1961,kkprabha@gmail.com,Jaipur,-,CEO of Kanha Shantivanam,,,28.03.2025,EKASA Flower,"DMIT,HRV,DASS-21, Eating Habits Analysis, VPK Dosha Assessment, Physio wellness(rashmi Ji),BMI,Aura Analysis( Healy),Brain Tap, Astro-Numero( Vijay Ji),Palmistry,Inner Child Healing(Preeti Ji)",Dove,done,,,,,,yes
+,APG/0139,APG/0152,Piyush Sharma,APW,Neha Ma'am,9509591211,6th Oct 1983,jiyapiyush@gmail.com,Jaipur,-,,,,29.03.2025,EKASA Seed ,DMIT,Dove,done,,,,,,yes,phone is switched off
+,APG/0140,APG/0153,Satya Singh,APW,Neha Ma'am,9509922914,14th Mar 1995,satyahs14@gmail.com,Jaipur,-,,,,29.03.2025,EKASA Seed ,DMIT,Eagle,done,,,,,,yes,Wrong number
+,APG/0141,APG/0154,Ar Shreya Agarwal,APW,Amit Sir,9205249278,14th Oct 1990,Ar Shreya Agarwal,Jaipur,-,Architect,,,31.03.2025,EKASA Flower,"DMIT,HRV",Dove,done,,,,,,yes,"not doing regularly, will do from now"
+,APG/0142,APG/0155,Vijay Kumar,APW,Anil Sir,8369656162,,vjbhalke@gmail.com,Jaipur,-,Business,,,3.04.2025,EKASA Flower,"DMIT, HRV, Eating Habits Analysis, VPK Dosha, Physio Wellness",,done,,,,,,yes
+,APG/0143,APG/0156,Rajendra Pawar,APW,Anil Sir,8483806755,,urjastroat@gmail.com,Jaipur,-,Ayurveda Doctor,,,3.04.2025,EKASA Flower,"DMIT, HRV, Eating Habits Analysis, VPK Dosha, Physio Wellness",,done
+,APG/0144,APG/0157,Prithvi Singh Mehra,APW,Social Media,9829264225,1st Jan 1980,prithvisinghmehra@gmail.com,Jaipur,8000,Govt Teacher,,,6.04.2025,EKASA Flower,"DMIT,HRV+ Coherence, Astro-Numero, Physio Wellness, Inner Child Healing.",Eagle,done
+,APG/0145,APG/0158,Aaditya Mehra,APW,Social Media,9887339937,4th Nov 1983,mehraaditya@gmil.com,Jaipur,8000,Govt Service,,,6.04.2025,EKASA Flower,"DMIT,HRV+ Coherence, Astro-Numero, Physio Wellness, Inner Child Healing.",Dove,done,,,,,,yes,not picking
+,APG/0146,APG/0159,Hashwin Mehra,APW,Social Media,9829264225,6th Aug 2015,prithvisinghmehra@gmail.com,Jaipur,8000,Student,,,6.04.2025,EKASA Flower,"DMIT, IQ Test, Astro-Numero, Physio Wellness.",Dove,done
+,APG/0147,APG/0160,Harmayni Mehra,APW,Social Media,9887339937,3rd July 2019,mehraaditya@gmil.com,Jaipur,8000,Kid,,,6.04.2025,EKASA Flower,"DMIT, Astro-Numero, Physio Wellness.",Dove,done
+,APG/0148,APG/0161,Pratima Nathani,APW,Influencer,9828182813,10th June 1960,,Jaipur,,MSME guest,,22/12/2024,11.04.2025,,Physiotherapy-Dr Naresh,Dove,done
+,APG/0149,APG/0162,Rudra Uttam Chandani,APW,Rakshita Ji,9413849675,7 May 2009,joy.ronny@gmail.com,Jaipur,-,Student,,,15.04.2025,EKASA Flower,"EKASA Seed- DMIT, Eating Habits, IQ Assessment",owl,done,,,,,,yes,not picking
+,APG/0150,APG/0163,Rakesh Pooran,APW,Walk In,,,,Jaipur,,,,,17.04.2025,,Physio- Dr. Rashmi,,done
+,APG/0151,APG/0164,Suresh Singh Rawat,APW,Amit Sir,,27 Dec 1980,,Jaipur,-,Water Resource Minister,,,28.04.2025,EKASA Flower,"DMIT.,HRV,Physio Wellness-Dr Ravi, Astro-Vijay Goel ji, Inner Child healing, Tarot, DASS-21, Sleep Analysis",Dove,done
+,APG/0152,APG/0165,Shweta Sharma,APW,,,,,Jaipur,,,,,13.05.2025,,Physio Session by Dr Naresh,,done
+,APG/0153,APG/0166,Pratima Vijayvargya,APW,Vijay Goel Ji,,,,Jaipur,-,,,,24.05.2025,,Astrology-Vijay Goel Ji,,done
+,APG/0154,APG/0167,Rekha Rawat Ji,APW,Suresh Ji,8769426482,27 Mar1984,rekhakhushi53@rediffmail.com,Jaipur,-,,,,22.05.2025,EKASA Blossom,"DMIT.,HRV,Physio Wellness-Dr Ravi, Astro-Vijay Goel ji, Tarot, DASS-21, Sleep Analysis, Eating Habits & VPK Dosha",Dove,done,,,,,,yes,will do 
+,APG/0155,APG/0168,Aryamann Rawat,APW,Suresh Ji,6376248695,29 Dec 2009,aryamannrawat@gmail.com,Jaipur,-,,,,22.05.2025,EKASA Blossom,"DMIT.,HRV,Physio Wellness-Dr Ravi, Astro-Vijay Goel ji, Healing, Tarot, DASS-21, Sleep Analysis, Eating Habits & VPK Dosha",Dove,done,,,,,,yes
+,APG/0156,APG/0169,Aarush rawat,APW,Suresh Ji,8769426482,9 Nov 2011,rawataarush88@gmail.com,Jaipur,-,,,,22.05.2025,EKASA Blossom,"DMIT.,HRV,Physio Wellness-Dr Ravi, Astro-Vijay Goel ji, Healing, Tarot, DASS-21, Sleep Analysis, Eating Habits & VPK Dosha",Dove,done
+,APG/0157,APG/0170,Lakshya Madhukar,APW,Amit sir,9309394085,10 Mar 2011,Kapil.shishodia1121@gmail.com,Jaipur,-,Student,,,26.05.2025,EKASA Flower,"DMIT.,HRV, Astro-Numero, DASS-21, Sleep Analysis, Eating Habits & VPK Dosha",Eagle,done
+,APG/0158,APG/0171,Ramchandra Gurjar,APW,Client-Ramniwas Ji,7878013559,24 Feb 2005,ramgurjar24feb@gmail.com,Jaipur,15000,Student,,,28.06.25,EKASA Blossom,"DMIT,HRV,Astro-Numero- Vijay Ji,Palmistry, DASS-21, Eating habits,Sleeping Habits,VPK,Physio -Dr Ravi",Dove,not done but report is completed,,,,,,yes,not picking
+,APG/0159,APG/0172,Nandita Mathur,APW,Poonam Ma'am,9619922969,1 Jan 1977,,Jaipur,-,Consultant,,,12.07.25,EKASA Blossom,"DMIT,HRV,Astro-Numero,Palmistry, DASS-21, Eating habits,Sleeping Habits,VPK,Physio -Dr Rashmi",dove,not done but report is completed,,,,,,yes,not picking
+,APG/0160,APG/0173,Veena Ji,APW,Poonam Ma'am,9785946871,,,Jaipur,,,,,10.07.25,,Physiotherapy-Dr Rashmi,,done
+,APG/0161,APG/0174,Ananya Methi,APW,Neha Ma'am,8302189332,,,Jaipur,15000,Student,,,14.07.25,EKASA Blossom,"DMIT,HRV,Astro-Vijay Ji, Numerology,Palmistry, DASS-21, Eating habits,Sleeping Habits,VPK,Physio -Dr Rashmi, Tarot- Archana Ji",,done with 3 councelling ,,,,,,yes,wrong number
+,APG/0162,APG/0175,Dinesh Chand Gupta,APW,Satveer Bhaiya,,,,Jaipur,-,Shopkeeper,,,2.8.25,,Physiotherapy-Dr. Rashmi,,done 
+,APG/0163,APG/0176,Lalit Bharti,APW,Walk In,,,,Jaipur,-,Client,,,5.8.25,,Physiotherapy-Dr. Rashmi,,done 
+,APG/0164,APG/0177,Mr. Kapil Anand,APW,Mukesh Patel ji,9414267235,22 Sep 1979,,Jaipur,3500,,,,02.09.25,EKASA Elite ,"DMIT,HRV,Voice,Handwriting,Eating Habits, Sleep Habits,VPK,Astro-Numero",dove,done ,,,,,,yes,busy
+,APG/0165,APG/0178,Mr. Chirag Bhasin,APW,Amit Sir,9829714477,27-Dec- 1982,chirag@timberstone.in,Jaipur,3500,Business,,,23.09.25,EKASA Elite ,EKASA Elite,,done
+,APG/0166,APG/0179,Saumya Singh,APW,Poonam Ma'am,9057543144,19-Dec-2007,saumyasinghjpr2007@gmail.com,Jaipur,3500,Student,,,13.10.25,EKASA Elite ,EKASA Elite,,done,,,,,,yes,"Continuously doing activities, and will send photos and videos for the same"
+,APG/0167,APG/0180,Harshvardhan Singh,APW,Poonam Ma'am,9057543144,10-April- 2009,ranjanasingh00674@gmail.com,Jaipur,3500,Student,,,13.10.25,EKASA Elite ,EKASA Elite,,done,,,,,,yes,"Continuously doing activities, and will send photos and videos for the same"
+,APG/0168,APG/0181,Kritika Gupta,APW,Poonam Ma'am,8299640561,29-July-1991,kritikakrishna91@gmail.com,Jaipur,-,Heartfulness Trainer,,,17.10.25,EKASA Elite ,EKASA Elite,,done
+,APG/0169,APG/0182,Bhim Singh,APW,Amit Sir,9784880444,24th april 1981,bhimsingh9607@gmail.com,Jaipur,-,Business Man,,,17.10.25,EKASA Elite ,EKASA Elite,,done
+,APG/0170,APG/0183,Chetna Kandoi,APW,Amit Sir,8947940506,18.april-1996,Chetanaagarwal7@gmail.com,Jaipur,,Business Woman,,,17.10.25,EKASA Elite ,EKASA Elite,,not done but report is completed
+,APG/0171,APG/0184,Shivam kandoi,APW,Amit Sir,9953066651,19-April-1994,kandoishivam@gmail.com,Jaipur,-,Business Man,,,17.10.25,EKASA Elite ,EKASA Elite,,not done but report is completed
+,APG/0172,APG/0185,Vijay Sihag,APW,Bhim Singh,9983499934,,Vijaysihag2009@gmail.com,Jaipur,-,Business Man,,,03.11.25,EKASA Elite ,EKASA Elite,,done
+,APG/0173,APG/0186,Diksha Gupta,APW,Amit Sir,7427822636,17-Jun-1995,flyingminds4u@gmail.com,Jaipur,-,Entrepreneur,,,04.11.25,EKASA Elite ,EKASA Elite,,done
+,APG/0174,APG/0187,Advik Nigam,APW,Anil sinha,7017857150,22nd June 2005,,prayagraj,-,Student,anil sinha,,,Ekasa seed,Ekasa seed,Eagle
+,APG/0175,,Anvay Nigam,APW,Anil sinha,5105656495,28th Oct 2010,,,-,,,,,,Ekasa seed,Peacock
+,APG/0176,,Manju Nigam,APW,Anil sinha,9335577504,2nd Sep 1952,,,-,,,,,,Ekasa seed,Owl
+,APG/0177,,Vijay Laxmi Sinha,APW,Anil sinha,7417131996,27th Jan 1963,,,-,,,,,,Ekasa seed,Dove
+,APG/0178,,Anil sinha,APW,Anil sinha,,1st Aug 1957,,,-,,,,,,Ekasa seed,Eagle
+,APG/0179,,Gaurav Sharma,,Amit Sir,9829220446,15 Aug,,,-,,,,,,Ekasa Flower,Dove
+,APG/0180,,Meenakshi Sharma,,Amit Sir,9929085446,27th April 1997,,,-,,,,,,Ekasa Flower,Owl
+,APG/0181,, Priyanshi Sharma,,Amit Sir,9256420446,14th July 2005,,,-,,,,,,Ekasa Flower,Dove,,,,,,,yes
+,APG/0182,,Pragya Upadhyay,,Amit Sir,9649721407,8th March 1997,,,-,,,,,,Holistic Wellness report,Dove
+,APG/0183,,Anjali Singh,,Amit Sir,9928200054,21st Sep 1981,,,4500,,,,,,Holistic Wellness report,Eagle
+,APG/0184,,Vishnu Bareth,,Amit Sir,9887050088,21st May 1975,,,--,,,,,,Holistic Wellness report,Owl
+,APG/0185,,Vishnu Kant,,Amit Sir,9660090999,20th Aug 1977,,,--,,,,,,Holistic Wellness report,Owl
+,APG/0186,,Lata Patel,,Amit Sir,9660925343,21st Nov 1980,,,--,,,,,,Holistic Wellness report,Dove
+,APG/0187,,Yogendra Singh,,Amit Sir,9930576444,11th Aug 1981,,,--,,,,,,Ekasa seed,Peacock
+,APG/0188,,Chaaru Arya,,,7976407585,10th July 1989,,,4500,,,,,,Ekasa seed,Eagle
+,APG/0189,,Ajit Krishnan,,,,23rd Jan 1981,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0190,,Rohit Nagia,,,9312071639,13th Sep 1973,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0191,,Ritu Jangid,,,7425067907,8th Jan 1999,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0192,,Alpana Saxena,,,8271950064,,,,-,,,,,,Holistic Wellness report,Dove
+,APG/0193,,Meghanshi Shukla,,,8386076235,2nd Jan 1994,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0194,,Ram Ishwar Sah,,,8271950064,,,,-,,,,,,Holistic Wellness report,Dove
+,APG/0195,,Anchal Maheshwari,,,9799440829,9th Nov 1992,,,-,,,,,,Holistic Wellness report,Peacock
+,APG/0196,,Neha Sharma 2,,,7976039871,12th Oct 1993,,,-,,,,,,Holistic Wellness report,Owl
+,APG/0197,,Shilpa Bansal,,,6378356665,9 July 2002,,,-,,,,,,Holistic Wellness report,Dove
+,APG/0198,,Sanjay Yadav,,,7292803424,16-May-1973,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0199,,Lakshmi,,,7597973626,30 Sep 2002,,,-,,,,,,Holistic Wellness report,Eagle
+,APG/0200,,Mehul Gupta,,,8949467164,7 May 2001,,,-,,,,,,Holistic Wellness report,Dove
+,APG/0201,,Naveen Saxena,,,9166860089,12 May 1982,,,-,,,,,,Holistic Wellness report,Owl
+,APG/0202,,Ruhaan Sinha Pareek,,,,5 Dec 2016,,,-,,,,,,Holistic Wellness report,Owl
+,APG/0203,,kenisha verma,,,,11 Jul 2012,,,-,,,,,,Holistic Wellness report,eagle
+,APG/0204,APG/0238,Ankit Vijayvargiya,APW,  ,9462201992,,ruja.1920@gmail.com,Jaipur,-,Teacher,,25th Feb 2025,25th Feb 2026,Palmistry Workshop,Palmistry Workshop,,done
+,APG/0205,APG/0239,Priya vijay,APW,Social Media,9462201992,,ruja.1920@gmail.com,Jaipur,-,House wife,,25th Feb 2025,25th Feb 2026,Palmistry Workshop,Palmistry Workshop,,done
+,APG/0206,APG/0240,Arti,APW,Social Media,7017709938,,artichahar378@gmail.com,Jaipur,-,Job,,25th Feb 2025,25th Feb 2026,Palmistry Workshop,Palmistry Workshop,,done
+,APG/0207,APG/0241,Amit Khandelwal,APW,Social Media,9571035730,,amit.domain113@gmail.com,Jaipur,-,SBI home loan,,26th Feb 2025,26th Feb 2026,Palmistry Workshop,Palmistry Workshop,,done
+,APG/0208,APG/0242,Anjana Saxena,APW,Nagendra Saxena,8769170695,,pro.prakhar123098@gmail.com,Jaipur,-,House wife,,26th Feb 2025,26th Feb 2026,Palmistry Workshop,Palmistry Workshop,,done
+,APG/0209,APG/0243,Manish Mittal,APW,Social media,9414063872,,manishmittal3012@gmail.com,Jaipur,-,Business,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0210,APG/0244,Utkarsh sharma,APW,Social media,9829135333,,utkarsh030693@gmail.com,Jaipur,-,Business,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0211,APG/0245,Mahesh Kumar Soni,APW,Social media,9560400935,,mk1mahesh@gmail.com,Jaipur,,Private Sector - Service,Maharaja College,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0212,APG/0246,Anil Chandwar,APW,Social media,9829034753,,anilchandwar@gmail.com,Jaipur,,Jewellery,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0213,APG/0247,Naval,APW,Social media,9828222333,,naval99@gmail.com,Jaipur,-,Self employed,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0214,APG/0248,Abhishek Kumar Goyal,APW,My Senior,9461456284,,abhishekgoyal591@gmail.com,Jaipur,-,Working in Health department,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0215,APG/0249,Anil Mathur,APW,Social media,9057375111,,anilgkt365@gmail.com,Jaipur,,Retired,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0216,APG/0250,Amit shrivastav,APW,Social media,6375902060,,amitshrivastava303@gmail.com,Jaipur,-,Self occupied,,6th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0217,APG/0251,Purshottam sharma,APW,Social media,9588276187,,spurshottam49@gmail.com,Jaipur,-,Retire,,7th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0218,APG/0252,Mahendra Kumar Dadhich,APW,"Social media (Whatsapp, Instagram, etc)",9462392863,,mahendra.dadhich14@gmail.com,Jaipur,-,Advocate and Tax consultant,,8th Feb 2025,8th Feb 2025,Numerology Workshop,Numerology Workshop,,done
+,APG/0219,APG/0253,Anshuman Upadhyay,APCL,Amit Khandelwal,9897771447,,mail.anshuman3@gmail.com,Agra,-,,,,,EKASA Seed ,EKASA Seed ,,done,,,,,,yes
+,APG/0220,APG/0254,Dimple Shahani,APW,Social Media,9829731110,,dimpleshahani1728@gmail.com,Jaipur,-,Entrepreneur,,16th Feb,,,Sound Healing Workshop,,done
+,APG/0221,APG/0255,Gaurav Swami,APW,pragya,8559899921,12th Sep 1991,,Jaipur,-,,,30th July 2025,30th July 2026,EKASA Flower ,DMIT,Owl,done,,,,,,yes,"haven't even checked their whatsapp, will check and then will follow"
+,APG/0222,APG/0268,Ritu Rawat,APW,Rawat ji,8003006110,10 Sep 1975,ritutanisha10@gmail.com,Jaipur,-,,,,,EKASA Flower ,EKASA Seed ,dove,done,,,,,,yes,not picking
+,APG/0223,APG/0269,Jyoti,APW,Rawat Ji,7073828294,18 May 1987,jyotirawatrd@gmail.com,Jaipur,-,,,,,EKASA Flower ,EKASA Seed ,Owl,done,,,,,,yes,"has no time, but still will try to do"
+,APG/0224,APG/0270,Ghanshyam Ji,APW,Amit Sir ,9829173842,16 Jan 1971,,Jaipur,4000/,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes,"has been doing some of the activities, will tell when can we have 3rd counselling"
+,APG/0225,APG/0271,Tanvi Khandelwal,APW,Amit Sir ,7357340171,5 Oct 2005,,Jaipur,,,,,,EKASA Seed ,EKASA Seed ,,done,,,,,,yes,"did some of them, but because of a busy schedule shes not able to do it regularly"
+,APG/0226,APG/0272,Palak Khandelwal,APW,Amit Sir ,8385027571,13 Dec 1998,,Jaipur,,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0227,APG/0273,Poonam Jain ji client,APW,Amit Sir ,9829170353,23 Feb 1959,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,owl
+,APG/0228,APG/0274,Deepak Sharma,APW,Amit Sir ,8290178489,,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0229,APG/0275,Neelam Mittal,APW,Amit Sir ,9351470000,7 Jul 1980,,Jaipur,8000/,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes,has no time for activites but will contact after 16 may 2026
+,APG/0230,APG/0276,Shreya Mahamiya,APW,Deepak ,9460024425,19/05/2009,,Jaipur,"7,200/-",,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0231,APG/0277,Pradeep chaudhary,APW,Amit sir ,9166611114,8 Jun 1984,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0232,APG/0278,Akshita Sharma,APW,team,7976479433,30 Jul 2004,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Eagle,done,,,,,,yes
+,APG/0233,APG/0279,Keshav Raj,APW,Team,9314536760,25 Jan 2005,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Eagle,done,,,,,,yes,not picking
+,APG/0234,APG/0280,Dr. P.K Upadahyay,APW,Anshuman,8433118843,31 Dec 1969,,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0235,APG/0281,Neha Baghel,APW,team,8619873114,3 Mar 2005,bagelnehaa03@gmail.com,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes,will do activites from now
+,APG/0236,APG/0282,Swati Sharma,APW,team,9352644736,24 Jul 2005,sharmaswatibhanu@gmail.com,Jaipur,-,Team,,,,EKASA Seed ,EKASA Seed ,owl,done,,,,,,yes
+,APG/0237,APG/0283,Srajan Mishra,APW,team,8696462622,28 Oct 1995,-,Jaipur,-,Team,,,,EKASA Seed ,EKASA Seed ,owl,done,,,,,,yes
+,APG/0238,APG/0284,Aditya Sharma,APW,team,7300006637,8 Sep 2004,adityasharma63979@gmail.com,Jaipur,-,Team,,,,EKASA Seed ,EKASA Seed ,Dove,not done ,,,,,,yes
+,APG/0239,APG/0285,Divyansh Torani,APW,team,8529729291,1 Jun 2005,toranidivyanshkumar@gmail.com,Jaipur,-,Team,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes
+,APG/0240,APG/0286,Ram singh Meena,APW,team,8302822779,,ramshingji1223@gmail.com,Jaipur,-,Team,,,,EKASA Seed ,EKASA Seed ,Dove,done 
+,APG/0241,APG/0287,Sandep Nayyar,APW,Amit Sir ,9649920307,12 Aug 1964,nayyar.sandeep@gmail.com,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Dove,not done ,,,,,,yes
+,APG/0242,APG/0288,Mohit Sharma,APW,Amit Sir ,7300055466,22 Oct 2003,upadhyaymohit60@gmail.com,Jaipur,8000,,,,,EKASA Seed ,EKASA Seed ,Dove,done,,,,,,yes,will talk later
+,APG/0243,APG/0289,Rohit Rastogi,APW,Anshuamn,9719993334,11 May 1986,ROHITXLER@GMAIL.COM,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,Owl,done,,,,,,yes,will talk at 7 
+,APG/0244,APG/0290,Ram Lal Nayak,APW,,9216811906,23 Apr 2005,ramlalnayak049@gmail.com,Jaipur,-,,,,,EKASA Seed ,EKASA Seed ,eagle,done
+,APG/0245,APG/0291,Sakshi Mahamia,APW,Deepak JI,9460024425,,soniamahamiasss@gmail.com,Jaipur,"7,200/-",,,,,EKASA Seed ,EKASA Seed ,,done
+,APG/0246,APG/0292,Puneet Khandelwal,APW,Amit Sir ,9573202848,24-11-1989,,Jaipur,,,,,,EKASA Seed ,EKASA Seed ,,done ,,,,,,yes,not picking
+,APG/0247,APG/0293,Kunal Sharma,APW,Amit Sir ,7791023105,,sharmakunal983@gmail.com,Jaipur,5000/,,,,02-Feb-26,EKASA Seed ,EKASA,,done,,,,,,yes,"Doing activities, and want to have the next counselling session probably next month and also wanna know more about astrological aspects"
+,APG/0248,APG/0294,Hemant Sharma,APW,team,89499 03914,,,Jaipur,-,,,,05-02-2026,EKASA Seed ,EKASA Seed ,,done 
+,APG/0249,APG/0295,Rekha Rajoria,APW,Anshuman,7340198448,,rekharajoria98@gmail.com,Jaipur,-,,,,06-Feb-26,EKASA Seed ,EKASA Seed ,,not done ,,,,,,yes
+,APG/0250,APG/0296,Vartika Maheshwari,APW,team,9309347061,,vartika.libra20@gmail.com,Jaipur,-,,,,11-Feb-26,EKASA Seed ,EKASA Seed ,,done,,,,,,yes
+,APG/0251,APG/0297,Yogendra Singh,APW,team,7409917300,,yogndrakuntal988@gmail.com,Jaipur,-,,,,09-Mar-26,EKASA Seed ,EKASA Seed,,done ,,,,,,yes
+,APG/0252,APG/0298,Dinesh Kukreja,APW,Amit Sir ,9073152825,,dineshkkukreja@gmail.com,Jaipur,-,,,,17-Mar-26,EKASA Seed ,EKASA Seed,dove,not done ,,,,,,yes
+,APG/0253,APG/0299,Yatharth Goyal,APW,Amit Sir ,8955469100,,yashugoyal501@gmail.com,Jaipur,-,,,,"26 March,26",EKASA Seed ,EKASA Seed,,done,,done,,done,,yes,"Continuously doing activities, and will send photos and videos for the same"
+,APG/0254,APG/0300,Gunjan Choudhary,APW,Shimla Bhardwaj,9021281682,18-02-2014,hrkharra@gmail.com,Jaipur,"8,000/-",client,,,,EKASA Seed ,EKASA Seed,eagle and dove,done,,done,,done,,yes,"Continuously doing activities, and also sending photos and videos"
+,APG/0255,APG/0301,Prakash Mishra,APW,Amit Sir ,9351006505,22-11-2007,prakashmishra675@gmail.com,Kota,12000/-,client,,,"4, May, 2026",EKASA Flower ,Ekasa Flower,,done,,done,,Pending,,yes,"Continuously doing activities, and will send photos and videos for the same"
+,APG/0256,APG/0302,Bhavya Vaswani,APW,Poonam Maam Staus ,7357625015,3-11-2008,,Beawar ,8000/-,client,,,25 April 2026,EKASA Seed ,EKASA Seed ,dove&peacock,done,,done,,done,,yes,"Doing all activities given by team ekasa, dealing with stress and anxiiety"
+,APG/0257,APG/0303,Mohit Singh,APW,Amit Sir ,9116900417,24-11-2006,,Jaipur,8000/-,client,,,22 May 2026,EKASA Seed ,EKASA Seed ,,done,,done,,Pending,,Yes,Doing great and done activites and more focused on buisiness
+,APG/0258,APG/0304,Vatsal Goyal,APW,Yatarth mom,9664464345,08-08-2010,,Jaipur,14000,client,,,17-07-20226,EKASA Flower ,EKASA Flower ,peacock,done ,7 days follow up ,Done,,,,,"Postive changes are noted in vatsal and family, vatsal mother want's to have more session's for vatsal but his father had noted many  positive changes"
+,APG/0259,APG/0305,Mohul Agrawal,APW,Vatsal G mom,9983977773,21-08-2009,,Jaipur,14000,client,,,30-07-2026,EKASA Flower ,EKASA Flower ,peacock,done,7 days follow up ,,,,,,"Doing activites as Mohul and his mother too, and activtly participating in given activity"
+,APG/0260,APG/0306,Vivaan Kataria,APW,Ashok Goyal,9694949200,11-12-2011,,Jaipur,"7500/- Paid, 7500/-  Due",client,,,08-08-2026,EKASA Flower ,EKASA FLOWER,Dove,done,7 days follow up ,,,,,,"Performing very well and doing all ekasa activity, Vivaan and family as well"
+,APG/0261,APG/0307
+,,APG/0308
+,,APG/0309
+,,APG/0310
+,,APG/0311
+,,APG/0312
+,,APG/0313
+,,APG/0314
+,,APG/0315
+,,APG/0316
+,,APG/0317
+,,APG/0318
+,,APG/0319
+,,APG/0320
+,,APG/0321
+,,APG/0322
+,,APG/0323
+,,APG/0324
+,,APG/0325
+,,APG/0326
+,,APG/0327
+,,APG/0328
+,,APG/0329
+,,APG/0330
+,,APG/0331
+,,APG/0332
+,,APG/0333
+,,APG/0334
+,,APG/0335
+,,APG/0336
+,,APG/0337
+,,APG/0338
+,,APG/0339
+,,APG/0340
+,,APG/0341
+,,APG/0342
+,,APG/0343
+,,APG/0344
+,,APG/0345
+,,APG/0346
+,,APG/0347
+,,APG/0348
+,,APG/0349
+,,APG/0350
+,,APG/0351
+,,APG/0352
+,,APG/0353
+,,APG/0354
+,,APG/0355
+,,APG/0356
+,,APG/0357
+,,APG/0358
+,,APG/0359
+,,APG/0360
+,,APG/0361
+,,APG/0362
+,,APG/0363
+,,APG/0364
+,,APG/0365
+,,APG/0366
+,,APG/0367
+,,APG/0368
+,,APG/0369
+,,APG/0370
+,,APG/0371
+,,APG/0372
+,,APG/0373
+,,APG/0374
+,,APG/0375
+,,APG/0376
+,,APG/0377
+,,APG/0378
+,,APG/0379
+,,APG/0380
+,,APG/0381
+,,APG/0382
+,,APG/0383
+,,APG/0384
+,,APG/0385
+,,APG/0386
+,,APG/0387
+,,APG/0388
+,,APG/0389
+,,APG/0390
+,,APG/0391
+,,APG/0392
+,,APG/0393
+,,APG/0394
+,,APG/0395
+,,APG/0396
+,,APG/0397
+,,APG/0398
+,,APG/0399
+,,APG/0400
+,,APG/0401
+,,APG/0402
+,,APG/0403
+,,APG/0404
+,,APG/0405
+,,APG/0406
+,,APG/0407
+,,APG/0408
+,,APG/0409
+,,APG/0410
+,,APG/0411
+,,APG/0412
+,,APG/0413
+,,APG/0414
+,,APG/0415
+,,APG/0416
+,,APG/0417
+,,APG/0418
+,,APG/0419
+,,APG/0420
+,,APG/0421
+,,APG/0422
+,,APG/0423
+,,APG/0424
+,,APG/0425
+,,APG/0426
+,,APG/0427
+,,APG/0428
+,,APG/0429
+,,APG/0430
+,,APG/0431
+,,APG/0432
+,,APG/0433
+,,APG/0434
+,,APG/0435
+,,APG/0436
+,,APG/0437
+,,APG/0438
+,,APG/0439
+,,APG/0440
+,,APG/0441
+,,APG/0442
+,,APG/0443
+,,APG/0444
+,,APG/0445
+,,APG/0446
+,,APG/0447
+,,APG/0448
+,,APG/0449
+,,APG/0450
+,,APG/0451
+,,APG/0452
+,,APG/0453
+,,APG/0454
+,,APG/0455
+,,APG/0456
+,,APG/0457
+,,APG/0458
+,,APG/0459
+,,APG/0460
+,,APG/0461
+,,APG/0462
+,,APG/0463
+,,APG/0464
+,,APG/0465
+,,APG/0466
+,,APG/0467
+,,APG/0468
+,,APG/0469
+,,APG/0470
+,,APG/0471
+,,APG/0472
+,,APG/0473
+,,APG/0474
+,,APG/0475
+,,APG/0476
+,,APG/0477
+,,APG/0478
+,,APG/0479
+,,APG/0480
+,,APG/0481
+,,APG/0482
+,,APG/0483
+,,APG/0484
+,,APG/0485
+,,APG/0486
+,,APG/0487
+,,APG/0488
+,,APG/0489
+,,APG/0490
+,,APG/0491
+,,APG/0492
+,,APG/0493
+,,APG/0494
+,,APG/0495
+,,APG/0496
+,,APG/0497
+,,APG/0498
+,,APG/0499
+,,APG/0500
+,,APG/0501
+,,APG/0502
+,,APG/0503
+,,APG/0504
+,,APG/0505
+,,APG/0506
+,,APG/0507
+,,APG/0508
+,,APG/0509
+,,APG/0510
+,,APG/0511
+,,APG/0512
+,,APG/0513
+,,APG/0514
+
+## Sheet name: All EKASA Member from oct'26
+Column 26,Timestamp,Email Address,Full Name  ,Father's Name,Mother's Name  ,Current Address  ,Contact Number ,Email Address  ,Date of Birth  ,Time of Birth  ,Place of Birth  ,  Current Role/Profession  ,"  If Student, Mention Grade/Class  ","If Entrepreneur/Professional, Mention Designation and Work Field  ",Any Medical Issues or Ongoing Health Concerns  ,Please Upload Handwriting Sample  ,Please Upload Left Hand Photographs – Front and Back ,Please Upload Right Hand Photographs – Front and Back ,Please Upload Full-Length Photograph ,Please Upload Portrait Photograph ,Please Upload Voice Recording of AEIOU (Repeat AEIOU 5 Times) ,"Please read the paragraph below and upload the voice recording:
+
+""I choose to live each day with gratitude and courage. Happiness begins within me and flows to others through my words and actions. With a positive mind and a kind heart, I create joy and inspire those around me.""
+Upload Voice Recording of the Paragraph Reading ",  Declaration   ,SERVICES TAKING,CHARGES(OR ANY REFRENCE)
+APG/0307,10/10/26,,UMESH RAO,,,TONK ROAD,9887776099,umeshrao11111@gmail.com,7/7/1992,,,BUSINESS ENT,,SLAES/MARKETING(business),,,,,,,,,,"BRAINTAP, EKASA SEED",REF- AMIT SIR
+APG/0308,10/10/26,,GAJNEDRA JI,,,,,,,,,,,,,,,,,,,,,BRAINTAP,REF- AMIT SIR
+APG/0309,10/10/26,,MUKESH JI (HEARTFULLNESS),,,JAIPUR,,,,,,,,,,,,,,,,,,BRAINTAP,REF- AMIT SIR
+APG/0315,10/10/26,,KOMAL SINGH,,,GWALIOR,9875138434,KOMALMAHOUR2015@GMAIL.COM,10/10/1995,,,REAL ESTATE,,,,,,,,,,,,BRAINTAP,REF- AMIT SIR
+APG/0316,10/13/26,,Aditya,,,bhakorota,8905781661,aadityabhadu@gmail.com,29/09/1994,,,"agriculture bssiness, air nb",,,,,,,,,,,,"BRAINTAP, EKASA SEED",REF- AMIT SIR
+APG/0317,10/13/26,,Mahima Narang,,,Jaipur,8905942030,mahimanarang.m22@gmail.com,22/11/1996,6:33:00 PM,SURAT,interior designer ,,,,,,,,,, ,,EKASA flower + braintap,REF- AMIT SIR
+APG/0310,10/26/2026 12:09:05,estherjmathews1@gmail.com,Esther Sheron,Jacob George Mathews,Daisy Mathews,"39, Doctors colony, DCM, Ajmer road, Jaipur",9887895444,Estherjmathews1@gmail.com,7/29/1988,8:00:00 AM,Kuwait,Entrepreneur,,"Principal, Education Industry ",No,https://drive.google.com/open?id=1HD3Mk37Qi0C2kLUKMdveKKsqErwiKXo6,"https://drive.google.com/open?id=1LU7XJ4947jff2FoCzPKEvi8PnTLrFWp6, https://drive.google.com/open?id=1QkfOg8TLxfi8LK79Vx75VnPYUIEUqXh8","https://drive.google.com/open?id=12sqX-bbLpT0nIdO12pmOSX77tbtYWLEg, https://drive.google.com/open?id=1L3vy8POc3iKS0jI2ipW-wOlt05LQszMw",https://drive.google.com/open?id=1KKut9krtj6WyNAw3wVeQ9_yQVeIns1tn,https://drive.google.com/open?id=1VtUzR3AkyZ0Toe1ZCjs2bLw_Gni8Bov8,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,"EKASA FLOWER, braintap",Amit Sir
+APG/0311,10/27/2026 17:54:31,riddhisheth18@gmail.com,Riddhi Sheth ,Jatin,Premal,502 5th floor Shubham Avalon Ghatkopar East Mumbai 400075,9870170616,riddhisheth18@gmail.com,8/18/1988,8:54:00 AM,Mumbai,Professional,,General Manager Sales,"God's Grace, No",https://drive.google.com/open?id=105x29JQGxlGwxvlKqBoAontnuZkldcOM,"https://drive.google.com/open?id=1_A-S6enkDyrj87mCeNijIZMAJRtdo2fK, https://drive.google.com/open?id=1-BA0tSvdgl83BJvUGZgtsx9G0BR4kVJ4","https://drive.google.com/open?id=1IZSfVOntYcWMfk6kRoMJqMhaDZ9tXlLk, https://drive.google.com/open?id=1XECv9bVB8oc-VF-dGrMiCl_7Wd0mA1L9",https://drive.google.com/open?id=1iXQ9X5D2frq_YoCqV0JVaNl33WNAG-9X,https://drive.google.com/open?id=1CZNRQ_hmdki3dj2WY_XwC4YJKqziyvgn,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,"EKASA FLOWER, ",Amit sir
+APG/0312,10/29/2026 12:21:13,akash.prabhatam@gmail.com,Ajit gaur ,Prabhu singh gaur ,Kiran gaur,Jaipur maharani farm ,7000215611,akash.prabhatam@gmail.com,6/29/1990,4:00:00 PM,Jhansi up ,Professional,,Sr. Manager in field sales,No,https://drive.google.com/open?id=1WaetkA1Bs1J1i3Nz9yY3P_NHZ506djqf,https://drive.google.com/open?id=11JwKRR76k1PnUKJDC85eozMZuwHGhi2g,https://drive.google.com/open?id=1-H3OjCX9CC813A1-R0IuhwEqPICl3GXT,https://drive.google.com/open?id=1K5isRTeXvz5wQ2X3mD_LjkYbccABrvgT,https://drive.google.com/open?id=14B05FncNKlqlQhzxjamvoAkw9MsDgZgp,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,"EKASA FLOWER, braintap",Refference from Amit sir 
+APG/0313,10/29/2026 12:24:09,rp.batu@gmail.com,Ram Prakash ,Ratan Lal,Geeta,"Jagdamba nagar, ajmer road, jaipur ",9828170888,rp.batu@gmail.com,5/4/1983,11:00:00 AM,Jaipur ,Professional,,Manager ,Elergy from dust,https://drive.google.com/open?id=1L18OQ2WESNxhioJA-5pTRoATk5ITkzWO,"https://drive.google.com/open?id=1Cd1UQBPET9VKwyFBSObEFAtK5pIa8KpQ, https://drive.google.com/open?id=1mEWLJhMMi3sb6-4IwDY3unVzqLywGNGv","https://drive.google.com/open?id=1UXUtxaraEtWnv-z7KPsX3VRwukPMVx2w, https://drive.google.com/open?id=1PI_sU0wZR54R8kYpHmIiklOPiFJC2YVr",https://drive.google.com/open?id=1xCpXNfJW6yw25oZdwuceShRygwUGorRI,https://drive.google.com/open?id=1MqZwNRcZmjf_X_ujODG06_DeL1uPlzeY,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,"EKASA FLOWER, braintap",Amit 
+APG/0314,10/31/2026 10:26:47,sethijeet09@gmail.com,Jeet Sethi,Sanjay sethi,Kamini sethi,"Manas enclave, Bhuwana",9351046635,sethijeet09@gmail.com,9/23/1996,5:11:00 AM,"Bangkok, thailand",Entrepreneur,,"Mining, real estate",Asthma,https://drive.google.com/open?id=15KA3vX-u6l3Jq2xdG-3FQ_P98vqjbhNQ,"https://drive.google.com/open?id=1cSjl89aDZxVCLxazKYBNbFdTa_fxcm3s, https://drive.google.com/open?id=1kk6qtxb9PPgayvifQxi_KajHXqSYhhc6","https://drive.google.com/open?id=1kJJUd_crOGJMA_g5xKRIo7IAi8DFvtk5, https://drive.google.com/open?id=1-X3G4ckc4kiuLNxR82T7TkBEIUuI5QtU",,https://drive.google.com/open?id=1JQzD8HSHqeRXHCn9SKLwz4iYQT1pZshg,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,EKASA FLOWER,Amit khandelwal
+,10/31/2026 16:46:04,gunjan.saraswat19@gmail.com,Gunjan saraswat,Dinesh sharma,Bhagwati saraswat,1/220 sfs Agarwal farm Mansarovar jaipur,7073496849,Gunjan.saraswat19@gmail.com,6/19/1992,7:50:00 PM,Bharatpur rajasthan,Professional,,Business Develipment Manager,,https://drive.google.com/open?id=1L2NUWdFiK-lv8dvshWuth_fQ3EDL7TW1,https://drive.google.com/open?id=1Qk10r35FyD5bmPuvhB_L1H6KAT-2y_cy,https://drive.google.com/open?id=1xmYIjyEQ-MKu4XiJ4-XmMkd29bpgItG7,https://drive.google.com/open?id=16sZlkKkL9qYgtjAJ37L9c7w0VsYSKCia,https://drive.google.com/open?id=1wzSUFGRj0negf8cfM2LaqKCMdB6K5Kg3,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,EKASA FLOWER,NA
+,11/5/2026 15:24:37,archpointwow@gmail.com,Rajendra Singh,Gum Singh,Keli Devi,Farkya Shrinagar Ajmer,9783707104,rajendrasinghm07@gmail.com,7/15/1987,2:00:00 AM,Ajmer,Professional,,,no,https://drive.google.com/open?id=11FaTzM0Jo4X1EeD-_caeN_-j95yhntGY,"https://drive.google.com/open?id=1NcfzEKO82K6FMD8axZ6quTaTuB350O7S, https://drive.google.com/open?id=1QP9H8CXchkSH3Ywa7cw7TgaQIw4zMMbD","https://drive.google.com/open?id=16Ag38zD_aTyX1Fu_dVkO-eagmVe2HDNP, https://drive.google.com/open?id=1qAZRLsKXhjTJaGzFWPcbQOtoqq8SZPjG",https://drive.google.com/open?id=184BAEt6MJ9lCfZMhabSpi7Zzarg1FTxe,https://drive.google.com/open?id=1oPjs1UqiOwy2z6F6X7Z1jSXsW1ZA88e0,https://drive.google.com/open?id=1NVAuH49qj3_ydRyF-CmpOwolUEczIuLR,https://drive.google.com/open?id=13XkLEokKZAa-sIeAKhZZ23OdEAlXutLt,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,EKASA SEED,Refrence by Amit Sir (Suresh Rawat sir PA)
+,11/12/2026 12:51:54,kaustubhb2005@gmail.com,Kaustubh bansal,Abhishek bansal,Rekha bansal,"401, Bony residency, Vishvasaraiya nagar, Jaipur",8005810353,Kaustubhb2005@gmail.com,2/20/2005,2:14:00 AM,Jaipur,Student,College Final year,,,https://drive.google.com/open?id=1i_2IXlljELaDT98kr4vEE7dQ_E0FCLZs,"https://drive.google.com/open?id=1Nwn5DWa95bKJo_uQ0nGjFgK-vM-aLK8a, https://drive.google.com/open?id=1uTpK4kmIKF4A6J198pjqsK1Fj1HjbpJn","https://drive.google.com/open?id=1AutpNulUZTENuh_r_vv5q0wcxQT6fNwo, https://drive.google.com/open?id=1bXPo7IcVLHDco7yDJ1lNxk9NzFtLjEiC",https://drive.google.com/open?id=1t2Jn48baMNfK36E1meWTUunkQLzhtZEN,https://drive.google.com/open?id=1v29h0-euYx8EpCNQ5vxlYMfLFxlLUCYx,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,EKASA FLOWER,Amit sir
+APG/0318,11/17/26,nareshsharma2131928@gmail.com,Vardan Sharma,Naresh sharma ,Nisha sharma ,jaipur,99832 10387,,01/01/2015,,,Student,6th
+,11/20/2026 12:56:05,rawatanil966@gmail.com,Anil Kumar Rawat,Late Sh Jagdish Narayan,Late Smt Chando Devi,105/137 Agrawal Farm Mansarover Jaipur,8696934090,rawatanil966@gmail.com,10/24/1965,3:00:00 AM,Dausa,Franchise samkhya,,,,https://drive.google.com/open?id=1NP46ItR20SZKyRhUQKV0Dgas93rfcN6e,"https://drive.google.com/open?id=1oVVet2T72z2J3Okn9qEaXemIjP31mrsm, https://drive.google.com/open?id=14gcAc7e3zHPEdxbPUG262gZ2EKYUvoqV","https://drive.google.com/open?id=1tn98NFEdUSjrEKChU_V9yeME2I34V9Ua, https://drive.google.com/open?id=1p2TG8RN8PlvD8ePFFzN6xI2YELXXldsY",https://drive.google.com/open?id=1n2dsw8vAUZvWLlJ1NMICWXw6BRJ7h4j2,https://drive.google.com/open?id=1HBJRS9AI1PpHAcgD-lNS2bpSmBnJmAlk,,,I confirm that the information provided by me is true and accurate to the best of my knowledge. I consent to its use for preparing my EKASA Wellness Report and Counselling Guidance. I understand that this is a non-medical wellness guidance report.,EKASA FLOWER,Vartika Maheshwari
+APG/0319
+APG/0320
+APG/0321
+APG/0322
+APG/0323
+APG/0324
+APG/0325
+APG/0326
+APG/0327
+APG/0328
+APG/0329
+APG/0330
+APG/0331
+APG/0332
+APG/0333
+APG/0334
+APG/0335
+APG/0336
+APG/0337
+APG/0338
+APG/0339
+APG/0340
+APG/0341
+APG/0342
+APG/0343
+APG/0344
+APG/0345
+APG/0346
+APG/0347
+APG/0348
+APG/0349
+APG/0350
+APG/0351
+APG/0352
+APG/0353
+APG/0354
+APG/0355
+APG/0356
+APG/0357
+APG/0358
+APG/0359
+APG/0360
+APG/0361
+APG/0362
+APG/0363
+APG/0364
+APG/0365
+APG/0366
+APG/0367
+APG/0368
+APG/0369
+APG/0370
+APG/0371
+APG/0372
+APG/0373
+APG/0374
+APG/0375
+APG/0376
+APG/0377
+APG/0378
+APG/0379
+APG/0380
+APG/0381
+APG/0382
+APG/0383
+APG/0384
+APG/0385
+APG/0386
+APG/0387
+APG/0388
+APG/0389
+APG/0390
+APG/0391
