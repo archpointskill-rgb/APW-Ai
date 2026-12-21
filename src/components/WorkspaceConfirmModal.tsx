@@ -1,8 +1,8 @@
 import React from 'react';
-import { Calendar, Mail, HardDrive, ShieldAlert, X } from 'lucide-react';
+import { Calendar, Mail, HardDrive, ShieldAlert, Video, X } from 'lucide-react';
 
 export interface WorkspaceConfirmAction {
-  service: 'Gmail' | 'Calendar' | 'Drive';
+  service: 'Gmail' | 'Calendar' | 'Drive' | 'Meet';
   title: string;
   description: string;
   details: Array<{ label: string; value: string }>;
@@ -28,7 +28,13 @@ export const WorkspaceConfirmModal: React.FC<WorkspaceConfirmModalProps> = ({
   if (!action) return null;
 
   const Icon =
-    action.service === 'Gmail' ? Mail : action.service === 'Calendar' ? Calendar : HardDrive;
+    action.service === 'Gmail'
+      ? Mail
+      : action.service === 'Calendar'
+      ? Calendar
+      : action.service === 'Meet'
+      ? Video
+      : HardDrive;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">

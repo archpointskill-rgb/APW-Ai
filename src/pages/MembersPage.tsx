@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { ExceptionsReport, Member, SettingsConfig, UserRole } from '../types/ekasa.ts';
 import { computeTatMetrics, formatDateIN, toIsoDate } from '../lib/formatters.ts';
+import { hasCapability } from '../lib/permissions.ts';
 
 interface MembersPageProps {
   members: Member[];
@@ -75,12 +76,14 @@ export const MembersPage: React.FC<MembersPageProps> = ({
   };
 
   const [query, setQuery] = useState(initialSearch);
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'OPEN' | 'CLOSED'>('ALL');
   const [serviceFilter, setServiceFilter] = useState('ALL');
   const [tatFilter, setTatFilter] = useState('ALL');
   const [pageSize, setPageSize] = useState<10 | 20 | 50>(20);
   const [page, setPage] = useState(1);
   const [showColumnMenu, setShowColumnMenu] = useState(false);
   const [showExceptions, setShowExceptions] = useState(false);
+  const isFranchisee = role === 'Franchisee';
   const [visibleCols, setVisibleCols] = useState<Record<ColumnKey, boolean>>({
     memberNo: true,
     name: true,
@@ -90,9 +93,9 @@ export const MembersPage: React.FC<MembersPageProps> = ({
     firstSession: true,
     reportGiven: true,
     tat: true,
-    personality: true,
+    personality: !isFranchisee,
     counselling: true,
-    payment: false,
+    payment: hasCapability(role, 'payment.read'),
   });
 
   const todayIso = toIsoDate(new Date());
@@ -107,10 +110,21 @@ export const MembersPage: React.FC<MembersPageProps> = ({
     return Array.from(set).sort();
   }, [activeMembers]);
 
+  const openCount = useMemo(
+    () => activeMembers.filter((m) => !m.isClosed).length,
+    [activeMembers]
+  );
+  const closedCount = useMemo(
+    () => activeMembers.filter((m) => Boolean(m.isClosed)).length,
+    [activeMembers]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return activeMembers
       .filter((m) => {
+        if (statusFilter === 'OPEN' && m.isClosed) return false;
+        if (statusFilter === 'CLOSED' && !m.isClosed) return false;
         if (serviceFilter !== 'ALL' && (m.serviceTaken || '') !== serviceFilter) return false;
         const tat = computeTatMetrics(m, settings.tatTargetDays, settings.tatPromiseDays, todayIso);
         if (tatFilter !== 'ALL' && tat.bucket !== tatFilter) return false;
@@ -138,13 +152,14 @@ export const MembersPage: React.FC<MembersPageProps> = ({
         if (da !== db) return db.localeCompare(da);
         return b.sno - a.sno;
       });
-  }, [activeMembers, query, serviceFilter, tatFilter, settings, todayIso]);
+  }, [activeMembers, statusFilter, query, serviceFilter, tatFilter, settings, todayIso]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const pageRows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const handleExportCsv = () => {
+    const canExportPayment = hasCapability(role, 'payment.read');
     const headers = [
       'S.No',
       'Member ID',
@@ -157,7 +172,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
       'First Session',
       'Report Given',
       'DISC',
-      'Payment',
+      ...(canExportPayment ? ['Payment'] : []),
     ];
     const escape = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = filtered.map((m) => [
@@ -171,8 +186,8 @@ export const MembersPage: React.FC<MembersPageProps> = ({
       m.serviceTaken || '',
       formatDateIN(m.firstSessionDate),
       formatDateIN(m.reportGivenDate),
-      m.personalityType || '',
-      m.paymentRaw || m.paymentAmount || '',
+      isFranchisee && !m.sharedWithFranchiseAt ? 'Pending HQ' : m.personalityType || '',
+      ...(canExportPayment ? [m.paymentRaw || m.paymentAmount || ''] : []),
     ]);
     const csv = [headers.map(escape).join(','), ...rows.map((r) => r.map(escape).join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -198,14 +213,16 @@ export const MembersPage: React.FC<MembersPageProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowExceptions(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#B7791F]/50 bg-[#F6ECC9]/60 px-3 py-2 text-[12.5px] font-medium text-[#4F1519] hover:bg-[#F6ECC9]"
-          >
-            <AlertTriangle className="h-4 w-4 text-[#B7791F]" />
-            Exceptions ({exceptions.duplicateIds.length + exceptions.missingMemberIdCount})
-          </button>
+          {hasCapability(role, 'audit.read') && (
+            <button
+              type="button"
+              onClick={() => setShowExceptions(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#B7791F]/50 bg-[#F6ECC9]/60 px-3 py-2 text-[12.5px] font-medium text-[#4F1519] hover:bg-[#F6ECC9]"
+            >
+              <AlertTriangle className="h-4 w-4 text-[#B7791F]" />
+              Exceptions ({exceptions.duplicateIds.length + exceptions.missingMemberIdCount})
+            </button>
+          )}
 
           <div className="flex rounded-lg border border-[#E7DFCF] bg-white p-0.5">
             <button
@@ -239,14 +256,16 @@ export const MembersPage: React.FC<MembersPageProps> = ({
             Export CSV
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenNewMember}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
-          >
-            <Plus className="h-4 w-4" />
-            New Member
-          </button>
+          {hasCapability(role, 'member.create') && (
+            <button
+              type="button"
+              onClick={onOpenNewMember}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+            >
+              <Plus className="h-4 w-4" />
+              New Member
+            </button>
+          )}
         </div>
       </div>
 
@@ -265,6 +284,32 @@ export const MembersPage: React.FC<MembersPageProps> = ({
               placeholder="Search Name, APG/####, Mobile, City, DISC…"
               className="w-full rounded-lg border border-[#E7DFCF] bg-white py-2 pl-9 pr-3 text-[13.5px] outline-none focus:border-[#6B1E24]"
             />
+          </div>
+
+          <div className="flex rounded-lg border border-[#E7DFCF] bg-white p-1 text-[12.5px]">
+            {(
+              [
+                ['ALL', `All (${activeMembers.length})`],
+                ['OPEN', `Active (${openCount})`],
+                ['CLOSED', `Closed (${closedCount})`],
+              ] as const
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(k);
+                  setPage(1);
+                }}
+                className={`rounded-md px-2.5 py-1 font-medium whitespace-nowrap tabular-nums transition ${
+                  statusFilter === k
+                    ? 'bg-[#6B1E24] text-white'
+                    : 'text-[#6E655C] hover:text-[#1A1A1A]'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
           </div>
 
           <select
@@ -292,6 +337,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
             className="rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[13px] outline-none"
           >
             <option value="ALL">All TAT States</option>
+            <option value="CLOSED">Closed · No Action</option>
             <option value="BEFORE">Before Time (≤{settings.tatTargetDays}d)</option>
             <option value="ON_TIME">On Time (≤{settings.tatPromiseDays}d)</option>
             <option value="DELAYED">Delayed</option>
@@ -390,7 +436,15 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                         </td>
                       )}
                       {visibleCols.name && (
-                        <td className="px-3.5 py-2.5 font-medium text-[#1A1A1A]">{m.name}</td>
+                        <td className="px-3.5 py-2.5">
+                          <p className="font-medium text-[#1A1A1A]">{m.name}</p>
+                          {m.franchiseCentre && (
+                            <p className="text-[11px] font-medium text-[#6B1E24]">
+                              Franchise: {m.franchiseCentre}
+                              {m.sharedWithFranchiseAt ? ' · Shared' : ''}
+                            </p>
+                          )}
+                        </td>
                       )}
                       {visibleCols.mobile && (
                         <td className="px-3.5 py-2.5 font-mono-num text-[#6E655C]">
@@ -415,7 +469,9 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                         <td className="px-3.5 py-2.5 font-medium">
                           <span
                             className={
-                              tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
+                              tat.bucket === 'CLOSED'
+                                ? 'text-[#6E655C]'
+                                : tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
                                 ? 'text-[#B42318]'
                                 : tat.bucket === 'BEFORE' || tat.bucket === 'ON_TIME'
                                 ? 'text-[#2E7D4F]'
@@ -427,7 +483,9 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                         </td>
                       )}
                       {visibleCols.personality && (
-                        <td className="px-3.5 py-2.5 text-[#1A1A1A]">{m.personalityType || '—'}</td>
+                        <td className="px-3.5 py-2.5 text-[#1A1A1A]">
+                          {isFranchisee && !m.sharedWithFranchiseAt ? 'Pending HQ' : m.personalityType || '—'}
+                        </td>
                       )}
                       {visibleCols.counselling && (
                         <td className="px-3.5 py-2.5 font-mono-num text-[#6E655C]">
@@ -463,7 +521,9 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                   </span>
                   <span
                     className={
-                      tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
+                      tat.bucket === 'CLOSED'
+                        ? 'font-medium text-[#6E655C]'
+                        : tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
                         ? 'font-medium text-[#B42318]'
                         : tat.bucket === 'BEFORE' || tat.bucket === 'ON_TIME'
                         ? 'font-medium text-[#2E7D4F]'

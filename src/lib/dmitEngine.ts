@@ -1,12 +1,15 @@
 import type {
+  CareerGuideDomain,
   DiscGroup,
   DmitOptions,
   DmitResults,
   FingerCode,
+  HollandSubFactor,
   PatternCode,
   StarScoreItem,
+  ThoughtProcessLobes,
 } from '../types/ekasa.ts';
-import { PATTERN_CATALOG, discTraitForGroup } from './patternData.ts';
+import { PATTERN_CATALOG, discTraitForGroup, isArchPattern } from './patternData.ts';
 
 export interface DmitFingerInputItem {
   pattern: PatternCode;
@@ -72,6 +75,273 @@ function starItem(name: string, score: number): StarScoreItem {
     percent: round2(score * 100),
     stars: toStars(score),
   };
+}
+
+export function getSplitLobeBand(
+  pct: number,
+  pattern?: PatternCode
+): { label: 'Unlimited Potential (UL)' | 'Strong' | 'Good' | 'Average' | 'Weak'; tier: 'ul' | 'strong' | 'good' | 'avg' | 'weak' } {
+  if (pattern && isArchPattern(pattern)) {
+    return { label: 'Unlimited Potential (UL)', tier: 'ul' };
+  }
+  if (pct >= 13) return { label: 'Strong', tier: 'strong' };
+  if (pct >= 10) return { label: 'Good', tier: 'good' };
+  if (pct >= 7) return { label: 'Average', tier: 'avg' };
+  return { label: 'Weak', tier: 'weak' };
+}
+
+export function getMiDominanceBand(pct: number): 'High Dominant (>13%)' | 'Dominant (11–13%)' | 'Average Dominant (9–11%)' | 'Less Dominant (<9%)' {
+  if (pct >= 13) return 'High Dominant (>13%)';
+  if (pct >= 11) return 'Dominant (11–13%)';
+  if (pct >= 9) return 'Average Dominant (9–11%)';
+  return 'Less Dominant (<9%)';
+}
+
+export function deriveThoughtProcessLobes(lobes: DmitResults['lobes']): ThoughtProcessLobes {
+  return {
+    action: lobes.prefrontal,
+    thinking: lobes.frontal,
+    tactile: lobes.parietal,
+    auditory: lobes.temporal,
+    visual: lobes.occipital,
+  };
+}
+
+export function deriveHollandSubFactorsFromPercentages(
+  fingerPercentages: Record<FingerCode, number>
+): HollandSubFactor[] {
+  const p = (f: FingerCode) => (fingerPercentages[f] ?? 10) / 100;
+  const raw: Array<{ dimension: HollandSubFactor['dimension']; label: string; score: number }> = [
+    { dimension: 'R', label: 'Physical & Outdoor Activities', score: (p('L3') + p('R5')) / 2 },
+    { dimension: 'R', label: 'Working with Tools / Hands-on', score: (p('R3') + p('R2')) / 2 },
+    { dimension: 'I', label: 'Research & Intellectual Inquiry', score: (p('R2') + p('R1')) / 2 },
+    { dimension: 'I', label: 'Science, Maths & Technology', score: (p('R2') + p('R5')) / 2 },
+    { dimension: 'A', label: 'Aesthetic Expression & Fine Arts', score: (p('L2') + p('L5') + p('L4')) / 3 },
+    { dimension: 'A', label: 'Creativity, Feeling & Performing', score: (p('L2') + p('L3') + p('R3')) / 3 },
+    { dimension: 'S', label: 'Conveying Ideas & Understanding', score: (p('R4') + p('L1')) / 2 },
+    { dimension: 'S', label: 'Personal & Helping Relationships', score: (p('L1') + p('R1')) / 2 },
+    { dimension: 'E', label: 'Taking Action & Initiative', score: (p('L1') + p('L2')) / 2 },
+    { dimension: 'E', label: 'Leading, Managing & Persuading', score: (p('L1') + p('R4') + p('L5')) / 3 },
+    { dimension: 'C', label: 'Planning & Structuring', score: (p('R2') + p('R3')) / 2 },
+    { dimension: 'C', label: 'Processing Data & Figures', score: (p('R2') + p('R4')) / 2 },
+  ];
+  const total = raw.reduce((s, r) => s + r.score, 0) || 1;
+  return raw.map((r) => ({
+    dimension: r.dimension,
+    label: r.label,
+    pct: round2((r.score / total) * 100),
+  }));
+}
+
+export function deriveCareerGuideFromPercentages(
+  fingerPercentages: Record<FingerCode, number>
+): CareerGuideDomain[] {
+  const l1 = (fingerPercentages.L1 ?? 10) / 100;
+  const l2 = (fingerPercentages.L2 ?? 10) / 100;
+  const l3 = (fingerPercentages.L3 ?? 10) / 100;
+  const l4 = (fingerPercentages.L4 ?? 10) / 100;
+  const l5 = (fingerPercentages.L5 ?? 10) / 100;
+  const r1 = (fingerPercentages.R1 ?? 10) / 100;
+  const r2 = (fingerPercentages.R2 ?? 10) / 100;
+  const r3 = (fingerPercentages.R3 ?? 10) / 100;
+  const r4 = (fingerPercentages.R4 ?? 10) / 100;
+  const r5 = (fingerPercentages.R5 ?? 10) / 100;
+
+  return [
+    {
+      domain: 'Medical',
+      items: [
+        starItem('Doctor / Physician', (r5 + r2 + r4) / 3),
+        starItem('Surgeon', (r5 + r2 + r3) / 3),
+        starItem('Dentist', (r5 + r3 + l5) / 3),
+        starItem('Pharmacist', (r5 + r2) / 2),
+        starItem('Physiotherapist', (l3 + r3 + r5) / 3),
+        starItem('Nutritionist / Dietician', (r5 + l1 + r4) / 3),
+        starItem('Psychiatrist', (r1 + l1 + r5 + r4) / 4),
+        starItem('Veterinarian', (r5 + l3 + l1) / 3),
+      ],
+    },
+    {
+      domain: 'Engineering',
+      items: [
+        starItem('Aeronautical Engineering', (r2 + l5 + l2 + r3) / 4),
+        starItem('Civil Engineering', (l5 + r2 + r3 + l2) / 4),
+        starItem('Computer Science & IT', (r2 + l2 + r3) / 3),
+        starItem('Electrical & Electronics', (r2 + r3 + l5) / 3),
+        starItem('Mechanical Engineering', (l3 + r2 + l5 + r3) / 4),
+        starItem('Chemical Engineering', (r5 + r2 + r3) / 3),
+        starItem('Agricultural Engineering', (r5 + l3 + r2) / 3),
+        starItem('Marine Engineering', (l3 + r2 + r5) / 3),
+      ],
+    },
+    {
+      domain: 'Music',
+      items: [
+        starItem('Vocalist / Singer', (l4 + r4) / 2),
+        starItem('Instrumentalist', (l4 + r3 + l3) / 3),
+        starItem('Music Composer', (l4 + l2 + r1) / 3),
+        starItem('Sound Designer / Producer', (l4 + r2 + r3) / 3),
+        starItem('Music Teacher / Mentor', (l4 + l1 + r4) / 3),
+        starItem('Music Therapist', (l4 + l1 + r1) / 3),
+      ],
+    },
+    {
+      domain: 'Life Science',
+      items: [
+        starItem('Biologist', (r5 + r2) / 2),
+        starItem('Biochemist', (r5 + r2 + r3) / 3),
+        starItem('Biotechnologist', (r5 + r2 + l2) / 3),
+        starItem('Microbiologist', (r5 + l5 + r2) / 3),
+        starItem('Botanist', (r5 + l5) / 2),
+        starItem('Zoologist', (r5 + l3) / 2),
+        starItem('Geneticist', (r5 + r2 + r1) / 3),
+        starItem('Agriculturist', (r5 + l3 + r3) / 3),
+      ],
+    },
+    {
+      domain: 'Designing',
+      items: [
+        starItem('Architect', (l5 + l2 + r3 + r2) / 4),
+        starItem('Fashion Designer', (l5 + l2 + r3) / 3),
+        starItem('Interior Designer', (l2 + l5 + r2) / 3),
+        starItem('Graphic / Visual Designer', (l5 + l2) / 2),
+        starItem('Web & UI/UX Designer', (l5 + l2 + r2) / 3),
+        starItem('Product & Industrial Designer', (l2 + l5 + r3) / 3),
+        starItem('Jewelry Designer', (l5 + r3 + l2) / 3),
+        starItem('Animation & VFX Artist', (l2 + l5 + l4) / 3),
+      ],
+    },
+    {
+      domain: 'Weather & Environmental Science',
+      items: [
+        starItem('Environmental Scientist', (r5 + r2 + l1) / 3),
+        starItem('Meteorologist', (r5 + r2 + l5) / 3),
+        starItem('Geologist', (r5 + l5 + l3) / 3),
+        starItem('Oceanographer', (r5 + l3 + r2) / 3),
+        starItem('Astronomer / Astrophysicist', (r2 + l2 + l5) / 3),
+        starItem('Geographer & Cartographer', (r5 + r4 + l5) / 3),
+      ],
+    },
+    {
+      domain: 'Banking & Finance',
+      items: [
+        starItem('Chartered Accountant', (r2 + r4 + l1) / 3),
+        starItem('Financial Analyst', (r2 + r1 + r4) / 3),
+        starItem('Investment Banker', (r2 + l1 + r4) / 3),
+        starItem('Economist', (r2 + r4 + r5) / 3),
+        starItem('Company Secretary', (r4 + r2 + r1) / 3),
+        starItem('Actuary & Risk Analyst', (r2 + r1) / 2),
+        starItem('Wealth & Portfolio Manager', (l1 + r2 + r4) / 3),
+      ],
+    },
+    {
+      domain: 'Mass & Media Communication',
+      items: [
+        starItem('Journalist / Reporter', (r4 + r2 + l3 + l1) / 4),
+        starItem('News Anchor / Radio Jockey', (r4 + l1 + l4) / 3),
+        starItem('Actor / Theatre Artist', (l1 + l3 + r4 + l2) / 4),
+        starItem('Film & Creative Director', (l2 + l5 + l1 + r4) / 4),
+        starItem('Photographer / Cinematographer', (l5 + l2 + r5) / 3),
+        starItem('Public Relations Specialist', (l1 + r4 + l2) / 3),
+        starItem('Advertising & Brand Strategist', (l2 + l1 + r4) / 3),
+      ],
+    },
+    {
+      domain: 'Literature',
+      items: [
+        starItem('Author / Novelist', (r4 + l2 + r1) / 3),
+        starItem('Poet & Lyricist', (r4 + l4 + r5) / 3),
+        starItem('Editor & Publisher', (r4 + r2 + r1) / 3),
+        starItem('Content & Copy Strategist', (r4 + l2 + l1) / 3),
+        starItem('Script & Screenplay Writer', (r4 + l2 + l5) / 3),
+        starItem('Librarian & Archivist', (r4 + r1 + l5) / 3),
+      ],
+    },
+    {
+      domain: 'Mathematics & Analyst',
+      items: [
+        starItem('Mathematician', r2),
+        starItem('Statistician', (r2 + r4) / 2),
+        starItem('Data Scientist / AI Analyst', (r2 + l2 + r3) / 3),
+        starItem('Operations Research Analyst', (r2 + r1 + l1) / 3),
+        starItem('Quantitative Strategist', (r2 + r1) / 2),
+      ],
+    },
+    {
+      domain: 'Management',
+      items: [
+        starItem('Business Entrepreneur', (l1 + r1 + r2 + l2) / 4),
+        starItem('Human Resource Manager', (l1 + r4 + r1) / 3),
+        starItem('Marketing & Sales Leader', (l1 + r4 + l2) / 3),
+        starItem('Operations & Supply Chain', (r2 + r3 + l1) / 3),
+        starItem('Project & Program Manager', (l1 + r1 + r2) / 3),
+        starItem('Hospitality & Hotel Management', (l1 + r4 + l3) / 3),
+        starItem('Event & Experience Director', (l1 + l2 + r3) / 3),
+      ],
+    },
+    {
+      domain: 'Public & Political Affairs',
+      items: [
+        starItem('Civil & Administrative Services', (r2 + r4 + l1) / 3),
+        starItem('Diplomat & Foreign Service', (r4 + l1 + r1) / 3),
+        starItem('Lawyer & Legal Advisor', (r2 + r1 + r4 + l1) / 4),
+        starItem('Public Policy & Governance', (r4 + l1 + r2) / 3),
+        starItem('Political & Civic Leader', (l1 + r4 + l2) / 3),
+        starItem('NGO & Social Sector Director', (l1 + r5 + r4) / 3),
+      ],
+    },
+    {
+      domain: 'Psychology',
+      items: [
+        starItem('Clinical Psychologist', (l1 + r1 + r4) / 3),
+        starItem('Career & Life Counsellor', (l1 + r1 + l4 + r4 + r2) / 5),
+        starItem('Organizational Psychologist', (l1 + r1 + r2) / 3),
+        starItem('Child & Educational Therapist', (l1 + l4 + r4) / 3),
+        starItem('Special Educator', (l1 + l3 + r1) / 3),
+      ],
+    },
+    {
+      domain: 'Foreign Language',
+      items: [
+        starItem('Translator & Localization', (r4 + r1) / 2),
+        starItem('Simultaneous Interpreter', (r4 + l4 + l1) / 3),
+        starItem('Foreign Correspondent', (r4 + l1 + r5) / 3),
+        starItem('Language Professor / Linguist', (r4 + r2) / 2),
+        starItem('International Liaison Officer', (r4 + l1) / 2),
+      ],
+    },
+    {
+      domain: 'Sports',
+      items: [
+        starItem('Competitive Athlete', (l3 + r3 + l5) / 3),
+        starItem('Sports Coach & Tactician', (l3 + l1 + r2) / 3),
+        starItem('Fitness & Conditioning Trainer', (l3 + r3 + r5) / 3),
+        starItem('Sports Psychologist', (l1 + r1 + l3) / 3),
+        starItem('Adventure & Mountaineering', (l3 + r5 + l5) / 3),
+        starItem('Choreographer / Dance', (l4 + l3) / 2),
+      ],
+    },
+    {
+      domain: 'Defence & Security',
+      items: [
+        starItem('Army & Ground Forces Officer', (l3 + r3 + r2) / 3),
+        starItem('Air Force Pilot & Aviation', (l5 + l3 + r2 + r3) / 4),
+        starItem('Navy & Maritime Officer', (l3 + r5 + r2) / 3),
+        starItem('Forensic & Crime Scientist', (r2 + r5 + l5) / 3),
+        starItem('Intelligence & Cyber Defence', (r2 + r1 + r4) / 3),
+      ],
+    },
+    {
+      domain: 'Food, Culinary & Beverages',
+      items: [
+        starItem('Executive Chef / Culinary Arts', (r5 + r3 + l2) / 3),
+        starItem('Food Technologist & Scientist', (r5 + r2) / 2),
+        starItem('Bakery & Pastry Specialist', (r3 + r5 + l5) / 3),
+        starItem('Nutrition & Culinary Curator', (r5 + l1 + r4) / 3),
+        starItem('Restaurateur & Hospitality', (l1 + r5 + r2) / 3),
+      ],
+    },
+  ];
 }
 
 export function runDmit(input: DmitEngineInput): DmitResults {
@@ -570,6 +840,10 @@ export function runDmit(input: DmitEngineInput): DmitResults {
   else if (tfrc <= 180) tfrcBand = 'High (141–180)';
   else tfrcBand = 'Excellent (181–220)';
 
+  const thoughtProcessLobes = deriveThoughtProcessLobes(lobes);
+  const hollandSubFactors = deriveHollandSubFactorsFromPercentages(fingerPercentages);
+  const careerGuideSections = deriveCareerGuideFromPercentages(fingerPercentages);
+
   return {
     genderUsed: normalizedGender,
     cqAqModeUsed: cqAqMode,
@@ -593,6 +867,7 @@ export function runDmit(input: DmitEngineInput): DmitResults {
       primary: vakPrimary,
     },
     thinkingProcess,
+    thoughtProcessLobes,
     senses,
     disc: {
       primary: primaryGroup,
@@ -613,6 +888,7 @@ export function runDmit(input: DmitEngineInput): DmitResults {
       ...hollandScores,
       top3Code,
     },
+    hollandSubFactors,
     streams: {
       science: sciencePct,
       commerce: commercePct,
@@ -630,6 +906,7 @@ export function runDmit(input: DmitEngineInput): DmitResults {
     extraCurriculars,
     careerDomains,
     careerSpecialties,
+    careerGuideSections,
     subjects,
   };
 }

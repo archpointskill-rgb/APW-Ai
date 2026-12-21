@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Member, SettingsConfig } from '../types/ekasa.ts';
 import { calculateAgeYears, mobileDigits10 } from '../lib/formatters.ts';
+import { apiFetch } from '../lib/apiClient.ts';
 import { PlaceOfBirthInput } from './PlaceOfBirthInput.tsx';
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -58,6 +59,7 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isFranchisee = actorRole === 'Franchisee';
   const ageYears = useMemo(() => calculateAgeYears(dob), [dob]);
   const isMinor = ageYears !== null && ageYears < 18;
 
@@ -105,7 +107,7 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
 
     try {
       setSubmitting(true);
-      const res = await fetch('/api/members', {
+      const res = await apiFetch('/api/members', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -160,7 +162,9 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
         <div className="flex items-center justify-between border-b border-[#E7DFCF] px-6 py-4">
           <div>
             <p className="text-[12px] font-medium uppercase tracking-wider text-[#6B1E24]">
-              New Member Intake · Auto ID {nextAutoId}
+              {isFranchisee
+                ? `Franchise Client Registration · Auto ID ${nextAutoId}`
+                : `New Member Intake · Auto ID ${nextAutoId}`}
             </p>
             <h2 className="font-display text-[20px] font-semibold text-[#1A1A1A]">
               Step {step} of 4 — {stepLabels[step - 1]}
@@ -362,35 +366,39 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
                 </select>
               </div>
 
-              <div>
-                <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
-                  Mode of Inquiry
-                </label>
-                <select
-                  value={modeOfInquiry}
-                  onChange={(e) => setModeOfInquiry(e.target.value)}
-                  className="w-full rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[14px]"
-                >
-                  <option value="Office">Office Walk-in</option>
-                  <option value="Referral">Referral</option>
-                  <option value="Social Media">Social Media / Meta Ad</option>
-                  <option value="School Visit">School Visit</option>
-                  <option value="Workshop">Workshop</option>
-                </select>
-              </div>
+              {!isFranchisee && (
+                <>
+                  <div>
+                    <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
+                      Mode of Inquiry
+                    </label>
+                    <select
+                      value={modeOfInquiry}
+                      onChange={(e) => setModeOfInquiry(e.target.value)}
+                      className="w-full rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[14px]"
+                    >
+                      <option value="Office">Office Walk-in</option>
+                      <option value="Referral">Referral</option>
+                      <option value="Social Media">Social Media / Meta Ad</option>
+                      <option value="School Visit">School Visit</option>
+                      <option value="Workshop">Workshop</option>
+                    </select>
+                  </div>
 
-              <div>
-                <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
-                  Referred By
-                </label>
-                <input
-                  type="text"
-                  value={referredBy}
-                  onChange={(e) => setReferredBy(e.target.value)}
-                  placeholder="Amit Sir, Poonam Ma'am, Team..."
-                  className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
-                />
-              </div>
+                  <div>
+                    <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
+                      Referred By
+                    </label>
+                    <input
+                      type="text"
+                      value={referredBy}
+                      onChange={(e) => setReferredBy(e.target.value)}
+                      placeholder="Amit Sir, Poonam Ma'am, Team..."
+                      className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
+                    />
+                  </div>
+                </>
+              )}
 
               <div>
                 <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
@@ -401,8 +409,8 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
                   onChange={(e) => setModeOfCounselling(e.target.value as 'Online' | 'Offline')}
                   className="w-full rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[14px]"
                 >
-                  <option value="Offline">Offline (Jaipur Centre)</option>
-                  <option value="Online">Online (Video Session)</option>
+                  <option value="Online">Online (Google Meet Session)</option>
+                  <option value="Offline">Offline (Centre Visit)</option>
                 </select>
               </div>
             </div>
@@ -422,58 +430,66 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
                   >
                     {Object.keys(settings.pricing).map((s) => (
                       <option key={s} value={s}>
-                        {s} (₹{settings.pricing[s].toLocaleString('en-IN')})
+                        {isFranchisee ? s : `${s} (₹${settings.pricing[s].toLocaleString('en-IN')})`}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                <div>
-                  <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
-                    Mode of Payment
-                  </label>
-                  <select
-                    value={modeOfPayment}
-                    onChange={(e) =>
-                      setModeOfPayment(
-                        e.target.value as 'Cash' | 'UPI' | 'Cheque' | 'Card' | 'Office'
-                      )
-                    }
-                    className="w-full rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[14px]"
-                  >
-                    <option value="Cash">Cash</option>
-                    <option value="UPI">UPI</option>
-                    <option value="Card">Card</option>
-                    <option value="Cheque">Cheque</option>
-                    <option value="Office">Office</option>
-                  </select>
-                </div>
+                {!isFranchisee ? (
+                  <>
+                    <div>
+                      <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
+                        Mode of Payment
+                      </label>
+                      <select
+                        value={modeOfPayment}
+                        onChange={(e) =>
+                          setModeOfPayment(
+                            e.target.value as 'Cash' | 'UPI' | 'Cheque' | 'Card' | 'Office'
+                          )
+                        }
+                        className="w-full rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[14px]"
+                      >
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Office">Office</option>
+                      </select>
+                    </div>
 
-                <div>
-                  <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
-                    Amount Received (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={paymentAmount}
-                    onChange={(e) => setPaymentAmount(Number(e.target.value) || 0)}
-                    className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
-                  />
-                </div>
+                    <div>
+                      <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
+                        Amount Received (₹)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={paymentAmount}
+                        onChange={(e) => setPaymentAmount(Number(e.target.value) || 0)}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
+                      />
+                    </div>
 
-                <div>
-                  <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
-                    Balance Due (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={paymentDue}
-                    onChange={(e) => setPaymentDue(Number(e.target.value) || 0)}
-                    className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
-                  />
-                </div>
+                    <div>
+                      <label className="mb-1 block text-[13px] font-medium text-[#1A1A1A]">
+                        Balance Due (₹)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={paymentDue}
+                        onChange={(e) => setPaymentDue(Number(e.target.value) || 0)}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-3 py-2 text-[14px]"
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex items-center rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-3.5 py-2.5 text-[12.5px] text-[#6E655C]">
+                    After registering your client here, submit their 10-finger &amp; palm scans in Upload Scans. HQ will process DMIT &amp; EKASA reports and share them back.
+                  </div>
+                )}
               </div>
 
               {isMinor && (
@@ -574,7 +590,11 @@ export const IntakeModal: React.FC<IntakeModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#4F1519] disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
-              {submitting ? 'Creating Member…' : `Create Member (${nextAutoId})`}
+              {submitting
+                ? 'Creating Member…'
+                : isFranchisee
+                ? `Register Client (${nextAutoId})`
+                : `Create Member (${nextAutoId})`}
             </button>
           )}
         </div>

@@ -37,9 +37,18 @@ export type ServiceType =
   | 'Holistic Wellness'
   | 'Workshops / Other';
 
-export type UserRole = 'Admin' | 'Counsellor' | 'Operator' | 'Front desk' | 'Accounts' | 'Viewer';
+export type UserRole =
+  | 'Super Admin'
+  | 'Admin'
+  | 'Accounts'
+  | 'Counsellor'
+  | 'Operator'
+  | 'Franchisee'
+  | 'Client'
+  | 'Front desk'
+  | 'Viewer';
 
-export type TatBucket = 'BEFORE' | 'ON_TIME' | 'DELAYED' | 'IN_PROGRESS' | 'OVERDUE' | 'PENDING';
+export type TatBucket = 'BEFORE' | 'ON_TIME' | 'DELAYED' | 'IN_PROGRESS' | 'OVERDUE' | 'PENDING' | 'CLOSED';
 
 export type ReportTemplateType = 'EKASA Seed' | 'EKASA Flower' | 'DMIT Report';
 
@@ -105,6 +114,25 @@ export interface StarScoreItem {
   stars: 1 | 2 | 3 | 4 | 5;
 }
 
+export interface CareerGuideDomain {
+  domain: string;
+  items: StarScoreItem[];
+}
+
+export interface HollandSubFactor {
+  dimension: 'R' | 'I' | 'A' | 'S' | 'E' | 'C';
+  label: string;
+  pct: number;
+}
+
+export interface ThoughtProcessLobes {
+  action: number;
+  thinking: number;
+  tactile: number;
+  auditory: number;
+  visual: number;
+}
+
 export interface DmitResults {
   genderUsed: 'FEMALE' | 'MALE';
   cqAqModeUsed: 'calculation' | 'values_tab';
@@ -151,6 +179,7 @@ export interface DmitResults {
     leftArches: number;
     rightArches: number;
   };
+  thoughtProcessLobes?: ThoughtProcessLobes;
   senses: {
     taste: number;
     smell: number;
@@ -190,6 +219,7 @@ export interface DmitResults {
     C: number;
     top3Code: string;
   };
+  hollandSubFactors?: HollandSubFactor[];
   streams: {
     science: number;
     commerce: number;
@@ -214,6 +244,7 @@ export interface DmitResults {
   extraCurriculars: StarScoreItem[];
   careerDomains: StarScoreItem[];
   careerSpecialties: StarScoreItem[];
+  careerGuideSections?: CareerGuideDomain[];
   subjects: StarScoreItem[];
 }
 
@@ -258,6 +289,32 @@ export interface HandwritingResult {
   analyzedAt?: string;
 }
 
+export interface DmitEngineInputPayload {
+  name: string;
+  gender: 'Male' | 'Female';
+  dob?: string;
+  reportDate?: string;
+  analysisNo?: string;
+  clientCode?: string;
+  fatherName?: string;
+  motherName?: string;
+  mobile?: string;
+  email?: string;
+  address?: string;
+  counsellor?: string;
+  centre?: string;
+  centreAddress1?: string;
+  centreAddress2?: string;
+  atdLeft: number;
+  atdRight: number;
+  fingers: Record<FingerCode, { pattern: PatternCode; rc: number }>;
+}
+
+export interface DmitEngineOutputPayload {
+  values: Array<{ row: number; label: string; value: string | number }>;
+  byRow: Record<number, string | number>;
+}
+
 export interface Assessment {
   id: string;
   memberId: string;
@@ -269,6 +326,8 @@ export interface Assessment {
   fingers: Record<FingerCode, FingerInput>;
   atd: AtdInput;
   dmitOptions: DmitOptions;
+  dmitInput?: DmitEngineInputPayload;
+  dmitReport?: DmitEngineOutputPayload;
   dmitResults?: DmitResults;
   astroResults?: AstroResults;
   numerologyResults?: NumerologyResults;
@@ -308,6 +367,185 @@ export interface ReportRecord {
   versions: ReportVersion[];
 }
 
+export interface EkasaPersonalityCharacteristicRow {
+  characteristic: string;
+  description: string;
+}
+
+export interface EkasaSubjectiveSkillRow {
+  skillArea: string;
+  rating: string;
+  description: string;
+}
+
+export interface EkasaLearningBlock {
+  title: string;
+  description: string;
+}
+
+export interface EkasaMetricItem {
+  label: string;
+  pct: string;
+  description?: string;
+}
+
+export interface EkasaMindMapBranch {
+  title: string;
+  items: string[];
+}
+
+export interface EkasaLearningFingerprint {
+  ulnarPct: string;
+  archPct: string;
+  whorlPct: string;
+  criticalPct?: string;
+  integratedPct?: string;
+}
+
+export interface EkasaHobbyTop5Item {
+  label: string;
+  rawPct: string;
+  sharePct: number;
+}
+
+export interface EkasaHandwritingTraits {
+  personalityTraits: string;
+  emotionalStability: string;
+  sampleImageDataUrl?: string;
+  sampleQuote?: string;
+}
+
+export interface EkasaChakraItem {
+  key: string;
+  name: string;
+  subtitle: string;
+  beej: string;
+  balancePct: number;
+  insight: string;
+}
+
+export interface EkasaChakrasSection {
+  totalEnergyPct: number;
+  items: EkasaChakraItem[];
+}
+
+export interface EkasaAstrologyAwareness {
+  rashi: string;
+  nakshatra: string;
+  element: string;
+  lagnaHint: string;
+  currentMahadasha: string;
+  dashaEndYear: number;
+  sadeSatiStatus: string;
+  characteristics: string[];
+  dashaAwareness: string[];
+}
+
+export interface EkasaNumerologyProfile {
+  moolank: number;
+  bhagyank: number;
+  naamankChaldean: number;
+  personalYear: number;
+  archetypeTitle: string;
+  traits: string;
+  keyStrengths: string;
+  challenges: string;
+  luckyNumbers: string;
+  luckyAlphabets: string;
+  luckyColor: string;
+  luckyDays: string;
+  quote: string;
+}
+
+export interface EkasaGrowthMessage {
+  introLine: string;
+  imperatives: string[];
+  affirmation: string;
+  coreLifeTheme: string;
+}
+
+export interface GeneratedEkasaReport {
+  id: string;
+  memberId: string;
+  reportNo: string;
+  generatedAt: string;
+  updatedAt: string;
+  modelUsed?: string;
+  sampleReportName?: string;
+  fullName: string;
+  firstName: string;
+  gender?: string;
+  dob: string;
+  birthPlace: string;
+  assessmentDate: string;
+  assessmentPlace: string;
+  counsellorName?: string;
+  centreName?: string;
+  coverPhotoUrl?: string;
+  welcomeIntro: string;
+  congratulationsHeadline: string;
+  congratulationsBody: string;
+  founderMessage1Title: string;
+  founderMessage1Body: string;
+  founderMessage2Title: string;
+  founderMessage2Body: string;
+  visionText: string;
+  disclaimerText: string;
+  primaryPersonalityBird: string;
+  secondaryPersonalityBird: string;
+  primaryTraitWord?: string;
+  secondaryTraitWord?: string;
+  personalityComboTitle: string;
+  personalitySummary: string;
+  personalityCharacteristics: EkasaPersonalityCharacteristicRow[];
+  personalityMindMap?: EkasaMindMapBranch[];
+  personalityTraits: string[];
+  leftBrainPct: string;
+  rightBrainPct: string;
+  dominantBrainSide: string;
+  brainYouHaveTitle: string;
+  brainYouHaveBody: string;
+  brainYouAlsoHaveTitle: string;
+  brainYouAlsoHaveBody: string;
+  learningAcquiringMetrics: EkasaMetricItem[];
+  learningTypeFingerprint?: EkasaLearningFingerprint;
+  learningTypeBlocks: EkasaLearningBlock[];
+  vakPrimaryStyle: string;
+  vakPrimaryPct: string;
+  vakPrimaryDescription: string;
+  vakBreakdown: EkasaMetricItem[];
+  vakSecondarySummary: string;
+  leadershipMetrics: EkasaMetricItem[];
+  leadershipQuadrantNotes: EkasaLearningBlock[];
+  hobbySkillsIntro: string;
+  hobbySkills: EkasaMetricItem[];
+  hobbySkillsTop5?: EkasaHobbyTop5Item[];
+  subjectiveSkills: EkasaSubjectiveSkillRow[];
+  ieacqOrder: string;
+  eqPct: string;
+  iqPct: string;
+  aqPct: string;
+  cqPct: string;
+  eqDescription: string;
+  iqDescription: string;
+  aqDescription: string;
+  cqDescription: string;
+  handwritingAwarenessTitle: string;
+  handwritingAwarenessBody: string;
+  handwritingTraits?: EkasaHandwritingTraits;
+  chakras7?: EkasaChakrasSection;
+  astrologyAwareness?: EkasaAstrologyAwareness;
+  numerologyProfile?: EkasaNumerologyProfile;
+  growthMessage?: EkasaGrowthMessage;
+  careerWorkDirection?: string[];
+  relationshipsLifeSkills?: string[];
+  wordPictureTitle: string;
+  wordPictureBody: string;
+  wordPictureEssenceLine?: string;
+  affirmationText: string;
+  gratitudeWish: string;
+}
+
 export type ActivityType =
   | 'Counselling 1'
   | 'Counselling 2'
@@ -324,6 +562,56 @@ export type ActivityType =
   | 'Follow-up 120d'
   | 'Testimonial'
   | 'Prospect Follow-up';
+
+export interface CounsellingSession {
+  id: string;
+  memberId: string;
+  memberNo: string;
+  memberName: string;
+  clientEmail?: string;
+  clientMobile?: string;
+  franchiseCentre?: string;
+  franchiseEmail?: string;
+  counsellorName: string;
+  counsellorEmail?: string;
+  scheduledDate: string; // ISO YYYY-MM-DD
+  scheduledTime: string; // HH:MM
+  durationMinutes: number;
+  status: 'Scheduled' | 'In Progress' | 'Completed' | 'Cancelled';
+  sessionNumber?: 1 | 2 | 3;
+  meetUrl: string;
+  meetingCode?: string;
+  meetSpaceName?: string;
+  calendarEventId?: string;
+  calendarHtmlLink?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+  completedAt?: string;
+}
+
+export interface SlotBookingRequest {
+  id: string;
+  memberId: string;
+  memberNo: string;
+  memberName: string;
+  clientEmail?: string;
+  clientMobile?: string;
+  serviceType: 'Counselling' | 'BrainTap';
+  mode: 'Online (Google Meet)' | 'Offline (Jaipur Centre)';
+  preferredDate: string; // ISO YYYY-MM-DD
+  preferredTime: string; // HH:MM or slot label
+  notes?: string;
+  status: 'Pending' | 'Confirmed' | 'Declined';
+  staffNote?: string;
+  linkedSessionId?: string;
+  linkedMeetUrl?: string;
+  createdAt: string;
+  updatedAt: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+}
 
 export interface ActivityItem {
   id: string;
@@ -403,10 +691,29 @@ export interface Member {
   createdAt: string;
   updatedAt: string;
   notes?: string;
+  fatherName?: string;
+  motherName?: string;
+  address?: string;
+  counsellor?: string;
+  centre?: string;
+  reportDate?: string;
+  dmitInput?: DmitEngineInputPayload;
+  dmitReport?: DmitEngineOutputPayload;
+  ekasaReport?: GeneratedEkasaReport;
   assessmentId?: string;
   reportId?: string;
   isUndatedLegacy?: boolean;
   dpdpDeleted?: boolean;
+  isClosed?: boolean;
+  closedAt?: string;
+  closedReason?: string;
+  franchiseUserId?: string;
+  franchiseEmail?: string;
+  franchiseCentre?: string;
+  createdByUserId?: string;
+  createdByRole?: UserRole;
+  sharedWithFranchiseAt?: string;
+  sharedWithFranchiseBy?: string;
 }
 
 export interface PaymentRecord {
@@ -499,6 +806,101 @@ export interface SettingsConfig {
   brandFooter: string;
   officeAddress: string;
   lastDriveBackupAt?: string;
+  sampleEkasaReportName?: string;
+  sampleEkasaReportSize?: number;
+  sampleEkasaReportUploadedAt?: string;
+}
+
+export interface StaffUserAccount {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  franchiseCentre?: string;
+  active: boolean;
+  passwordHash: string;
+  passwordSalt: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy?: string;
+  lastLoginAt?: string;
+}
+
+export interface PublicStaffAccount {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  franchiseCentre?: string;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+  createdBy?: string;
+  lastLoginAt?: string;
+}
+
+export interface AuthSessionUser {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  franchiseCentre?: string;
+  memberId?: string;
+  memberNo?: string;
+}
+
+export interface ClientPortalPayload {
+  ready: boolean;
+  stage: {
+    intakeDone: boolean;
+    assessmentDone: boolean;
+    reviewDone: boolean;
+    reportReady: boolean;
+    statusLabel: string;
+  };
+  member: {
+    id: string;
+    memberNo: string;
+    name: string;
+    gender: 'Female' | 'Male' | 'Other';
+    dob?: string;
+    city?: string;
+    serviceTaken?: string;
+    firstSessionDate?: string;
+    reportGivenDate?: string;
+    counsellor?: string;
+    centre?: string;
+    dmitInput?: DmitEngineInputPayload;
+    dmitReport?: DmitEngineOutputPayload;
+    ekasaReport?: GeneratedEkasaReport;
+    photoDataUrl?: string;
+  };
+  report?: {
+    id: string;
+    reportNo: string;
+    templateType: ReportTemplateType;
+    status: ReportWorkflowStatus;
+    approvedBy?: string;
+    approvedAt?: string;
+    updatedAt: string;
+    counsellorNotes?: string;
+    parentNote?: string;
+    remedialPlan?: string[];
+  };
+  counsellingSessions?: Array<{
+    id: string;
+    scheduledDate: string;
+    scheduledTime: string;
+    durationMinutes: number;
+    counsellorName: string;
+    meetUrl: string;
+    meetingCode?: string;
+    status: 'Scheduled' | 'In Progress' | 'Completed' | 'Cancelled';
+    sessionNumber?: 1 | 2 | 3;
+  }>;
+  slotRequests?: SlotBookingRequest[];
+  disclaimerText: string;
+  officeAddress: string;
 }
 
 export interface EkasaDatabase {
@@ -506,10 +908,14 @@ export interface EkasaDatabase {
   assessments: Assessment[];
   reports: ReportRecord[];
   activities: ActivityItem[];
+  counsellingSessions?: CounsellingSession[];
+  slotRequests?: SlotBookingRequest[];
   payments: PaymentRecord[];
   prospects: ProspectRecord[];
   weeklyOverview: WeeklyOverviewRow[];
   auditLog: AuditLogEntry[];
   exceptions: ExceptionsReport;
   settings: SettingsConfig;
+  staffUsers?: StaffUserAccount[];
 }
+

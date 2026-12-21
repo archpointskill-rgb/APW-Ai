@@ -2,15 +2,20 @@ import React, { useMemo, useState } from 'react';
 import {
   Calendar,
   CheckCircle2,
+  ExternalLink,
+  FileText,
   HardDrive,
   IndianRupee,
   Plus,
   Shield,
+  Trash2,
+  Upload,
   UserPlus,
 } from 'lucide-react';
 import type {
   ActivityItem,
   AuditLogEntry,
+  AuthSessionUser,
   Member,
   PaymentRecord,
   ProspectRecord,
@@ -19,7 +24,10 @@ import type {
   WeeklyOverviewRow,
 } from '../types/ekasa.ts';
 import { addDaysISO, formatCurrencyINR, formatDateIN, toIsoDate } from '../lib/formatters.ts';
+import { apiFetch, downloadAuthenticatedBlob } from '../lib/apiClient.ts';
+import { getRoleDisplayLabel, hasCapability } from '../lib/permissions.ts';
 import { MapsLocationSection } from '../components/MapsLocationSection.tsx';
+import { StaffAccessManager } from '../components/StaffAccessManager.tsx';
 
 /* -------------------------------------------------------------------------- */
 /* 1. TASKS & FOLLOW-UPS PAGE                                                 */
@@ -162,7 +170,7 @@ export const ProspectsPage: React.FC<{
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    const res = await fetch('/api/prospects', {
+    const res = await apiFetch('/api/prospects', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -189,7 +197,7 @@ export const ProspectsPage: React.FC<{
   const handleConvert = async (p: ProspectRecord) => {
     setBusyId(p.id);
     try {
-      const res = await fetch(`/api/prospects/${p.id}/convert`, {
+      const res = await apiFetch(`/api/prospects/${p.id}/convert`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -377,7 +385,7 @@ export const PaymentsPage: React.FC<{
   }, [payments]);
 
   const toggleAmitSettled = async (p: PaymentRecord) => {
-    const res = await fetch(`/api/payments/${p.id}`, {
+    const res = await apiFetch(`/api/payments/${p.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -395,7 +403,7 @@ export const PaymentsPage: React.FC<{
   const handleAddReceipt = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!memberName.trim()) return;
-    const res = await fetch('/api/payments', {
+    const res = await apiFetch('/api/payments', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -595,8 +603,10 @@ export const PaymentsPage: React.FC<{
 /* -------------------------------------------------------------------------- */
 export const WeeklyOverviewPage: React.FC<{
   rows: WeeklyOverviewRow[];
+  role?: UserRole;
   onSaved: (rows: WeeklyOverviewRow[]) => void;
-}> = ({ rows, onSaved }) => {
+}> = ({ rows, role = 'Admin', onSaved }) => {
+  const canEditWeekly = hasCapability(role, 'weekly.write');
   const [thursdayDate, setThursdayDate] = useState(toIsoDate(new Date()));
   const [clientVisits, setClientVisits] = useState('3');
   const [ekasaDone, setEkasaDone] = useState('2');
@@ -606,7 +616,7 @@ export const WeeklyOverviewPage: React.FC<{
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch('/api/weekly-overview', {
+    const res = await apiFetch('/api/weekly-overview', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -652,6 +662,7 @@ export const WeeklyOverviewPage: React.FC<{
         </h1>
       </div>
 
+      {canEditWeekly && (
       <form
         onSubmit={handleSave}
         className="grid grid-cols-2 gap-3 rounded-xl border border-[#E7DFCF] bg-white p-4 sm:grid-cols-6"
@@ -707,6 +718,7 @@ export const WeeklyOverviewPage: React.FC<{
           </button>
         </div>
       </form>
+      )}
 
       <div className="overflow-hidden rounded-xl border border-[#E7DFCF] bg-white">
         <div className="overflow-x-auto">
@@ -752,16 +764,19 @@ export const WeeklyOverviewPage: React.FC<{
 export const SettingsPage: React.FC<{
   settings: SettingsConfig;
   auditLog: AuditLogEntry[];
+  currentUser: AuthSessionUser;
   onSettingsUpdated: (s: SettingsConfig) => void;
   onTriggerDriveBackup: () => void;
-}> = ({ settings, auditLog, onSettingsUpdated, onTriggerDriveBackup }) => {
+}> = ({ settings, auditLog, currentUser, onSettingsUpdated, onTriggerDriveBackup }) => {
   const [tatTarget, setTatTarget] = useState(settings.tatTargetDays);
   const [tatPromise, setTatPromise] = useState(settings.tatPromiseDays);
   const [cqAqMode, setCqAqMode] = useState(settings.cqAqMode);
   const [savedMsg, setSavedMsg] = useState('');
+  const [pdfError, setPdfError] = useState('');
+  const [pdfUploading, setPdfUploading] = useState(false);
 
   const handleSave = async () => {
-    const res = await fetch('/api/settings', {
+    const res = await apiFetch('/api/settings', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -777,13 +792,61 @@ export const SettingsPage: React.FC<{
     }
   };
 
+  const handleSamplePdfUpload = async (file: File) => {
+    setPdfError('');
+    setSavedMsg('');
+    if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+      setPdfError('Please select a valid PDF file (.pdf).');
+      return;
+    }
+    setPdfUploading(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Failed to read PDF file.'));
+        reader.readAsDataURL(file);
+      });
+      const res = await apiFetch('/api/settings/sample-ekasa-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename: file.name,
+          dataBase64: dataUrl,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setPdfError(json.error || 'Could not store Sample EKASA report PDF.');
+        return;
+      }
+      onSettingsUpdated(json.settings);
+      setSavedMsg(`Stored Sample EKASA report "${json.settings.sampleEkasaReportName}".`);
+    } catch (err) {
+      setPdfError(err instanceof Error ? err.message : 'Network error uploading PDF.');
+    } finally {
+      setPdfUploading(false);
+    }
+  };
+
+  const handleClearSamplePdf = async () => {
+    setPdfError('');
+    setSavedMsg('');
+    const res = await apiFetch('/api/settings/sample-ekasa-report', { method: 'DELETE' });
+    if (res.ok) {
+      const json = await res.json();
+      onSettingsUpdated(json.settings);
+      setSavedMsg('Cleared uploaded custom Sample EKASA report PDF.');
+    }
+  };
+
   const roleMatrix: Array<{ role: UserRole; intake: string; dmit: string; reports: string; finance: string }> = [
-    { role: 'Admin', intake: 'Full', dmit: 'Full + Lock', reports: 'Approve + Send', finance: 'Full + Audit' },
-    { role: 'Counsellor', intake: 'Full', dmit: 'Review', reports: 'Approve + Send', finance: 'Read' },
-    { role: 'Operator', intake: 'Create', dmit: 'Capture + Lock', reports: 'Draft', finance: 'None' },
-    { role: 'Front desk', intake: 'Create + Edit', dmit: 'None', reports: 'Dispatch', finance: 'Receipts' },
-    { role: 'Accounts', intake: 'Read', dmit: 'None', reports: 'Read', finance: 'Full Settlement' },
-    { role: 'Viewer', intake: 'Read', dmit: 'Read Results', reports: 'Read', finance: 'Summary' },
+    { role: 'Super Admin', intake: 'Full + Staff + Erase', dmit: 'Full + Lock', reports: 'Approve + Send + Settings', finance: 'Full + Audit' },
+    { role: 'Admin', intake: 'Full + Staff', dmit: 'Full + Lock', reports: 'Approve + Send', finance: 'Full + Audit' },
+    { role: 'Accounts', intake: 'Billing Read', dmit: 'None', reports: 'None', finance: 'Full Settlement' },
+    { role: 'Counsellor', intake: 'Full + Notes', dmit: 'Review + Assist', reports: 'EKASA + Approve + Send', finance: 'None' },
+    { role: 'Operator', intake: 'Create + Profile', dmit: 'Capture + RC + Lock', reports: 'Draft Blocked', finance: 'None' },
+    { role: 'Franchisee', intake: 'Own Clients Only', dmit: 'Capture + Submit', reports: 'HQ-Shared Reports', finance: 'Own Centre View' },
   ];
 
   return (
@@ -890,7 +953,7 @@ export const SettingsPage: React.FC<{
             <tbody className="divide-y divide-[#E7DFCF]">
               {roleMatrix.map((rm) => (
                 <tr key={rm.role}>
-                  <td className="py-2 font-semibold text-[#6B1E24]">{rm.role}</td>
+                  <td className="py-2 font-semibold text-[#6B1E24]">{getRoleDisplayLabel(rm.role)}</td>
                   <td className="py-2">{rm.intake}</td>
                   <td className="py-2">{rm.dmit}</td>
                   <td className="py-2">{rm.reports}</td>
@@ -899,6 +962,116 @@ export const SettingsPage: React.FC<{
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* Staff Accounts & Multi-Portal Credentials Manager */}
+      <StaffAccessManager currentUser={currentUser} />
+
+      {/* Sample EKASA Report (PDF) Template Upload */}
+      <div className="rounded-xl border border-[#E7DFCF] bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[11.5px] font-semibold uppercase tracking-wider text-[#6B1E24]">
+              EKASA AI Report Reference Template
+            </p>
+            <h3 className="font-display text-[18px] font-semibold text-[#1A1A1A]">
+              Sample EKASA report (PDF)
+            </h3>
+            <p className="mt-0.5 text-[13px] text-[#6E655C]">
+              Upload the reference Sample EKASA report PDF. When generating a client&apos;s EKASA report from finished DMIT results, Gemini follows this PDF&apos;s structure, section headings, tone, and visual style.
+            </p>
+          </div>
+
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#6B1E24] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#4F1519]">
+            <Upload className="h-4 w-4" />
+            <span>{pdfUploading ? 'Uploading PDF…' : settings.sampleEkasaReportName ? 'Replace Sample PDF' : 'Upload Sample EKASA Report (PDF)'}</span>
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={pdfUploading}
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  handleSamplePdfUpload(file);
+                  e.target.value = '';
+                }
+              }}
+            />
+          </label>
+        </div>
+
+        {pdfError && (
+          <div className="rounded-lg border border-[#B42318]/40 bg-[#FEF2F2] px-3.5 py-2 text-[13px] text-[#B42318]">
+            {pdfError}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] p-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E7DFCF] bg-white text-[#6B1E24]">
+              <FileText className="h-5 w-5" />
+            </div>
+            <div>
+              {settings.sampleEkasaReportName ? (
+                <>
+                  <p className="text-[13.5px] font-semibold text-[#1A1A1A]">
+                    {settings.sampleEkasaReportName}
+                  </p>
+                  <p className="font-mono-num text-[12px] text-[#6E655C]">
+                    Stored custom template ·{' '}
+                    {settings.sampleEkasaReportSize
+                      ? `${Math.round(settings.sampleEkasaReportSize / 1024).toLocaleString('en-IN')} KB`
+                      : 'PDF'}{' '}
+                    {settings.sampleEkasaReportUploadedAt
+                      ? `· Uploaded ${formatDateIN(settings.sampleEkasaReportUploadedAt.slice(0, 10))}`
+                      : ''}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[13.5px] font-semibold text-[#1A1A1A]">
+                    Default Workspace Sample EKASA Report Ready
+                  </p>
+                  <p className="text-[12px] text-[#6E655C]">
+                    No custom PDF uploaded yet — currently referencing the bundled EKASA sample report PDF. Upload a PDF above anytime to store your own copy.
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={async () => {
+                setPdfError('');
+                try {
+                  await downloadAuthenticatedBlob(
+                    '/api/settings/sample-ekasa-report',
+                    settings.sampleEkasaReportName || 'ekasa_sample_report.pdf'
+                  );
+                } catch (err) {
+                  setPdfError(err instanceof Error ? err.message : 'Could not download sample PDF.');
+                }
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#8A7F72] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1A1A1A] hover:bg-[#F6F0E4]"
+            >
+              <ExternalLink className="h-3.5 w-3.5 text-[#6B1E24]" />
+              Download Stored PDF
+            </button>
+            {settings.sampleEkasaReportName && (
+              <button
+                type="button"
+                onClick={handleClearSamplePdf}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#B42318]/40 bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#B42318] hover:bg-[#FEF2F2]"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Remove Custom PDF
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

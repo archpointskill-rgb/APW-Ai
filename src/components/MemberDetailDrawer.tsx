@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type {
   ActivityItem,
   Assessment,
+  CounsellingSession,
   Member,
   PaymentRecord,
   ReportRecord,
@@ -16,8 +17,11 @@ import {
 } from '../lib/formatters.ts';
 import {
   Calendar,
+  Camera,
   CheckCircle2,
   Download,
+  Edit3,
+  ExternalLink,
   FileText,
   Mail,
   MessageCircle,
@@ -25,9 +29,12 @@ import {
   ShieldAlert,
   Sparkles,
   Trash2,
+  Video,
   X,
 } from 'lucide-react';
 import { ThreeBrainExplorer } from './ThreeBrainExplorer.tsx';
+import { apiFetch, downloadAuthenticatedBlob } from '../lib/apiClient.ts';
+import { hasCapability } from '../lib/permissions.ts';
 
 interface MemberDetailDrawerProps {
   member: Member | null;
@@ -35,18 +42,28 @@ interface MemberDetailDrawerProps {
   report?: ReportRecord;
   activities: ActivityItem[];
   payments: PaymentRecord[];
+  counsellingSessions?: CounsellingSession[];
   role: UserRole;
   onClose: () => void;
   onOpenAssessment: (memberId: string) => void;
   onOpenReport: (memberId: string) => void;
   onSendEmailConfirm: (member: Member, report?: ReportRecord) => void;
   onCreateCalendarConfirm: (member: Member, title: string, dateIso: string) => void;
+  onOpenGoogleMeetModal?: (opts: { member?: Member; session?: CounsellingSession }) => void;
   onToggleActivityDone: (activityId: string) => void;
-  onMemberUpdated: (member: Member) => void;
+  onMemberUpdated: (member: Member, updatedActivities?: ActivityItem[]) => void;
   onMemberErased: (member: Member) => void;
 }
 
-type ProfileTab = 'overview' | 'assessment' | 'reports' | 'timeline' | 'holistic' | 'payments' | 'privacy';
+type ProfileTab =
+  | 'overview'
+  | 'assessment'
+  | 'holistic'
+  | 'reports'
+  | 'counselling'
+  | 'timeline'
+  | 'payments'
+  | 'privacy';
 
 export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
   member,
@@ -54,12 +71,14 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
   report,
   activities,
   payments,
+  counsellingSessions = [],
   role,
   onClose,
   onOpenAssessment,
   onOpenReport,
   onSendEmailConfirm,
   onCreateCalendarConfirm,
+  onOpenGoogleMeetModal,
   onToggleActivityDone,
   onMemberUpdated,
   onMemberErased,
@@ -67,7 +86,39 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
   const [tab, setTab] = useState<ProfileTab>('overview');
   const [notesDraft, setNotesDraft] = useState(member?.notes || '');
   const [savingNotes, setSavingNotes] = useState(false);
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileDraft, setProfileDraft] = useState({
+    name: member?.name || '',
+    gender: (member?.gender || 'Male') as 'Male' | 'Female' | 'Other',
+    dob: member?.dob || '',
+    mobile: member?.mobile || '',
+    email: member?.email || '',
+    fatherName: member?.fatherName || '',
+    motherName: member?.motherName || '',
+    address: member?.address || member?.pob || '',
+    counsellor: member?.counsellor || '',
+    centre: member?.centre || '',
+  });
+  const [togglingClosed, setTogglingClosed] = useState(false);
   const [confirmErase, setConfirmErase] = useState(false);
+
+  useEffect(() => {
+    setNotesDraft(member?.notes || '');
+    setEditingProfile(false);
+    setProfileDraft({
+      name: member?.name || '',
+      gender: (member?.gender || 'Male') as 'Male' | 'Female' | 'Other',
+      dob: member?.dob || '',
+      mobile: member?.mobile || '',
+      email: member?.email || '',
+      fatherName: member?.fatherName || '',
+      motherName: member?.motherName || '',
+      address: member?.address || member?.pob || '',
+      counsellor: member?.counsellor || '',
+      centre: member?.centre || '',
+    });
+  }, [member?.id]);
 
   const memberActivities = useMemo(() => {
     if (!member) return [];
@@ -82,6 +133,13 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
       (p) => p.memberNo === member.memberNo || p.memberName.toLowerCase() === member.name.toLowerCase()
     );
   }, [payments, member]);
+
+  const memberSessions = useMemo(() => {
+    if (!member) return [];
+    return counsellingSessions
+      .filter((s) => s.memberId === member.id)
+      .sort((a, b) => `${a.scheduledDate} ${a.scheduledTime}`.localeCompare(`${b.scheduledDate} ${b.scheduledTime}`));
+  }, [counsellingSessions, member]);
 
   if (!member) return null;
 
@@ -112,7 +170,7 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
   const handleSaveNotes = async () => {
     setSavingNotes(true);
     try {
-      const res = await fetch(`/api/members/${member.id}`, {
+      const res = await apiFetch(`/api/members/${member.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ notes: notesDraft, actor: role, actorRole: role }),
@@ -126,12 +184,80 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
     }
   };
 
-  const handleDpdpExport = () => {
-    window.location.href = `/api/members/${member.id}/export`;
+  const handleSaveProfileDetails = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileDraft.name.trim()) return;
+    setSavingProfile(true);
+    try {
+      const addr = profileDraft.address.trim();
+      const res = await apiFetch(`/api/members/${member.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: profileDraft.name.trim(),
+          gender: profileDraft.gender,
+          dob: profileDraft.dob || undefined,
+          mobile: profileDraft.mobile.trim(),
+          email: profileDraft.email.trim(),
+          fatherName: profileDraft.fatherName.trim() || undefined,
+          motherName: profileDraft.motherName.trim() || undefined,
+          address: addr || undefined,
+          pob: addr || member.pob,
+          city: addr ? addr.split(',')[0].trim() || member.city : member.city,
+          counsellor: profileDraft.counsellor.trim() || undefined,
+          centre: profileDraft.centre.trim() || undefined,
+          actor: role,
+          actorRole: role,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        onMemberUpdated(json.member);
+        setEditingProfile(false);
+      }
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
+  const handleDpdpExport = async () => {
+    try {
+      await downloadAuthenticatedBlob(
+        `/api/members/${member.id}/export`,
+        `${member.memberNo.replace(/[^a-zA-Z0-9_-]/g, '_')}_dpdp_export.json`
+      );
+    } catch {
+      // ignore failed download safely
+    }
+  };
+
+  const handleToggleClosed = async () => {
+    setTogglingClosed(true);
+    try {
+      const nextClosed = !member.isClosed;
+      const res = await apiFetch(`/api/members/${member.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          isClosed: nextClosed,
+          closedReason: nextClosed
+            ? 'Marked Closed (no enquiry, action, or update needed)'
+            : undefined,
+          actor: role,
+          actorRole: role,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        onMemberUpdated(json.member, json.activities);
+      }
+    } finally {
+      setTogglingClosed(false);
+    }
   };
 
   const handleDpdpErase = async () => {
-    const res = await fetch(`/api/members/${member.id}`, { method: 'DELETE' });
+    const res = await apiFetch(`/api/members/${member.id}`, { method: 'DELETE' });
     if (res.ok) {
       const json = await res.json();
       setConfirmErase(false);
@@ -174,31 +300,58 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
         <div className="border-b border-[#E7DFCF] bg-white px-6 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onOpenAssessment(member.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                {assessment ? 'Open Assessment' : 'Start Assessment'}
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenReport(member.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#8A7F72] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1A1A1A] hover:bg-[#F3ECDD]"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                {report ? 'Open Report' : 'Report Studio'}
-              </button>
-              <button
-                type="button"
-                onClick={() => onSendEmailConfirm(member, report)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-3 py-1.5 text-[12.5px] font-medium text-[#1A1A1A] hover:border-[#6B1E24]"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#6B1E24]" />
-                Send via Gmail
-              </button>
-              {whatsappUrl && (
+              {hasCapability(role, 'assessment.read') ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenAssessment(member.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {assessment ? 'Open Assessment' : 'Start Assessment'}
+                </button>
+              ) : (
+                hasCapability(role, 'scan.submit') && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenAssessment(member.id)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+                  >
+                    <Camera className="h-3.5 w-3.5" />
+                    Submit / View Scans
+                  </button>
+                )
+              )}
+              {hasCapability(role, 'report.read') && (role !== 'Franchisee' || Boolean(member.sharedWithFranchiseAt)) && (
+                <button
+                  type="button"
+                  onClick={() => onOpenReport(member.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#8A7F72] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1A1A1A] hover:bg-[#F3ECDD]"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  {role === 'Franchisee' ? 'Open Shared Report' : report ? 'Open Report' : 'Report Studio'}
+                </button>
+              )}
+              {onOpenGoogleMeetModal && hasCapability(role, 'counselling.schedule') && (
+                <button
+                  type="button"
+                  onClick={() => onOpenGoogleMeetModal({ member })}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E7D4F] bg-[#2E7D4F]/10 px-3 py-1.5 text-[12.5px] font-medium text-[#2E7D4F] hover:bg-[#2E7D4F] hover:text-white"
+                >
+                  <Video className="h-3.5 w-3.5" />
+                  Schedule Google Meet
+                </button>
+              )}
+              {hasCapability(role, 'report.draft') && (
+                <button
+                  type="button"
+                  onClick={() => onSendEmailConfirm(member, report)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-3 py-1.5 text-[12.5px] font-medium text-[#1A1A1A] hover:border-[#6B1E24]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#6B1E24]" />
+                  Send via Gmail
+                </button>
+              )}
+              {whatsappUrl && hasCapability(role, 'member.edit') && (
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -218,13 +371,34 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
                   Call
                 </a>
               )}
+              {hasCapability(role, 'member.edit') && (
+                <button
+                  type="button"
+                  disabled={togglingClosed}
+                  onClick={handleToggleClosed}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12.5px] font-medium whitespace-nowrap ${
+                    member.isClosed
+                      ? 'border-[#2E7D4F]/40 bg-[#2E7D4F]/10 text-[#2E7D4F] hover:bg-[#2E7D4F] hover:text-white'
+                      : 'border-[#E7DFCF] bg-white text-[#6E655C] hover:border-[#6B1E24] hover:text-[#6B1E24]'
+                  }`}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {togglingClosed
+                    ? 'Updating…'
+                    : member.isClosed
+                    ? 'Reopen Client'
+                    : 'Close Client'}
+                </button>
+              )}
             </div>
 
             <div className="text-[12.5px] font-medium text-[#6E655C]">
               TAT:{' '}
               <span
                 className={
-                  tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
+                  tat.bucket === 'CLOSED'
+                    ? 'text-[#6E655C]'
+                    : tat.bucket === 'OVERDUE' || tat.bucket === 'DELAYED'
                     ? 'text-[#B42318]'
                     : tat.bucket === 'BEFORE' || tat.bucket === 'ON_TIME'
                     ? 'text-[#2E7D4F]'
@@ -235,6 +409,16 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
               </span>
             </div>
           </div>
+
+          {member.isClosed && (
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-3 py-2 text-[12.5px] text-[#4F1519]">
+              <span>
+                <strong>Closed Client Record</strong> ·{' '}
+                {member.closedReason || 'No enquiry needed, no action needed, and no pending updates.'}
+              </span>
+              <span className="font-mono-num text-[11.5px] text-[#6E655C]">0 active alerts</span>
+            </div>
+          )}
 
           {/* 8-Step Journey Stepper */}
           <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-8">
@@ -258,61 +442,195 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
         <div className="flex gap-1 overflow-x-auto border-b border-[#E7DFCF] bg-white px-6">
           {(
             [
-              ['overview', 'Overview'],
-              ['assessment', 'DMIT & 3D Brain'],
-              ['holistic', 'Astro & Numero'],
-              ['reports', 'Reports'],
-              ['timeline', `Timeline (${memberActivities.length})`],
-              ['payments', 'Payments'],
-              ['privacy', 'DPDP Privacy'],
+              ['overview', 'Overview', true],
+              ['assessment', 'DMIT & 3D Brain', hasCapability(role, 'assessment.read')],
+              ['holistic', 'Astro & Numero', hasCapability(role, 'assessment.read')],
+              ['reports', 'Reports', hasCapability(role, 'report.read') && (role !== 'Franchisee' || Boolean(member.sharedWithFranchiseAt))],
+              ['counselling', `Online Meet (${memberSessions.length})`, hasCapability(role, 'counselling.read')],
+              ['timeline', `Timeline (${memberActivities.length})`, hasCapability(role, 'activity.read')],
+              ['payments', 'Payments', hasCapability(role, 'payment.read')],
+              ['privacy', 'DPDP Privacy', hasCapability(role, 'member.erase') || hasCapability(role, 'member.export')],
             ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setTab(id)}
-              className={`shrink-0 border-b-2 px-3 py-2.5 text-[13px] font-medium transition ${
-                tab === id
-                  ? 'border-[#6B1E24] text-[#6B1E24]'
-                  : 'border-transparent text-[#6E655C] hover:text-[#1A1A1A]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+          )
+            .filter(([, , allowed]) => allowed)
+            .map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTab(id)}
+                className={`shrink-0 border-b-2 px-3 py-2.5 text-[13px] font-medium transition ${
+                  tab === id
+                    ? 'border-[#6B1E24] text-[#6B1E24]'
+                    : 'border-transparent text-[#6E655C] hover:text-[#1A1A1A]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
         </div>
 
         {/* Tab Content */}
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {tab === 'overview' && (
             <>
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E7DFCF] bg-white p-4 sm:grid-cols-3">
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">Date of Birth</p>
-                  <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.dob)}</p>
+              <div className="rounded-xl border border-[#E7DFCF] bg-white p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-display text-[15px] font-semibold text-[#1A1A1A]">
+                    Client Details
+                  </h4>
+                  {hasCapability(role, 'member.edit') && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingProfile((v) => !v)}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E7DFCF] bg-[#FAF6EF] px-2.5 py-1 text-[12px] font-medium text-[#6B1E24] hover:border-[#6B1E24]"
+                    >
+                      <Edit3 className="h-3.5 w-3.5" />
+                      {editingProfile ? 'Cancel' : 'Edit Details'}
+                    </button>
+                  )}
                 </div>
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">Place of Birth</p>
-                  <p className="font-medium text-[#1A1A1A]">{member.pob || member.city || '—'}</p>
-                </div>
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">Referred By</p>
-                  <p className="font-medium text-[#1A1A1A]">{member.referredBy || '—'}</p>
-                </div>
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">First Session</p>
-                  <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.firstSessionDate)}</p>
-                </div>
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">Report Given</p>
-                  <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.reportGivenDate)}</p>
-                </div>
-                <div>
-                  <p className="text-[12px] text-[#6E655C]">Counselling · BrainTap</p>
-                  <p className="font-mono-num font-medium text-[#1A1A1A]">
-                    {member.counsellingCount} · {member.brainTapCount}
-                  </p>
-                </div>
+
+                {editingProfile ? (
+                  <form onSubmit={handleSaveProfileDetails} className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-[13px]">
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Full Name *</label>
+                      <input
+                        type="text"
+                        required
+                        value={profileDraft.name}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, name: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Gender</label>
+                      <select
+                        value={profileDraft.gender}
+                        onChange={(e) =>
+                          setProfileDraft((p) => ({
+                            ...p,
+                            gender: e.target.value as 'Male' | 'Female' | 'Other',
+                          }))
+                        }
+                        className="w-full rounded-lg border border-[#E7DFCF] bg-white px-2.5 py-1.5"
+                      >
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Date of Birth</label>
+                      <input
+                        type="date"
+                        value={profileDraft.dob}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, dob: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Mobile</label>
+                      <input
+                        type="tel"
+                        value={profileDraft.mobile}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, mobile: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Email</label>
+                      <input
+                        type="email"
+                        value={profileDraft.email}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, email: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Address / City</label>
+                      <input
+                        type="text"
+                        value={profileDraft.address}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, address: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Father&apos;s Name</label>
+                      <input
+                        type="text"
+                        value={profileDraft.fatherName}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, fatherName: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Mother&apos;s Name</label>
+                      <input
+                        type="text"
+                        value={profileDraft.motherName}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, motherName: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Counsellor</label>
+                      <input
+                        type="text"
+                        value={profileDraft.counsellor}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, counsellor: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] text-[#6E655C]">Centre</label>
+                      <input
+                        type="text"
+                        value={profileDraft.centre}
+                        onChange={(e) => setProfileDraft((p) => ({ ...p, centre: e.target.value }))}
+                        className="w-full rounded-lg border border-[#E7DFCF] px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div className="sm:col-span-2 flex justify-end gap-2 pt-1">
+                      <button
+                        type="submit"
+                        disabled={savingProfile}
+                        className="rounded-lg bg-[#6B1E24] px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#4F1519] disabled:opacity-50"
+                      >
+                        {savingProfile ? 'Saving…' : 'Save Details'}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">Date of Birth</p>
+                      <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.dob)}</p>
+                    </div>
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">Place of Birth / Address</p>
+                      <p className="font-medium text-[#1A1A1A]">{member.address || member.pob || member.city || '—'}</p>
+                    </div>
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">Referred By</p>
+                      <p className="font-medium text-[#1A1A1A]">{member.referredBy || '—'}</p>
+                    </div>
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">First Session</p>
+                      <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.firstSessionDate)}</p>
+                    </div>
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">Report Given</p>
+                      <p className="font-medium text-[#1A1A1A]">{formatDateIN(member.reportGivenDate)}</p>
+                    </div>
+                    <div>
+                      <p className="text-[12px] text-[#6E655C]">Counselling · BrainTap</p>
+                      <p className="font-mono-num font-medium text-[#1A1A1A]">
+                        {member.counsellingCount} · {member.brainTapCount}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {member.testimonial && (
@@ -324,33 +642,35 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#E7DFCF] bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-display text-[15px] font-semibold text-[#1A1A1A]">
-                    Session &amp; Follow-up Notes
-                  </h4>
-                  <button
-                    type="button"
-                    onClick={handleSaveNotes}
-                    disabled={savingNotes}
-                    className="rounded-md bg-[#6B1E24] px-3 py-1 text-[12px] font-medium text-white hover:bg-[#4F1519]"
-                  >
-                    {savingNotes ? 'Saving…' : 'Save Notes'}
-                  </button>
+              {hasCapability(role, 'member.edit') && (
+                <div className="rounded-xl border border-[#E7DFCF] bg-white p-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-display text-[15px] font-semibold text-[#1A1A1A]">
+                      Session &amp; Follow-up Notes
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={handleSaveNotes}
+                      disabled={savingNotes}
+                      className="rounded-md bg-[#6B1E24] px-3 py-1 text-[12px] font-medium text-white hover:bg-[#4F1519]"
+                    >
+                      {savingNotes ? 'Saving…' : 'Save Notes'}
+                    </button>
+                  </div>
+                  <textarea
+                    rows={4}
+                    value={notesDraft}
+                    onChange={(e) => setNotesDraft(e.target.value)}
+                    placeholder="Record counselling reflections, family observations, or follow-up context…"
+                    className="mt-2.5 w-full rounded-lg border border-[#E7DFCF] p-3 text-[13.5px] outline-none focus:border-[#6B1E24]"
+                  />
+                  {member.followUpRemarks && (
+                    <p className="mt-2 text-[12.5px] text-[#6E655C]">
+                      Tracker Follow-up Note: {member.followUpRemarks}
+                    </p>
+                  )}
                 </div>
-                <textarea
-                  rows={4}
-                  value={notesDraft}
-                  onChange={(e) => setNotesDraft(e.target.value)}
-                  placeholder="Record counselling reflections, family observations, or follow-up context…"
-                  className="mt-2.5 w-full rounded-lg border border-[#E7DFCF] p-3 text-[13.5px] outline-none focus:border-[#6B1E24]"
-                />
-                {member.followUpRemarks && (
-                  <p className="mt-2 text-[12.5px] text-[#6E655C]">
-                    Tracker Follow-up Note: {member.followUpRemarks}
-                  </p>
-                )}
-              </div>
+              )}
             </>
           )}
 
@@ -512,6 +832,90 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
             </div>
           )}
 
+          {tab === 'counselling' && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[13px] text-[#6E655C]">
+                  Integrated Google Meet online counselling sessions for {member.name}
+                </p>
+                {onOpenGoogleMeetModal && hasCapability(role, 'counselling.schedule') && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenGoogleMeetModal({ member })}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+                  >
+                    <Video className="h-3.5 w-3.5" />
+                    Schedule Google Meet
+                  </button>
+                )}
+              </div>
+
+              {memberSessions.length === 0 ? (
+                <div className="rounded-xl border border-[#E7DFCF] bg-white p-6 text-center text-[13px] text-[#6E655C]">
+                  No Google Meet counselling sessions scheduled yet for {member.name}.
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {memberSessions.map((sess) => (
+                    <div
+                      key={sess.id}
+                      className="rounded-xl border border-[#E7DFCF] bg-white p-4 space-y-2.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="font-semibold text-[14px] text-[#1A1A1A]">
+                            Session #{sess.sessionNumber} · {formatDateIN(sess.scheduledDate)} at {sess.scheduledTime} IST
+                          </p>
+                          <p className="text-[12px] text-[#6E655C]">
+                            Counsellor: {sess.counsellorName} · Duration: {sess.durationMinutes} min · Status:{' '}
+                            <strong
+                              className={
+                                sess.status === 'Completed'
+                                  ? 'text-[#2E7D4F]'
+                                  : sess.status === 'Cancelled'
+                                  ? 'text-[#B42318]'
+                                  : 'text-[#6B1E24]'
+                              }
+                            >
+                              {sess.status}
+                            </strong>
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {sess.meetUrl && (
+                            <a
+                              href={sess.meetUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#2E7D4F] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#246640]"
+                            >
+                              Join Meet
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                          {onOpenGoogleMeetModal && hasCapability(role, 'counselling.schedule') && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenGoogleMeetModal({ member, session: sess })}
+                              className="rounded-lg border border-[#6B1E24] px-3 py-1.5 text-[12px] font-medium text-[#6B1E24] hover:bg-[#F3E6E4]"
+                            >
+                              Open Studio
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                      {sess.notes && (
+                        <p className="rounded-lg bg-[#FAF6EF] p-2.5 text-[12.5px] text-[#4F1519]">
+                          {sess.notes}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {tab === 'timeline' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -617,16 +1021,18 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={handleDpdpExport}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#8A7F72] px-4 py-2 text-[13px] font-medium text-[#1A1A1A] hover:bg-[#F3ECDD]"
-                >
-                  <Download className="h-4 w-4" />
-                  Export Member Data JSON
-                </button>
+                {hasCapability(role, 'member.export') && (
+                  <button
+                    type="button"
+                    onClick={handleDpdpExport}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#8A7F72] px-4 py-2 text-[13px] font-medium text-[#1A1A1A] hover:bg-[#F3ECDD]"
+                  >
+                    <Download className="h-4 w-4" />
+                    Export Member Data JSON
+                  </button>
+                )}
 
-                {!confirmErase ? (
+                {hasCapability(role, 'member.erase') && (!confirmErase ? (
                   <button
                     type="button"
                     onClick={() => setConfirmErase(true)}
@@ -655,7 +1061,7 @@ export const MemberDetailDrawer: React.FC<MemberDetailDrawerProps> = ({
                       Cancel
                     </button>
                   </div>
-                )}
+                ))}
               </div>
             </div>
           )}

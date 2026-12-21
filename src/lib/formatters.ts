@@ -149,11 +149,15 @@ export function addDaysISO(iso: string, days: number): string {
 }
 
 export function computeTatMetrics(
-  member: Pick<Member, 'firstSessionDate' | 'reportGivenDate' | 'serviceTaken'>,
+  member: Pick<Member, 'firstSessionDate' | 'reportGivenDate' | 'serviceTaken' | 'isClosed'>,
   targetDays = 3,
   promiseDays = 5,
   referenceTodayIso = toIsoDate(new Date())
 ): { tatDays: number | null; bucket: TatBucket; label: string } {
+  if (member.isClosed) {
+    return { tatDays: null, bucket: 'CLOSED', label: 'Closed · No Action' };
+  }
+
   const service = (member.serviceTaken || '').toLowerCase();
   const isReportService =
     !service ||

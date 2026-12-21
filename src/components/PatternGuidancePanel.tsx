@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Eye, EyeOff, Hand, Search, X } from 'lucide-react';
+import { BookOpen, Eye, EyeOff, Images, Search, X } from 'lucide-react';
 import type { FingerCode, PatternCode } from '../types/ekasa.ts';
 import { PATTERN_CATALOG, PATTERN_CODES } from '../lib/patternData.ts';
 import { PATTERN_GUIDANCE_ASSETS } from '../lib/patternGuidanceAssets.ts';
@@ -8,12 +8,14 @@ interface PatternGuidancePanelProps {
   activeFingerCode: FingerCode;
   selectedPattern: PatternCode;
   onSelectPattern: (code: PatternCode) => void;
+  onOpenPatternGallery?: () => void;
 }
 
 export const PatternGuidancePanel: React.FC<PatternGuidancePanelProps> = ({
   activeFingerCode,
   selectedPattern,
   onSelectPattern,
+  onOpenPatternGallery,
 }) => {
   const [showOverlay, setShowOverlay] = useState(true);
   const [atlasOpen, setAtlasOpen] = useState(false);
@@ -106,92 +108,68 @@ export const PatternGuidancePanel: React.FC<PatternGuidancePanelProps> = ({
   };
 
   return (
-    <div className="space-y-4 rounded-xl border border-[#E7DFCF] bg-white p-4">
+    <div className="space-y-3 pt-4 border-t border-[#E7DFCF]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 className="font-display text-[16px] font-semibold text-[#1A1A1A]">
-            PPT Pattern Guidance
-          </h3>
-          <p className="text-[12px] text-[#6E655C]">{asset.pptSlideRef}</p>
+        <div className="flex items-center gap-2 text-[12px] text-[#6E655C]">
+          <span className="font-semibold text-[#1A1A1A]">Pattern Reference</span>
+          <span aria-hidden="true">·</span>
+          <span>{asset.pptSlideRef}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setShowOverlay((s) => !s)}
-            className="inline-flex items-center gap-1 rounded-md border border-[#E7DFCF] bg-[#FAF6EF] px-2.5 py-1 text-[11.5px] font-medium text-[#1A1A1A] hover:border-[#6B1E24]"
+            className="inline-flex items-center gap-1 rounded-md border border-[#E7DFCF] bg-[#FAF6EF] px-2 py-1 text-[11.5px] font-medium text-[#1A1A1A] hover:border-[#6B1E24] whitespace-nowrap"
             title="Toggle Center & Delta anatomical markers"
           >
-            {showOverlay ? <Eye className="h-3.5 w-3.5 text-[#6B1E24]" /> : <EyeOff className="h-3.5 w-3.5" />}
-            Core/Delta
+            {showOverlay ? <Eye className="h-3 w-3 text-[#6B1E24]" /> : <EyeOff className="h-3 w-3" />}
+            Pins
           </button>
+          {onOpenPatternGallery && (
+            <button
+              type="button"
+              onClick={onOpenPatternGallery}
+              className="inline-flex items-center gap-1 rounded-md border border-[#6B1E24]/30 bg-[#F3E6E4] px-2 py-1 text-[11.5px] font-medium text-[#6B1E24] hover:bg-[#6B1E24] hover:text-white whitespace-nowrap transition"
+            >
+              <Images className="h-3 w-3" />
+              Gallery
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setAtlasOpen(true)}
-            className="inline-flex items-center gap-1 rounded-md bg-[#4F1519] px-2.5 py-1 text-[11.5px] font-medium text-[#C9A227] hover:bg-[#6B1E24]"
+            className="inline-flex items-center gap-1 rounded-md bg-[#4F1519] px-2 py-1 text-[11.5px] font-medium text-[#C9A227] hover:bg-[#6B1E24] whitespace-nowrap"
           >
-            <BookOpen className="h-3.5 w-3.5" />
-            All 20 PPT Slides
+            <BookOpen className="h-3 w-3" />
+            All 20
           </button>
         </div>
       </div>
 
-      {/* Primary Selected Realistic Pattern Card */}
-      <div className="rounded-xl border border-[#E7DFCF] bg-[#FAF6EF] p-3.5">
-        <div className="flex items-start gap-3.5">
-          {renderRealisticThumb(selectedPattern, 'h-28 w-28 shrink-0', showOverlay)}
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#6B1E24]">
-              <span className="font-mono-num font-bold">{meta.code}</span>
-              <span aria-hidden="true">·</span>
-              <span>{meta.family}</span>
-              <span aria-hidden="true">·</span>
-              <span>DISC {meta.discGroup}</span>
-            </div>
-            <h4 className="mt-0.5 font-display text-[16.5px] font-semibold leading-snug text-[#1A1A1A]">
-              {meta.name}
-            </h4>
-            <p className="mt-1 text-[12px] font-medium text-[#1A1A1A]">
-              {asset.coreCountLabel} · {asset.deltaCountLabel}
-            </p>
-            <p className="mt-1 text-[11.5px] text-[#6E655C]">
-              Legend: <span className="font-semibold text-[#6B1E24]">● Center of Finger (Core)</span> ·{' '}
-              <span className="font-semibold text-[#B7791F]">▲ Delta (Triradius)</span>
-            </p>
+      {/* Compact Reference Card */}
+      <div className="flex items-start gap-3 rounded-lg bg-[#FAF6EF] p-3">
+        {renderRealisticThumb(selectedPattern, 'h-20 w-20 shrink-0', showOverlay)}
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#6B1E24]">
+            <span className="font-mono-num font-bold">{meta.code}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-[#1A1A1A]">{meta.name}</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-[#6E655C]">{meta.family}</span>
           </div>
-        </div>
-
-        <ul className="mt-3 space-y-1 border-t border-[#E7DFCF] pt-2.5 text-[12px] text-[#1A1A1A]">
-          {asset.howToIdentify.map((rule, idx) => (
-            <li key={idx} className="flex gap-1.5">
-              <span className="font-mono-num font-semibold text-[#6B1E24]">{idx + 1}.</span>
-              <span>{rule}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Hand Orientation Diagnostic Note */}
-      <div className="flex items-start gap-2 rounded-lg border border-[#E7DFCF] bg-white p-3 text-[12px] text-[#6E655C]">
-        <Hand className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1E24]" />
-        <div>
-          <p className="font-semibold text-[#1A1A1A]">
-            Active Finger: {activeFingerCode} ({isLeftHand ? 'Left Hand' : 'Right Hand'})
+          <p className="text-[11.5px] text-[#6E655C]">
+            {asset.coreCountLabel} · {asset.deltaCountLabel} · {isLeftHand ? 'Left Hand' : 'Right Hand'}
           </p>
-          <p className="mt-0.5">
-            {isLeftHand
-              ? 'Left Hand Orientation: Loop opening LEFT (pinky) = L Ulnar · opening RIGHT (thumb) = R Radial.'
-              : 'Right Hand Orientation: Loop opening RIGHT (pinky) = L Ulnar · opening LEFT (thumb) = R Radial.'}
+          <p className="text-[12px] leading-snug text-[#1A1A1A]">
+            {asset.howToIdentify[0]}
           </p>
-          <p className="mt-1 text-[#4F1519]">{asset.handOrientationNote}</p>
         </div>
       </div>
 
-      {/* Nearest Confusing Alternatives (Click to Switch) */}
-      <div>
-        <p className="mb-2 text-[12px] font-semibold text-[#6E655C]">
-          Compare Nearest Lookalikes (Click to Select)
-        </p>
-        <div className="grid grid-cols-3 gap-2">
+      {/* Lookalikes Strip */}
+      <div className="flex items-center gap-2">
+        <span className="shrink-0 text-[11.5px] text-[#6E655C]">Similar:</span>
+        <div className="grid flex-1 grid-cols-3 gap-2">
           {asset.lookalikes.map((altCode) => {
             const altMeta = PATTERN_CATALOG[altCode];
             const isSel = altCode === selectedPattern;
@@ -200,19 +178,17 @@ export const PatternGuidancePanel: React.FC<PatternGuidancePanelProps> = ({
                 key={altCode}
                 type="button"
                 onClick={() => onSelectPattern(altCode)}
-                className={`flex flex-col items-center rounded-lg border p-2 text-center transition ${
+                className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition ${
                   isSel
                     ? 'border-[#6B1E24] bg-[#F3E6E4]'
-                    : 'border-[#E7DFCF] bg-[#FAF6EF] hover:border-[#8A7F72]'
+                    : 'border-[#E7DFCF] bg-white hover:border-[#8A7F72]'
                 }`}
               >
-                {renderRealisticThumb(altCode, 'h-16 w-16', showOverlay)}
-                <span className="mt-1.5 font-mono-num text-[12px] font-bold text-[#6B1E24]">
-                  {altCode}
-                </span>
-                <span className="line-clamp-1 text-[11px] text-[#1A1A1A]">
-                  {altMeta.name}
-                </span>
+                {renderRealisticThumb(altCode, 'h-8 w-8 shrink-0', false)}
+                <div className="min-w-0">
+                  <p className="font-mono-num text-[11.5px] font-bold text-[#6B1E24]">{altCode}</p>
+                  <p className="truncate text-[10.5px] text-[#6E655C]">{altMeta.name}</p>
+                </div>
               </button>
             );
           })}

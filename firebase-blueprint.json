@@ -1,0 +1,400 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated EKASA staff or counsellor profile keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Admin", "Counsellor", "Operator", "Front desk", "Accounts", "Franchisee", "Viewer"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Multi-turn Gemini Counsellor & Analysis chat thread owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "persona": {
+          "type": "string",
+          "enum": ["counsellor", "biometrics", "followup", "astrology"]
+        },
+        "modelTier": {
+          "type": "string",
+          "enum": ["deep", "complex", "general", "fast"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "memberContextName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "persona", "modelTier", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a user's persistent Gemini chat session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "modelUsed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "sessionId", "sender", "text", "modelUsed", "createdAt"]
+    },
+    "VoiceLog": {
+      "title": "VoiceLog",
+      "description": "Summary and transcript metadata from a real-time Gemini Live voice session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "persona": {
+          "type": "string",
+          "enum": ["counsellor", "biometrics", "followup", "astrology"]
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Zephyr", "Kore", "Puck", "Charon", "Fenrir"]
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "transcriptCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "persona",
+        "voiceName",
+        "durationSec",
+        "summary",
+        "transcriptCount",
+        "createdAt"
+      ]
+    },
+    "WorkspaceRecord": {
+      "title": "WorkspaceRecord",
+      "description": "Cloud-synced EKASA member summary record owned by the authenticated counsellor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "serviceTaken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Captured", "Analysed", "Approved", "Report Sent", "Closed"]
+        },
+        "assessmentSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "tfrc": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "memberNo",
+        "name",
+        "city",
+        "serviceTaken",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EkasaWorkspaceRoot": {
+      "title": "EkasaWorkspaceRoot",
+      "description": "Root workspace ownership document anchoring persistent EKASA cloud records.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "EkasaCloudDoc": {
+      "title": "EkasaCloudDoc",
+      "description": "Persistent native-Map EKASA domain document (member, assessment, report, session, activity, payment, prospect, or settings).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "record": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "label", "clientUpdatedAt", "record", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and non-privileged role metadata; read/write limited to owner or verified Admin."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User's multi-turn Gemini chatbot conversation threads."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chronological messages inside a chat session."
+    },
+    "/users/{userId}/voiceLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VoiceLog" },
+      "description": "Saved transcripts & durations from Gemini Live voice sessions."
+    },
+    "/workspaceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/WorkspaceRecord" },
+      "description": "Cloud-persisted EKASA member tracking snapshots synced to Firestore."
+    },
+    "/ekasaWorkspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/EkasaWorkspaceRoot" },
+      "description": "Workspace root document anchoring full cloud persistence for EKASA."
+    },
+    "/ekasaWorkspaces/{workspaceId}/members/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Full persisted EKASA member profiles including DMIT output and EKASA narrative report."
+    },
+    "/ekasaWorkspaces/{workspaceId}/assessments/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted biometric pattern/RC, ATD, DMIT engine results, astrology, and numerology records."
+    },
+    "/ekasaWorkspaces/{workspaceId}/reports/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted Reports Studio workflow drafts, approvals, versions, and notes."
+    },
+    "/ekasaWorkspaces/{workspaceId}/sessions/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted Google Meet online counselling sessions."
+    },
+    "/ekasaWorkspaces/{workspaceId}/activities/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted follow-up and counselling activity milestones."
+    },
+    "/ekasaWorkspaces/{workspaceId}/payments/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted payment ledger entries."
+    },
+    "/ekasaWorkspaces/{workspaceId}/prospects/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted prospect pipeline records."
+    },
+    "/ekasaWorkspaces/{workspaceId}/settings/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted EKASA platform configuration."
+    },
+    "/ekasaWorkspaces/{workspaceId}/slotRequests/{recordId}": {
+      "schema": { "$ref": "#/entities/EkasaCloudDoc" },
+      "description": "Persisted client booking requests for Counselling and BrainTap slots."
+    }
+  }
+}

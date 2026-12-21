@@ -2,21 +2,28 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Download,
+  Edit3,
   FileCheck2,
   History,
   Mail,
   MessageCircle,
-  Printer,
   QrCode,
   Search,
+  Share2,
   ShieldCheck,
+  Sparkles,
   Upload,
   Wand2,
   X,
 } from 'lucide-react';
 import type {
   Assessment,
+  DmitEngineInputPayload,
+  FingerCode,
+  GeneratedEkasaReport,
   Member,
+  PatternCode,
   ReportRecord,
   ReportTemplateType,
   ReportWorkflowStatus,
@@ -34,7 +41,15 @@ import {
   recommendTemplateForMember,
 } from '../lib/reportTemplates.ts';
 import { formatDateIN } from '../lib/formatters.ts';
+import { buildDmitSavedPrintHtml } from '../lib/dmitReportPrint.ts';
+import { buildEkasaGeneratedPrintHtml } from '../lib/ekasaReportPrint.ts';
+import { downloadHtmlAsPdf } from '../lib/pdfDownload.ts';
+import { computeDMIT } from '../lib/dmitEngineBridge.ts';
 import { ApwLogo } from '../components/ApwLogo.tsx';
+import { DmitPrintableReport } from '../components/DmitPrintableReport.tsx';
+import { EkasaReportEditor } from '../components/EkasaReportEditor.tsx';
+import { hasCapability, isClientReportDone } from '../lib/permissions.ts';
+import { apiFetch } from '../lib/apiClient.ts';
 
 interface ReportsStudioPageProps {
   members: Member[];
@@ -44,6 +59,11 @@ interface ReportsStudioPageProps {
   selectedMemberId?: string;
   role: UserRole;
   onReportSaved: (report: ReportRecord, updatedMember?: Member) => void;
+  onMemberUpdated?: (
+    updatedMember: Member,
+    updatedAssessment?: Assessment,
+    updatedReport?: ReportRecord
+  ) => void;
   onSendEmailConfirm: (member: Member, report: ReportRecord) => void;
 }
 
@@ -55,16 +75,51 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
   selectedMemberId,
   role,
   onReportSaved,
+  onMemberUpdated,
   onSendEmailConfirm,
 }) => {
-  const activeMembers = useMemo(() => members.filter((m) => !m.dpdpDeleted), [members]);
-  const [memberId, setMemberId] = useState<string>(
-    selectedMemberId || reports[0]?.memberId || activeMembers[0]?.id || ''
-  );
+  const isFranchisee = role === 'Franchisee';
+  const activeMembers = useMemo(() => {
+    const list = members.filter((m) => !m.dpdpDeleted && (!isFranchisee || Boolean(m.sharedWithFranchiseAt)));
+    const hasDmit = (m: Member) =>
+      Boolean(m.dmitReport || assessments.some((a) => a.memberId === m.id && a.dmitReport));
+    const hasCustomRecord = (m: Member) =>
+      m.sno > 277 ||
+      assessments.some((a) => a.memberId === m.id) ||
+      reports.some((r) => r.memberId === m.id);
+    return [...list].sort((a, b) => {
+      const aScore = (a.ekasaReport ? 4 : 0) + (hasDmit(a) ? 2 : 0) + (hasCustomRecord(a) ? 1 : 0);
+      const bScore = (b.ekasaReport ? 4 : 0) + (hasDmit(b) ? 2 : 0) + (hasCustomRecord(b) ? 1 : 0);
+      if (aScore !== bScore) return bScore - aScore;
+      if (aScore > 0) {
+        return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+      }
+      return 0;
+    });
+  }, [members, assessments, reports, isFranchisee]);
+
+  const defaultMemberId = useMemo(() => {
+    const withDmit =
+      activeMembers.find((m) => m.dmitReport) ||
+      activeMembers.find((m) => assessments.some((a) => a.memberId === m.id && a.dmitReport));
+    return (
+      selectedMemberId ||
+      withDmit?.id ||
+      reports[0]?.memberId ||
+      activeMembers[0]?.id ||
+      ''
+    );
+  }, [selectedMemberId, activeMembers, assessments, reports]);
+
+  const [memberId, setMemberId] = useState<string>(defaultMemberId);
 
   useEffect(() => {
-    if (selectedMemberId) setMemberId(selectedMemberId);
-  }, [selectedMemberId]);
+    if (selectedMemberId) {
+      setMemberId(selectedMemberId);
+    } else if ((!memberId || !activeMembers.some((m) => m.id === memberId)) && defaultMemberId) {
+      setMemberId(defaultMemberId);
+    }
+  }, [selectedMemberId, defaultMemberId, memberId, activeMembers]);
 
   const member = useMemo(
     () => activeMembers.find((m) => m.id === memberId) || activeMembers[0],
@@ -81,7 +136,10 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
     [reports, member]
   );
 
-  const [templateType, setTemplateType] = useState<ReportTemplateType>('EKASA Flower');
+  const savedDmitReport = assessment?.dmitReport || member?.dmitReport;
+  const savedDmitInput = assessment?.dmitInput || member?.dmitInput;
+
+  const [templateType, setTemplateType] = useState<ReportTemplateType>('DMIT Report');
   const [counsellorNotes, setCounsellorNotes] = useState('');
   const [parentNote, setParentNote] = useState('');
   const [remedialText, setRemedialText] = useState('');
@@ -89,6 +147,15 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
   const [qrSvg, setQrSvg] = useState('');
   const [saving, setSaving] = useState(false);
   const [aiDrafting, setAiDrafting] = useState(false);
+  const [ekasaGenerating, setEkasaGenerating] = useState(false);
+  const [manualScaffolding, setManualScaffolding] = useState(false);
+  const [ekasaEditorTab, setEkasaEditorTab] = useState<'preview' | 'edit'>('preview');
+  const [quotaFallbackSuggested, setQuotaFallbackSuggested] = useState(false);
+  const [ekasaSaving, setEkasaSaving] = useState(false);
+  const [pdfDownloading, setPdfDownloading] = useState(false);
+  const [computingDmit, setComputingDmit] = useState(false);
+  const [sharingFranchise, setSharingFranchise] = useState(false);
+  const [activeOutputTab, setActiveOutputTab] = useState<'dmit_or_template' | 'ekasa'>('dmit_or_template');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
@@ -98,16 +165,21 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
   const [verifyLoading, setVerifyLoading] = useState(false);
   const [verifyResult, setVerifyResult] = useState<Record<string, unknown> | null>(null);
 
+  // Sync template/notes when member, assessment, or saved report changes
   useEffect(() => {
     if (!member) return;
     if (existingReport) {
-      setTemplateType(existingReport.templateType);
+      const reportIsOlderThanDmit =
+        Boolean(savedDmitReport) &&
+        Boolean(assessment?.updatedAt) &&
+        (!existingReport.updatedAt || existingReport.updatedAt < assessment!.updatedAt);
+      setTemplateType(reportIsOlderThanDmit ? 'DMIT Report' : existingReport.templateType);
       setCounsellorNotes(existingReport.counsellorNotes);
       setParentNote(existingReport.parentNote);
       setRemedialText(existingReport.remedialPlan.join('\n'));
       setCoverPhotoUrl(existingReport.coverPhotoUrl || member.photoDataUrl);
     } else {
-      setTemplateType(recommendTemplateForMember(member));
+      setTemplateType(savedDmitReport ? 'DMIT Report' : recommendTemplateForMember(member));
       setCounsellorNotes(
         assessment?.dmitResults
           ? `Holistic assessment reflects ${assessment.dmitResults.disc.label} temperament with ${assessment.dmitResults.vak.primary} learning preference and strong ${assessment.dmitResults.streams.recommended} orientation.`
@@ -117,9 +189,16 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
       setRemedialText(buildDefaultRemedialPlan(assessment?.dmitResults).join('\n'));
       setCoverPhotoUrl(member.photoDataUrl);
     }
+  }, [member?.id, member?.updatedAt, existingReport?.updatedAt, assessment?.updatedAt, savedDmitReport]);
+
+  // Reset transient banners & tab only when user switches to a different member
+  useEffect(() => {
+    setActiveOutputTab('dmit_or_template');
+    setEkasaEditorTab('preview');
+    setQuotaFallbackSuggested(false);
     setErrorMsg(null);
     setStatusMsg(null);
-  }, [member?.id, existingReport, assessment?.dmitResults]);
+  }, [member?.id]);
 
   const activeReportNo =
     existingReport?.reportNo ||
@@ -152,7 +231,7 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
     setErrorMsg(null);
     setStatusMsg(null);
     try {
-      const res = await fetch('/api/reports', {
+      const res = await apiFetch('/api/reports', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -198,7 +277,7 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
             .slice(0, 3)
             .map((m) => `${m.label} (${m.pct}%)`)
         : [];
-      const res = await fetch('/api/ai/notes-assist', {
+      const res = await apiFetch('/api/ai/notes-assist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -227,45 +306,249 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
     }
   };
 
-  const handlePrintPdf = () => {
+  const triggerPdfDownload = async (html: string, filenameBase: string) => {
+    setPdfDownloading(true);
+    setErrorMsg(null);
+    try {
+      const savedFile = await downloadHtmlAsPdf(html, filenameBase);
+      setStatusMsg(`Downloaded PDF: ${savedFile}`);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? `PDF generation failed: ${err.message}` : 'Could not download PDF.'
+      );
+    } finally {
+      setPdfDownloading(false);
+    }
+  };
+
+  const handleComputeDmitFromSavedFingers = async () => {
+    if (!member || !assessment?.fingers) return;
+    setComputingDmit(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    try {
+      const fingerCodes: FingerCode[] = ['L1', 'L2', 'L3', 'L4', 'L5', 'R1', 'R2', 'R3', 'R4', 'R5'];
+      const engineFingers = {} as DmitEngineInputPayload['fingers'];
+      for (const code of fingerCodes) {
+        const f = assessment.fingers[code];
+        engineFingers[code] = {
+          pattern: (f?.pattern || 'L') as PatternCode,
+          rc: Number(f?.rc ?? 14),
+        };
+      }
+      const engineInput: DmitEngineInputPayload = {
+        name: member.name,
+        gender: member.gender === 'Female' ? 'Female' : 'Male',
+        dob: member.dob || '',
+        reportDate: member.reportDate || new Date().toISOString().slice(0, 10),
+        clientCode: member.memberNo || '',
+        fatherName: member.fatherName || '',
+        motherName: member.motherName || '',
+        mobile: member.mobile || '',
+        email: member.email || '',
+        address: member.address || member.city || '',
+        counsellor: member.counsellor || '',
+        centre: member.centre || 'Arch Point Wellness',
+        atdLeft: Number(assessment.atd?.leftDeg ?? 40),
+        atdRight: Number(assessment.atd?.rightDeg ?? 40),
+        fingers: engineFingers,
+      };
+      const computed = computeDMIT(engineInput);
+      const res = await apiFetch('/api/assessments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          memberId: member.id,
+          fingers: assessment.fingers,
+          atd: assessment.atd,
+          dmitInput: engineInput,
+          dmitReport: computed,
+          lock: assessment.locked,
+          actor: role,
+          actorRole: role,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setErrorMsg(json.error || 'Could not compute DMIT report.');
+        return;
+      }
+      if (json.member && onMemberUpdated) {
+        onMemberUpdated(json.member, json.assessment, json.report);
+      }
+      setTemplateType('DMIT Report');
+      setStatusMsg(`Calculated and saved the 439-row DMIT Report for ${member.name}.`);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to compute DMIT report.');
+    } finally {
+      setComputingDmit(false);
+    }
+  };
+
+  const handleGenerateEkasaReport = async () => {
+    if (!member || !savedDmitReport) return;
+    setEkasaGenerating(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    setQuotaFallbackSuggested(false);
+    try {
+      const res = await apiFetch('/api/ai/generate-ekasa-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          memberId: member.id,
+          reportNo: activeReportNo,
+          actor: role,
+          actorRole: role,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        const msg = String(json.error || 'Could not generate EKASA report.');
+        setErrorMsg(msg);
+        if (
+          json.code === 'GEMINI_QUOTA_EXCEEDED' ||
+          res.status === 429 ||
+          /quota|rate[- ]limit|429|resource_exhausted/i.test(msg)
+        ) {
+          setQuotaFallbackSuggested(true);
+        }
+        return;
+      }
+      if (json.member && onMemberUpdated) {
+        onMemberUpdated(json.member);
+      }
+      setEkasaEditorTab('preview');
+      setActiveOutputTab('ekasa');
+      setStatusMsg(`Generated editable EKASA report for ${member.name} and saved it to their member record.`);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Network error generating EKASA report.');
+    } finally {
+      setEkasaGenerating(false);
+    }
+  };
+
+  const handleOpenManualEkasaEditor = async () => {
     if (!member) return;
-    const html = buildReportPrintHtml(
-      member,
-      existingReport || {
-        id: 'preview',
-        reportNo: activeReportNo,
-        memberId: member.id,
-        memberNo: member.memberNo,
-        memberName: member.name,
-        templateType,
-        status: 'Draft',
-        counsellorNotes,
-        parentNote,
-        remedialPlan,
-        bannedTermWarnings: bannedWarnings,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        versions: [],
-      },
-      assessment?.dmitResults,
-      qrSvg
-    );
-    const iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
-    iframe.style.border = '0';
-    document.body.appendChild(iframe);
-    iframe.contentDocument?.open();
-    iframe.contentDocument?.write(html);
-    iframe.contentDocument?.close();
-    setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-      setTimeout(() => document.body.removeChild(iframe), 1200);
-    }, 250);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    setQuotaFallbackSuggested(false);
+
+    if (member.ekasaReport) {
+      setEkasaEditorTab('edit');
+      setActiveOutputTab('ekasa');
+      setStatusMsg(`Opened manual section-by-section EKASA editor for ${member.name} (no AI required).`);
+      return;
+    }
+
+    setManualScaffolding(true);
+    try {
+      const res = await apiFetch(`/api/members/${encodeURIComponent(member.id)}/ekasa-report/manual-scaffold`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reportNo: activeReportNo }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setErrorMsg(json.error || 'Could not initialize manual EKASA report editor.');
+        return;
+      }
+      if (json.member && onMemberUpdated) {
+        onMemberUpdated(json.member);
+      }
+      setEkasaEditorTab('edit');
+      setActiveOutputTab('ekasa');
+      setStatusMsg(
+        `Initialized editable 28-page EKASA report from ${member.name}'s DMIT, Astrology & Numerology metrics. Edit any section below and click Save Changes.`
+      );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Network error opening manual EKASA editor.');
+    } finally {
+      setManualScaffolding(false);
+    }
+  };
+
+  const handleSaveEkasaEdits = async (updatedEkasa: GeneratedEkasaReport) => {
+    if (!member) return;
+    setEkasaSaving(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    try {
+      const res = await apiFetch(`/api/members/${encodeURIComponent(member.id)}/ekasa-report`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ekasaReport: updatedEkasa,
+          actor: role,
+          actorRole: role,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setErrorMsg(json.error || 'Could not save EKASA report edits.');
+        return;
+      }
+      if (json.member && onMemberUpdated) {
+        onMemberUpdated(json.member);
+      }
+      setStatusMsg(`Saved EKASA report changes to ${member.name}'s member record.`);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Network error saving EKASA report.');
+    } finally {
+      setEkasaSaving(false);
+    }
+  };
+
+  const handleDownloadEkasaPdf = async (draftEkasa: GeneratedEkasaReport) => {
+    const html = buildEkasaGeneratedPrintHtml(draftEkasa, qrSvg);
+    await triggerPdfDownload(html, `EKASA_Report_${draftEkasa.fullName || member?.name || 'Client'}_${activeReportNo}`);
+  };
+
+  const handlePrintPdf = async () => {
+    if (!member) return;
+    if (activeOutputTab === 'ekasa' && member.ekasaReport) {
+      await handleDownloadEkasaPdf(member.ekasaReport);
+      return;
+    }
+    const html =
+      templateType === 'DMIT Report' && savedDmitReport
+        ? buildDmitSavedPrintHtml({
+            dmitReport: savedDmitReport,
+            dmitInput: savedDmitInput,
+            member,
+            reportNo: activeReportNo,
+            qrSvg,
+            counsellorNotes,
+            parentNote,
+            remedialPlan,
+            statusLabel: existingReport?.status || 'Draft',
+            approvedBy: existingReport?.approvedBy,
+            coverPhotoUrl,
+          })
+        : buildReportPrintHtml(
+            member,
+            existingReport || {
+              id: 'preview',
+              reportNo: activeReportNo,
+              memberId: member.id,
+              memberNo: member.memberNo,
+              memberName: member.name,
+              templateType,
+              status: 'Draft',
+              counsellorNotes,
+              parentNote,
+              remedialPlan,
+              bannedTermWarnings: bannedWarnings,
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+              versions: [],
+            },
+            assessment?.dmitResults,
+            qrSvg,
+            assessment?.fingers
+          );
+    const prefix = templateType === 'DMIT Report' ? 'DMIT_Report' : templateType.replace(/\s+/g, '_');
+    await triggerPdfDownload(html, `${prefix}_${member.name}_${activeReportNo}`);
   };
 
   const handleVerifyLookup = async (codeOverride?: string) => {
@@ -274,11 +557,43 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
     setVerifyLoading(true);
     setVerifyResult(null);
     try {
-      const res = await fetch(`/api/verify/${encodeURIComponent(code)}`);
+      const res = await apiFetch(`/api/verify/${encodeURIComponent(code)}`);
       const json = await res.json();
       setVerifyResult(json);
     } finally {
       setVerifyLoading(false);
+    }
+  };
+
+  const handleToggleShareFranchise = async () => {
+    if (!member) return;
+    setSharingFranchise(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    try {
+      const nextShared = !member.sharedWithFranchiseAt;
+      const res = await apiFetch(`/api/members/${encodeURIComponent(member.id)}/share-franchise`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shared: nextShared }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setErrorMsg(json.error || 'Could not update Franchise sharing status.');
+        return;
+      }
+      if (json.member && onMemberUpdated) {
+        onMemberUpdated(json.member);
+      }
+      setStatusMsg(
+        nextShared
+          ? `Shared finalized reports for ${member.name} with ${member.franchiseCentre || 'Franchise Partner'}.`
+          : `Revoked Franchise report visibility for ${member.name}.`
+      );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Network error updating Franchise sharing.');
+    } finally {
+      setSharingFranchise(false);
     }
   };
 
@@ -290,6 +605,158 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
     : undefined;
 
   const dmit = assessment?.dmitResults;
+
+  if (isFranchisee) {
+    return (
+      <div className="space-y-5">
+        <div className="no-print flex flex-wrap items-center justify-between gap-4 border-b border-[#E7DFCF] pb-4">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-[#6B1E24]">
+              Franchise Shared Reports Vault · Read-Only
+            </p>
+            <h1 className="font-display text-[26px] font-semibold text-[#1A1A1A]">
+              Shared DMIT &amp; EKASA Reports
+            </h1>
+          </div>
+
+          {activeMembers.length > 0 && member && (
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={member.id}
+                onChange={(e) => setMemberId(e.target.value)}
+                className="min-w-[260px] rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[13.5px] font-medium"
+              >
+                {activeMembers.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.memberNo || 'No ID'} — {m.name}
+                    {m.ekasaReport ? ' ★ DMIT + EKASA' : m.dmitReport ? ' ★ DMIT Ready' : ''}
+                  </option>
+                ))}
+              </select>
+
+              {member.ekasaReport && (
+                <button
+                  type="button"
+                  disabled={pdfDownloading}
+                  onClick={() => handleDownloadEkasaPdf(member.ekasaReport!)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519] disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                  Download EKASA PDF
+                </button>
+              )}
+              {savedDmitReport && (
+                <button
+                  type="button"
+                  disabled={pdfDownloading}
+                  onClick={handlePrintPdf}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#6B1E24] bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#6B1E24] hover:bg-[#F3E6E4] disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                  Download DMIT PDF
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {errorMsg && (
+          <div className="rounded-lg border border-[#B42318]/40 bg-[#FEF2F2] px-4 py-2.5 text-[13px] text-[#B42318]">
+            {errorMsg}
+          </div>
+        )}
+        {statusMsg && (
+          <div className="rounded-lg border border-[#2E7D4F]/30 bg-[#2E7D4F]/10 px-4 py-2.5 text-[13px] text-[#2E7D4F]">
+            {statusMsg}
+          </div>
+        )}
+
+        {activeMembers.length === 0 || !member ? (
+          <div className="rounded-xl border border-[#E7DFCF] bg-white p-10 text-center space-y-2">
+            <p className="font-display text-[20px] font-semibold text-[#1A1A1A]">
+              No Shared Reports Yet
+            </p>
+            <p className="mx-auto max-w-lg text-[13.5px] text-[#6E655C]">
+              Once you submit your client&apos;s biometric scans, the EKASA HQ team calculates the DMIT engine, generates the 28-page EKASA report, and shares it here for preview &amp; PDF download.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7DFCF] bg-white px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {member.ekasaReport && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveOutputTab('ekasa')}
+                    className={`rounded-lg px-3 py-1.5 text-[12.5px] font-medium ${
+                      activeOutputTab === 'ekasa'
+                        ? 'bg-[#6B1E24] text-white'
+                        : 'border border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A]'
+                    }`}
+                  >
+                    EKASA Flower Report (28 Pages)
+                  </button>
+                )}
+                {savedDmitReport && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTemplateType('DMIT Report');
+                      setActiveOutputTab('dmit_or_template');
+                    }}
+                    className={`rounded-lg px-3 py-1.5 text-[12.5px] font-medium ${
+                      activeOutputTab === 'dmit_or_template'
+                        ? 'bg-[#6B1E24] text-white'
+                        : 'border border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A]'
+                    }`}
+                  >
+                    DMIT Report (439 Values)
+                  </button>
+                )}
+              </div>
+              <span className="text-[12px] font-medium text-[#2E7D4F]">
+                Shared by HQ {member.sharedWithFranchiseAt ? `on ${formatDateIN(member.sharedWithFranchiseAt.slice(0, 10))}` : ''}
+              </span>
+            </div>
+
+            {activeOutputTab === 'ekasa' && member.ekasaReport ? (
+              <EkasaReportEditor
+                ekasaReport={member.ekasaReport}
+                qrSvg={qrSvg}
+                saving={false}
+                regenerating={false}
+                downloadingPdf={pdfDownloading}
+                onSaveToMember={async () => {}}
+                onDownloadPdf={handleDownloadEkasaPdf}
+                onRegenerate={async () => {}}
+                readOnly
+              />
+            ) : savedDmitReport ? (
+              <div className="print-only-sheet">
+                <DmitPrintableReport
+                  dmitReport={savedDmitReport}
+                  dmitInput={savedDmitInput}
+                  member={member}
+                  reportNo={activeReportNo}
+                  qrSvg={qrSvg}
+                  counsellorNotes={counsellorNotes}
+                  parentNote={parentNote}
+                  remedialPlan={remedialPlan}
+                  statusLabel={existingReport?.status || 'Approved'}
+                  approvedBy={existingReport?.approvedBy}
+                  coverPhotoUrl={coverPhotoUrl}
+                />
+              </div>
+            ) : (
+              <div className="rounded-xl border border-[#E7DFCF] bg-white p-8 text-center text-[13.5px] text-[#6E655C]">
+                Summary shared by HQ: {counsellorNotes || 'DMIT/EKASA attachment pending.'}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -308,13 +775,24 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
           <select
             value={member?.id || ''}
             onChange={(e) => setMemberId(e.target.value)}
-            className="min-w-[240px] rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[13.5px] font-medium"
+            className="min-w-[260px] rounded-lg border border-[#E7DFCF] bg-white px-3 py-2 text-[13.5px] font-medium"
           >
-            {activeMembers.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.memberNo || 'No ID'} — {m.name}
-              </option>
-            ))}
+            {activeMembers.map((m) => {
+              const hasDmit = Boolean(
+                m.dmitReport || assessments.some((a) => a.memberId === m.id && a.dmitReport)
+              );
+              const badge = m.ekasaReport
+                ? ' ★ DMIT + EKASA'
+                : hasDmit
+                  ? ' ★ DMIT Ready'
+                  : '';
+              return (
+                <option key={m.id} value={m.id}>
+                  {m.memberNo || 'No ID'} — {m.name}
+                  {badge}
+                </option>
+              );
+            })}
           </select>
 
           <button
@@ -330,20 +808,76 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
             Verify Report No
           </button>
 
+          {savedDmitReport && hasCapability(role, 'report.ekasa_generate') && (
+            <button
+              type="button"
+              disabled={ekasaGenerating}
+              onClick={handleGenerateEkasaReport}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#C9A227] px-3.5 py-2 text-[12.5px] font-semibold text-[#1A1A1A] hover:bg-[#B8921D] disabled:opacity-50"
+            >
+              <Sparkles className="h-4 w-4 text-[#4F1519]" />
+              {ekasaGenerating
+                ? 'Generating EKASA Report…'
+                : member?.ekasaReport
+                  ? 'Regenerate EKASA Report'
+                  : 'Generate EKASA Report'}
+            </button>
+          )}
+
+          {member && hasCapability(role, 'report.draft') && (
+            <button
+              type="button"
+              disabled={manualScaffolding}
+              onClick={handleOpenManualEkasaEditor}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#6B1E24] bg-[#FAF3E3] px-3 py-2 text-[12.5px] font-semibold text-[#6B1E24] hover:bg-[#F3E6E4] disabled:opacity-50"
+            >
+              <Edit3 className="h-4 w-4" />
+              {manualScaffolding
+                ? 'Opening Editor…'
+                : member.ekasaReport
+                  ? 'Edit EKASA Manually'
+                  : 'Draft Manually (No AI)'}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handlePrintPdf}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+            disabled={
+              pdfDownloading ||
+              (activeOutputTab === 'ekasa'
+                ? !member?.ekasaReport
+                : templateType === 'DMIT Report' && !savedDmitReport)
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519] disabled:opacity-50"
           >
-            <Printer className="h-4 w-4" />
-            Print / Save A4 PDF
+            <Download className="h-4 w-4" />
+            {pdfDownloading ? 'Creating PDF…' : 'Download PDF'}
           </button>
         </div>
       </div>
 
       {errorMsg && (
-        <div className="no-print rounded-lg border border-[#B42318]/40 bg-[#FEF2F2] px-4 py-2.5 text-[13px] text-[#B42318]">
-          {errorMsg}
+        <div className="no-print rounded-lg border border-[#B42318]/40 bg-[#FEF2F2] px-4 py-3 text-[13px] text-[#B42318] space-y-2">
+          <p>{errorMsg}</p>
+          {(quotaFallbackSuggested || /quota|rate[- ]limit|429|resource_exhausted/i.test(errorMsg)) &&
+            member &&
+            hasCapability(role, 'report.draft') && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#C9A227]/60 bg-[#FAF3E3] px-3 py-2 text-[#4F1519]">
+                <span className="text-[12.5px]">
+                  <strong>AI daily quota limit reached:</strong> You can still build and edit all 28 EKASA sections manually right now using {member.name}&apos;s computed DMIT, Astrology &amp; Numerology data.
+                </span>
+                <button
+                  type="button"
+                  disabled={manualScaffolding}
+                  onClick={handleOpenManualEkasaEditor}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#6B1E24] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#4F1519] disabled:opacity-50"
+                >
+                  <Edit3 className="h-3.5 w-3.5" />
+                  {manualScaffolding ? 'Preparing…' : 'Open Manual Section Editor (No AI)'}
+                </button>
+              </div>
+            )}
         </div>
       )}
       {statusMsg && (
@@ -385,24 +919,39 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
               </label>
             </div>
 
-            {/* Template Selector */}
+            {/* Template Selector (Polished EKASA Seed vs EKASA Flower vs DMIT Report) */}
             <div>
               <label className="mb-1.5 block text-[12.5px] font-medium text-[#1A1A1A]">
-                Report Template
+                Report Plan &amp; Template
               </label>
               <div className="grid grid-cols-3 gap-2">
-                {(['EKASA Seed', 'EKASA Flower', 'DMIT Report'] as const).map((tpl) => (
+                {(
+                  [
+                    { tpl: 'EKASA Seed', sub: 'Core summary' },
+                    { tpl: 'EKASA Flower', sub: '28-page holistic' },
+                    { tpl: 'DMIT Report', sub: '439-row sheet' },
+                  ] as const
+                ).map(({ tpl, sub }) => (
                   <button
                     key={tpl}
                     type="button"
-                    onClick={() => setTemplateType(tpl)}
-                    className={`rounded-lg border px-2.5 py-2 text-[12.5px] font-medium transition ${
-                      templateType === tpl
+                    onClick={() => {
+                      setTemplateType(tpl);
+                      if (tpl === 'EKASA Flower' && member?.ekasaReport) {
+                        setActiveOutputTab('ekasa');
+                      } else {
+                        setActiveOutputTab('dmit_or_template');
+                      }
+                    }}
+                    className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                      (tpl === 'EKASA Flower' && activeOutputTab === 'ekasa') ||
+                      (activeOutputTab === 'dmit_or_template' && templateType === tpl)
                         ? 'border-[#6B1E24] bg-[#F3E6E4] text-[#6B1E24]'
-                        : 'border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A]'
+                        : 'border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A] hover:border-[#C9A227]'
                     }`}
                   >
-                    {tpl}
+                    <p className="text-[12.5px] font-semibold leading-tight">{tpl}</p>
+                    <p className="mt-0.5 text-[10.5px] opacity-75">{sub}</p>
                   </button>
                 ))}
               </div>
@@ -469,6 +1018,39 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
               />
             </div>
 
+            {/* Franchise Visibility Indicator */}
+            {member &&
+              hasCapability(role, 'report.share_franchise') &&
+              (member.franchiseCentre || member.createdByRole === 'Franchisee' || member.sharedWithFranchiseAt) && (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#C9A227]/50 bg-[#F6ECC9]/45 px-3 py-2 text-[12px] text-[#4F1519]">
+                      <div>
+                        <strong>Franchise Partner ({member.franchiseCentre || 'Partner'}):</strong>{' '}
+                        {member.sharedWithFranchiseAt
+                          ? `Shared on ${formatDateIN(member.sharedWithFranchiseAt.slice(0, 10))}`
+                          : 'Not yet shared with franchisee'}
+                      </div>
+                      <button
+                        type="button"
+                        disabled={sharingFranchise}
+                        onClick={handleToggleShareFranchise}
+                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11.5px] font-semibold ${
+                          member.sharedWithFranchiseAt
+                            ? 'border border-[#B42318]/40 bg-white text-[#B42318] hover:bg-[#FEF2F2]'
+                            : 'bg-[#6B1E24] text-white hover:bg-[#4F1519]'
+                        }`}
+                      >
+                        <Share2 className="h-3 w-3" />
+                        {sharingFranchise
+                          ? 'Updating…'
+                          : member.sharedWithFranchiseAt
+                          ? 'Revoke Share'
+                          : 'Share Report with Franchisee'}
+                      </button>
+                    </div>
+                </div>
+              )}
+
             {/* Workflow Buttons */}
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
@@ -487,24 +1069,28 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
               >
                 Mark In Review
               </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => saveReportWorkflow('Approved')}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2E7D4F] px-3 py-2 text-[12.5px] font-medium text-white hover:bg-[#246640]"
-              >
-                <FileCheck2 className="h-4 w-4" />
-                Approve Sign-off
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => saveReportWorkflow('Sent', 'In Person')}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                Mark Sent (Start Follow-ups)
-              </button>
+              {hasCapability(role, 'report.approve') && (
+                <>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => saveReportWorkflow('Approved')}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2E7D4F] px-3 py-2 text-[12.5px] font-medium text-white hover:bg-[#246640]"
+                  >
+                    <FileCheck2 className="h-4 w-4" />
+                    Approve Sign-off
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => saveReportWorkflow('Sent', 'In Person')}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#6B1E24] px-3 py-2 text-[12.5px] font-medium text-white hover:bg-[#4F1519]"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    Mark Sent (Start Follow-ups)
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Delivery Channels */}
@@ -583,8 +1169,131 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
         </div>
 
         {/* RIGHT A4 PRINTABLE PREVIEW */}
-        <div className="lg:col-span-7">
-          <div className="print-only-sheet rounded-xl border border-[#E7DFCF] bg-white p-8 shadow-sm">
+        <div className="lg:col-span-7 space-y-4">
+          {/* Output View Toggle & Generate EKASA Banner on Finished DMIT Report */}
+          {savedDmitReport && (
+            <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7DFCF] bg-white px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTemplateType('DMIT Report');
+                    setActiveOutputTab('dmit_or_template');
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition ${
+                    activeOutputTab === 'dmit_or_template' && templateType === 'DMIT Report'
+                      ? 'bg-[#6B1E24] text-white'
+                      : 'border border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A]'
+                  }`}
+                >
+                  DMIT Report (439 Values)
+                </button>
+                <button
+                  type="button"
+                  disabled={!member?.ekasaReport}
+                  onClick={() => setActiveOutputTab('ekasa')}
+                  className={`rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition disabled:opacity-50 ${
+                    activeOutputTab === 'ekasa'
+                      ? 'bg-[#6B1E24] text-white'
+                      : 'border border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A]'
+                  }`}
+                >
+                  EKASA Flower Report (28 Pages){member?.ekasaReport ? ' ✓' : ''}
+                </button>
+                {activeOutputTab === 'dmit_or_template' && templateType !== 'DMIT Report' && (
+                  <span className="rounded-md bg-[#F3E6E4] px-2.5 py-1 text-[11.5px] font-medium text-[#6B1E24]">
+                    Summary View: {templateType}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {hasCapability(role, 'report.draft') && (
+                  <button
+                    type="button"
+                    disabled={manualScaffolding}
+                    onClick={handleOpenManualEkasaEditor}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#6B1E24] bg-[#FAF3E3] px-3 py-1.5 text-[12.5px] font-semibold text-[#6B1E24] hover:bg-[#F3E6E4] disabled:opacity-50"
+                  >
+                    <Edit3 className="h-3.5 w-3.5" />
+                    {manualScaffolding ? 'Opening…' : 'Edit Sections Manually'}
+                  </button>
+                )}
+                {hasCapability(role, 'report.ekasa_generate') && (
+                  <button
+                    type="button"
+                    disabled={ekasaGenerating}
+                    onClick={handleGenerateEkasaReport}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#C9A227] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#1A1A1A] hover:bg-[#B8921D] disabled:opacity-50"
+                  >
+                    <Sparkles className="h-4 w-4 text-[#4F1519]" />
+                    {ekasaGenerating
+                      ? 'Writing EKASA Report with Gemini…'
+                      : member?.ekasaReport
+                        ? 'Regenerate EKASA Report'
+                        : 'Generate EKASA Report'}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeOutputTab === 'ekasa' && member?.ekasaReport ? (
+            <EkasaReportEditor
+              ekasaReport={member.ekasaReport}
+              qrSvg={qrSvg}
+              saving={ekasaSaving}
+              regenerating={ekasaGenerating}
+              downloadingPdf={pdfDownloading}
+              initialTab={ekasaEditorTab}
+              onSaveToMember={handleSaveEkasaEdits}
+              onDownloadPdf={handleDownloadEkasaPdf}
+              onRegenerate={handleGenerateEkasaReport}
+            />
+          ) : templateType === 'DMIT Report' ? (
+            savedDmitReport ? (
+              <div className="print-only-sheet">
+                <DmitPrintableReport
+                  dmitReport={savedDmitReport}
+                  dmitInput={savedDmitInput}
+                  member={member}
+                  reportNo={activeReportNo}
+                  qrSvg={qrSvg}
+                  counsellorNotes={counsellorNotes}
+                  parentNote={parentNote}
+                  remedialPlan={remedialPlan}
+                  statusLabel={existingReport?.status || 'Draft'}
+                  approvedBy={existingReport?.approvedBy}
+                  coverPhotoUrl={coverPhotoUrl}
+                />
+              </div>
+            ) : (
+              <div className="rounded-xl border border-[#E7DFCF] bg-white p-10 text-center space-y-3">
+                <p className="font-display text-[19px] font-semibold text-[#1A1A1A]">
+                  No Saved DMIT Engine Report for {member?.name || 'This Client'}
+                </p>
+                <p className="mx-auto max-w-md text-[13px] text-[#6E655C]">
+                  Open Assessments → New DMIT Assessment, enter the client&apos;s fingerprint patterns and ridge counts, and click Calculate to generate the 439-row DMIT report.
+                </p>
+                {assessment?.fingers && (
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      disabled={computingDmit}
+                      onClick={handleComputeDmitFromSavedFingers}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#6B1E24] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#4F1519] disabled:opacity-50"
+                    >
+                      <Wand2 className="h-4 w-4" />
+                      {computingDmit
+                        ? 'Calculating DMIT Report…'
+                        : 'Compute DMIT Report from Saved Fingers'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )
+          ) : (
+            <div className="print-only-sheet rounded-xl border border-[#E7DFCF] bg-white p-8 shadow-sm">
             {/* Brand Header */}
             <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#6B1E24] pb-4">
               <div className="flex flex-wrap items-center gap-4">
@@ -642,22 +1351,22 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
               )}
             </div>
 
-            {/* Neural Snapshot */}
+            {/* Neural Snapshot & Full DMIT Report Preview */}
             {dmit && (
-              <div className="mt-5 space-y-3">
+              <div className="mt-5 space-y-4">
                 <h4 className="text-[12.5px] font-semibold uppercase tracking-wider text-[#4F1519]">
-                  Cortical &amp; Multiple Intelligence Highlights
+                  Cortical &amp; Multiple Intelligence Synopsis
                 </h4>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-lg border border-[#E7DFCF] p-3">
                     <p className="text-[11px] text-[#6E655C]">Left / Right Brain</p>
-                    <p className="font-mono-num text-[16px] font-bold text-[#6B1E24]">
+                    <p className="font-mono-num text-[16px] font-bold text-[#6B1E24] tabular-nums">
                       {dmit.leftBrainPct}% / {dmit.rightBrainPct}%
                     </p>
                   </div>
                   <div className="rounded-lg border border-[#E7DFCF] p-3">
                     <p className="text-[11px] text-[#6E655C]">TFRC · ATD</p>
-                    <p className="font-mono-num text-[16px] font-bold text-[#1A1A1A]">
+                    <p className="font-mono-num text-[16px] font-bold text-[#1A1A1A] tabular-nums">
                       {dmit.tfrc} · {dmit.atd.finalDeg}°
                     </p>
                   </div>
@@ -668,9 +1377,9 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
                     </p>
                   </div>
                   <div className="rounded-lg border border-[#E7DFCF] p-3">
-                    <p className="text-[11px] text-[#6E655C]">Stream Affinity</p>
+                    <p className="text-[11px] text-[#6E655C]">Stream · RIASEC</p>
                     <p className="font-display text-[16px] font-semibold text-[#2E7D4F]">
-                      {dmit.streams.recommended}
+                      {dmit.streams.recommended} · {dmit.holland.top3Code}
                     </p>
                   </div>
                 </div>
@@ -680,7 +1389,7 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
                     <strong>Top Intelligences:</strong>{' '}
                     {[...dmit.multipleIntelligences]
                       .sort((a, b) => a.rank - b.rank)
-                      .slice(0, 3)
+                      .slice(0, 4)
                       .map((m) => `${m.label} (${m.pct}%)`)
                       .join(' · ')}
                   </p>
@@ -729,6 +1438,7 @@ export const ReportsStudioPage: React.FC<ReportsStudioPageProps> = ({
               <p className="mt-1.5 font-semibold text-[#4F1519]">{EKASA_FOOTER_LINE}</p>
             </div>
           </div>
+          )}
         </div>
       </div>
 

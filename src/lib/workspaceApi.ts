@@ -93,6 +93,103 @@ export async function createGoogleCalendarFollowUp(params: {
   return res.json();
 }
 
+export async function createGoogleMeetCalendarEvent(params: {
+  summary: string;
+  description: string;
+  dateIso: string; // YYYY-MM-DD
+  startTime?: string; // HH:MM
+  durationMinutes?: number;
+  attendeeEmails?: string[];
+}): Promise<{
+  id: string;
+  htmlLink?: string;
+  meetUrl: string;
+  meetingCode?: string;
+}> {
+  const startClock = params.startTime || '11:00';
+  const duration = params.durationMinutes || 45;
+  const startDate = new Date(`${params.dateIso}T${startClock}:00+05:30`);
+  const endDate = new Date(startDate.getTime() + duration * 60000);
+  const requestId = `ekasa-meet-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+  const validEmails = (params.attendeeEmails || [])
+    .map((e) => e.trim())
+    .filter((e) => e.includes('@'));
+
+  const eventBody: Record<string, unknown> = {
+    summary: params.summary,
+    description: params.description,
+    location: 'Google Meet (EKASA Online Counselling)',
+    start: { dateTime: startDate.toISOString(), timeZone: 'Asia/Kolkata' },
+    end: { dateTime: endDate.toISOString(), timeZone: 'Asia/Kolkata' },
+    conferenceData: {
+      createRequest: {
+        requestId,
+        conferenceSolutionKey: { type: 'hangoutsMeet' },
+      },
+    },
+  };
+  if (validEmails.length > 0) {
+    eventBody.attendees = validEmails.map((email) => ({ email }));
+  }
+
+  const res = await googleFetch(
+    'https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(eventBody),
+    }
+  );
+  const data = (await res.json()) as {
+    id: string;
+    htmlLink?: string;
+    hangoutLink?: string;
+    conferenceData?: {
+      conferenceId?: string;
+      entryPoints?: Array<{ entryPointType?: string; uri?: string }>;
+    };
+  };
+  const videoEntry = data.conferenceData?.entryPoints?.find(
+    (ep) => ep.entryPointType === 'video' && ep.uri
+  );
+  const meetUrl = data.hangoutLink || videoEntry?.uri || '';
+  if (!meetUrl) {
+    throw new Error('Calendar event created, but Google Meet conference link was not returned.');
+  }
+  return {
+    id: data.id,
+    htmlLink: data.htmlLink,
+    meetUrl,
+    meetingCode: data.conferenceData?.conferenceId,
+  };
+}
+
+export async function createInstantGoogleMeetSpace(): Promise<{
+  name: string;
+  meetingUri: string;
+  meetingCode: string;
+}> {
+  const res = await googleFetch('https://meet.googleapis.com/v2/spaces', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  });
+  const data = (await res.json()) as {
+    name: string;
+    meetingUri?: string;
+    meetingCode?: string;
+  };
+  if (!data.meetingUri) {
+    throw new Error('Google Meet API did not return a meeting URL.');
+  }
+  return {
+    name: data.name,
+    meetingUri: data.meetingUri,
+    meetingCode: data.meetingCode || '',
+  };
+}
+
 async function ensureClaudeFilesFolder(): Promise<string> {
   const q = encodeURIComponent(
     "name = 'Claude Files' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"

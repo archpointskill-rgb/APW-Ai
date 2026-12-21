@@ -1,0 +1,332 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'archpointskill@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidEkasaSubCollection(sub) {
+      return sub in [
+        'members',
+        'assessments',
+        'reports',
+        'sessions',
+        'slotRequests',
+        'activities',
+        'payments',
+        'prospects',
+        'settings'
+      ];
+    }
+
+    // Entity Validators
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.role in ['Super Admin', 'Admin', 'Counsellor', 'Operator', 'Front desk', 'Accounts', 'Franchisee', 'Viewer']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatSession(data, userId, sessionId) {
+      return data.keys().hasAll(['id', 'userId', 'persona', 'modelTier', 'title', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'persona', 'modelTier', 'title', 'memberContextName', 'createdAt', 'updatedAt'])
+        && isValidId(data.id) && data.id == sessionId
+        && isValidId(data.userId) && data.userId == userId
+        && data.persona in ['counsellor', 'biometrics', 'followup', 'astrology']
+        && data.modelTier in ['deep', 'complex', 'general', 'fast']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && (!('memberContextName' in data) || (data.memberContextName is string && data.memberContextName.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, sessionId, messageId) {
+      return data.keys().hasAll(['id', 'userId', 'sessionId', 'sender', 'text', 'modelUsed', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'sessionId', 'sender', 'text', 'modelUsed', 'createdAt'])
+        && isValidId(data.id) && data.id == messageId
+        && isValidId(data.userId) && data.userId == userId
+        && isValidId(data.sessionId) && data.sessionId == sessionId
+        && data.sender in ['user', 'model']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 12000
+        && data.modelUsed is string && data.modelUsed.size() >= 1 && data.modelUsed.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVoiceLog(data, userId, logId) {
+      return data.keys().hasAll(['id', 'userId', 'persona', 'voiceName', 'durationSec', 'summary', 'transcriptCount', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'persona', 'voiceName', 'durationSec', 'summary', 'transcriptCount', 'createdAt'])
+        && isValidId(data.id) && data.id == logId
+        && isValidId(data.userId) && data.userId == userId
+        && data.persona in ['counsellor', 'biometrics', 'followup', 'astrology']
+        && data.voiceName in ['Zephyr', 'Kore', 'Puck', 'Charon', 'Fenrir']
+        && data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 7200
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 4000
+        && data.transcriptCount is number && data.transcriptCount >= 0 && data.transcriptCount <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWorkspaceRecord(data, recordId) {
+      return data.keys().hasAll(['id', 'ownerId', 'memberNo', 'name', 'city', 'serviceTaken', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'memberNo', 'name', 'city', 'serviceTaken', 'status', 'assessmentSummary', 'tfrc', 'createdAt', 'updatedAt'])
+        && isValidId(data.id) && data.id == recordId
+        && isValidId(data.ownerId)
+        && data.memberNo is string && data.memberNo.size() >= 1 && data.memberNo.size() <= 40
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.city is string && data.city.size() <= 80
+        && data.serviceTaken is string && data.serviceTaken.size() >= 1 && data.serviceTaken.size() <= 80
+        && data.status in ['New', 'Captured', 'Analysed', 'Approved', 'Report Sent', 'Closed']
+        && (!('assessmentSummary' in data) || (data.assessmentSummary is string && data.assessmentSummary.size() <= 500))
+        && (!('tfrc' in data) || (data.tfrc is number && data.tfrc >= 0 && data.tfrc <= 600))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEkasaWorkspaceRoot(data, workspaceId) {
+      return data.keys().hasAll(['id', 'ownerId', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && isValidId(data.id) && data.id == workspaceId
+        && isValidId(data.ownerId) && data.ownerId == workspaceId
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEkasaCloudDoc(data, workspaceId, recordId) {
+      return data.keys().hasAll(['id', 'ownerId', 'label', 'clientUpdatedAt', 'record', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'label', 'clientUpdatedAt', 'record', 'createdAt', 'updatedAt'])
+        && isValidId(data.id) && data.id == recordId
+        && isValidId(data.ownerId) && data.ownerId == workspaceId
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 160
+        && data.clientUpdatedAt is string && data.clientUpdatedAt.size() >= 1 && data.clientUpdatedAt.size() <= 64
+        && data.record is map && data.record.keys().size() >= 1 && data.record.keys().size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Admin registry
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(uid);
+    }
+
+    // User Profiles (PII isolated to owner or Admin)
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isVerifiedUser() && resource.data.uid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || incoming().role in ['Counsellor', 'Viewer']);
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && (!('uid' in existing()) || incoming().uid == existing().uid)
+        && (
+          ('createdAt' in existing() && existing().createdAt is timestamp)
+            ? incoming().createdAt == existing().createdAt
+            : incoming().createdAt == request.time
+        )
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            (!('role' in existing()) || incoming().role == existing().role) &&
+            incoming().role in ['Counsellor', 'Operator', 'Front desk', 'Accounts', 'Franchisee', 'Viewer'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'email', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Multi-turn Chat Sessions
+      match /chatSessions/{sessionId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidChatSession(incoming(), userId, sessionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isValidChatSession(incoming(), userId, sessionId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'persona', 'modelTier', 'memberContextName', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+
+        // Messages inside a Chat Session
+        match /messages/{messageId} {
+          allow get: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && isValidId(messageId) && (isOwner(userId) || isAdmin());
+          allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+          allow create: if isVerifiedUser()
+            && isValidId(userId)
+            && isValidId(sessionId)
+            && isValidId(messageId)
+            && isOwner(userId)
+            && isValidChatMessage(incoming(), userId, sessionId, messageId)
+            && incoming().createdAt == request.time
+            && get(/databases/$(database)/documents/users/$(userId)/chatSessions/$(sessionId)).data.userId == request.auth.uid;
+          allow update: if false;
+          allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && isValidId(messageId) && (isOwner(userId) || isAdmin());
+        }
+      }
+
+      // Voice Session Logs
+      match /voiceLogs/{logId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(logId) && (isOwner(userId) || isAdmin());
+        allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(logId)
+          && isOwner(userId)
+          && isValidVoiceLog(incoming(), userId, logId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(logId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Cloud-synced Workspace Member Snapshots
+    match /workspaceRecords/{recordId} {
+      allow get: if isVerifiedUser() && isValidId(recordId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(recordId)
+        && isValidWorkspaceRecord(incoming(), recordId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(recordId)
+        && isValidWorkspaceRecord(incoming(), recordId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            existing().status != 'Closed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'city', 'serviceTaken', 'status', 'assessmentSummary', 'tfrc', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(recordId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Persistent Full EKASA Cloud Workspaces
+    match /ekasaWorkspaces/{workspaceId} {
+      allow get: if isVerifiedUser() && isValidId(workspaceId) && (isOwner(workspaceId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isOwner(workspaceId)
+        && isValidEkasaWorkspaceRoot(incoming(), workspaceId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && (isOwner(workspaceId) || isAdmin())
+        && isValidEkasaWorkspaceRoot(incoming(), workspaceId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(workspaceId);
+
+      // Workspace Domain Subcollections
+      match /{subCollection}/{recordId} {
+        allow get: if isVerifiedUser()
+          && isValidEkasaSubCollection(subCollection)
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(workspaceId) || isAdmin());
+        allow list: if isVerifiedUser()
+          && isValidEkasaSubCollection(subCollection)
+          && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidEkasaSubCollection(subCollection)
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(workspaceId) || isAdmin())
+          && isValidEkasaCloudDoc(incoming(), workspaceId, recordId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/ekasaWorkspaces/$(workspaceId));
+        allow update: if isVerifiedUser()
+          && isValidEkasaSubCollection(subCollection)
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(workspaceId) || isAdmin())
+          && isValidEkasaCloudDoc(incoming(), workspaceId, recordId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'clientUpdatedAt', 'record', 'updatedAt'])
+          && exists(/databases/$(database)/documents/ekasaWorkspaces/$(workspaceId));
+        allow delete: if isVerifiedUser()
+          && isValidEkasaSubCollection(subCollection)
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(workspaceId) || isAdmin());
+      }
+    }
+  }
+}

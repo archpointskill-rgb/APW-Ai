@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { APIProvider } from '@vis.gl/react-google-maps';
 import type { User } from 'firebase/auth';
 import {
@@ -7,26 +7,35 @@ import {
   CheckSquare,
   ChevronLeft,
   ChevronRight,
+  Cloud,
   Compass,
+  Eye,
   FileText,
   IndianRupee,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
   Plus,
+  RefreshCw,
   Search,
   Settings,
+  ShieldCheck,
   Sparkles,
   Users,
+  Video,
 } from 'lucide-react';
 import type {
   ActivityItem,
   Assessment,
+  AuthSessionUser,
+  CounsellingSession,
   EkasaDatabase,
   Member,
   PaymentRecord,
   ProspectRecord,
   ReportRecord,
   SettingsConfig,
+  SlotBookingRequest,
   UserRole,
   WeeklyOverviewRow,
 } from './types/ekasa.ts';
@@ -38,24 +47,50 @@ import {
   dismissNotificationUntilTomorrow,
   type TrackingNotificationItem,
 } from './lib/trackingNotifications.ts';
+import { apiFetch, setAuthToken, subscribeUnauthorized } from './lib/apiClient.ts';
 import {
-  signInWithGoogleWorkspace,
+  canAccessPage,
+  getAllowedNavPages,
+  getRoleDisplayLabel,
+  hasCapability,
+  STAFF_ROLES,
+  type NavPage,
+} from './lib/permissions.ts';
+import {
+  signInWithGoogleAccount,
   signOutWorkspace,
   subscribeWorkspaceAuth,
 } from './lib/workspaceAuth.ts';
+import {
+  loadAllCloudRecordsFromFirestore,
+  saveActivityToFirestore,
+  saveAssessmentToFirestore,
+  saveCounsellingSessionToFirestore,
+  saveMemberToFirestore,
+  savePaymentToFirestore,
+  saveProspectToFirestore,
+  saveReportToFirestore,
+  saveSettingsToFirestore,
+  saveSlotRequestToFirestore,
+  upsertUserProfile,
+} from './lib/firestoreStore.ts';
 import {
   createGoogleCalendarFollowUp,
   sendGmailReportSummary,
   uploadToClaudeFilesDrive,
 } from './lib/workspaceApi.ts';
 import { ApwLogo } from './components/ApwLogo.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { AiCounsellorHub } from './components/AiCounsellorHub.tsx';
 import { AppBootSkeleton } from './components/LoadingSkeletons.tsx';
 import { NotificationCenter } from './components/NotificationCenter.tsx';
 import { ClientTrackingPage } from './components/ClientTrackingPage.tsx';
+import { PortalLoginView } from './components/PortalLoginView.tsx';
 import {
   WorkspaceConfirmModal,
   type WorkspaceConfirmAction,
 } from './components/WorkspaceConfirmModal.tsx';
+import { GoogleMeetCounsellingModal } from './components/GoogleMeetCounsellingModal.tsx';
 import { IntakeModal } from './components/IntakeModal.tsx';
 import { MemberDetailDrawer } from './components/MemberDetailDrawer.tsx';
 import { HomeDashboard } from './pages/HomeDashboard.tsx';
@@ -69,34 +104,25 @@ import {
   WeeklyOverviewPage,
 } from './pages/OperationsPages.tsx';
 
-type NavPage =
-  | 'home'
-  | 'members'
-  | 'assessments'
-  | 'reports'
-  | 'tasks'
-  | 'prospects'
-  | 'payments'
-  | 'weekly'
-  | 'settings';
-
 const NAV_ITEMS: Array<{ id: NavPage; label: string; icon: React.FC<{ className?: string }> }> = [
   { id: 'home', label: 'Home', icon: LayoutDashboard },
   { id: 'members', label: 'Members', icon: Users },
   { id: 'assessments', label: 'Assessments', icon: Sparkles },
   { id: 'reports', label: 'Reports Studio', icon: FileText },
   { id: 'tasks', label: 'Client Tracking', icon: CheckSquare },
+  { id: 'ai', label: 'AI Chat & Live Voice', icon: MessageSquare },
   { id: 'prospects', label: 'Prospects', icon: Compass },
   { id: 'payments', label: 'Payments', icon: IndianRupee },
   { id: 'weekly', label: 'Thursday Overview', icon: CalendarDays },
   { id: 'settings', label: 'Settings & Audit', icon: Settings },
 ];
 
-const ROLES: UserRole[] = ['Admin', 'Counsellor', 'Operator', 'Front desk', 'Accounts', 'Viewer'];
-
 export default function App() {
+  const [authUser, setAuthUser] = useState<AuthSessionUser | null>(null);
+  const [superAdminPreviewRole, setSuperAdminPreviewRole] = useState<UserRole | null>(null);
+
   const [db, setDb] = useState<EkasaDatabase | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mapsApiKey, setMapsApiKey] = useState<string>(
     import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
@@ -105,7 +131,6 @@ export default function App() {
 
   const [activePage, setActivePage] = useState<NavPage>('home');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [role, setRole] = useState<UserRole>('Admin');
   const [globalSearch, setGlobalSearch] = useState('');
   const [dismissedNotifs, setDismissedNotifs] = useState<Record<string, string>>(() =>
     clearExpiredDismissals(toIsoDate(new Date()))
@@ -115,14 +140,48 @@ export default function App() {
   const [workbenchMemberId, setWorkbenchMemberId] = useState<string | undefined>(undefined);
   const [reportMemberId, setReportMemberId] = useState<string | undefined>(undefined);
   const [intakeOpen, setIntakeOpen] = useState(false);
+  const [meetModalState, setMeetModalState] = useState<{
+    open: boolean;
+    member?: Member | null;
+    session?: CounsellingSession | null;
+  }>({ open: false });
 
   // Google Workspace OAuth & Confirmation State
   const [workspaceUser, setWorkspaceUser] = useState<User | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
+  const [cloudSyncState, setCloudSyncState] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const [dismissedSyncBanner, setDismissedSyncBanner] = useState(false);
+  const hydratedKeyRef = useRef<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<WorkspaceConfirmAction | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const effectiveRole: UserRole =
+    authUser?.role === 'Super Admin' && superAdminPreviewRole
+      ? superAdminPreviewRole
+      : authUser?.role || 'Viewer';
+
+  const visibleNavItems = useMemo(
+    () =>
+      NAV_ITEMS.filter((item) => canAccessPage(effectiveRole, item.id)).map((item) => {
+        if (effectiveRole !== 'Franchisee') return item;
+        if (item.id === 'members') return { ...item, label: 'My Clients' };
+        if (item.id === 'assessments') return { ...item, label: 'Upload Scans' };
+        if (item.id === 'reports') return { ...item, label: 'Shared Reports' };
+        return item;
+      }),
+    [effectiveRole]
+  );
+
+  // Clamp activePage whenever role or Super Admin portal preview switches
+  useEffect(() => {
+    if (!authUser || authUser.role === 'Client') return;
+    if (!canAccessPage(effectiveRole, activePage)) {
+      const allowed = getAllowedNavPages(effectiveRole);
+      setActivePage(allowed[0] || 'home');
+    }
+  }, [authUser, effectiveRole, activePage]);
 
   // Listen for Case A Google Maps Quota / Auth failure
   useEffect(() => {
@@ -136,42 +195,246 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', handler);
   }, []);
 
-  // Subscribe to Firebase Google Workspace Auth
+  // Load Google Maps browser key upfront (public endpoint)
   useEffect(() => {
-    const unsub = subscribeWorkspaceAuth((u) => setWorkspaceUser(u));
-    return () => unsub();
-  }, []);
-
-  // Bootstrap database & Maps browser config
-  useEffect(() => {
-    const loadAll = async () => {
+    const loadMapsConfig = async () => {
+      if (mapsApiKey) return;
       try {
-        const [bootRes, mapsRes] = await Promise.all([
-          fetch('/api/bootstrap'),
-          fetch('/api/config/maps'),
-        ]);
-        if (!bootRes.ok) throw new Error('Failed to load EKASA database');
-        const bootJson = (await bootRes.json()) as EkasaDatabase;
-        setDb(bootJson);
-        if (mapsRes.ok) {
-          const mapsJson = (await mapsRes.json()) as { apiKey?: string };
-          if (mapsJson.apiKey && !mapsApiKey) {
-            setMapsApiKey(mapsJson.apiKey);
-          }
+        const res = await apiFetch('/api/config/maps');
+        if (res.ok) {
+          const mapsJson = (await res.json()) as { apiKey?: string };
+          if (mapsJson.apiKey) setMapsApiKey(mapsJson.apiKey);
         }
-      } catch (err) {
-        setLoadError(err instanceof Error ? err.message : 'Unable to connect to EKASA server');
-      } finally {
-        setLoading(false);
+      } catch {
+        // Ignore if transient offline
       }
     };
-    loadAll();
+    void loadMapsConfig();
   }, [mapsApiKey]);
+
+  // Clear local session cleanly whenever server returns 401
+  useEffect(() => {
+    return subscribeUnauthorized(() => {
+      hydratedKeyRef.current = null;
+      setCloudSyncState('idle');
+      setAuthToken(null);
+      setAuthUser(null);
+      setSuperAdminPreviewRole(null);
+      setDb(null);
+      setSelectedMember(null);
+      setLoading(false);
+    });
+  }, []);
+
+  // Subscribe to Firebase Google Auth and sync user profile in Firestore when staff is authenticated
+  useEffect(() => {
+    const unsub = subscribeWorkspaceAuth((u) => {
+      setWorkspaceUser(u);
+      if (!u) {
+        hydratedKeyRef.current = null;
+        setCloudSyncState('idle');
+      } else if (authUser && authUser.role !== 'Client') {
+        void upsertUserProfile(u, authUser.role).catch((err) =>
+          console.error('Could not sync Firebase user profile:', err)
+        );
+      }
+    });
+    return () => unsub();
+  }, [authUser]);
+
+  const loadStaffWorkspace = async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const bootRes = await apiFetch('/api/bootstrap');
+      if (!bootRes.ok) {
+        const errJson = (await bootRes.json().catch(() => ({}))) as { error?: string };
+        throw new Error(errJson.error || 'Failed to load EKASA database');
+      }
+      const bootJson = (await bootRes.json()) as EkasaDatabase;
+      setDb(bootJson);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Unable to connect to EKASA server');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const refreshDatabase = async () => {
+    if (!authUser || authUser.role === 'Client') return;
+    try {
+      const res = await apiFetch('/api/bootstrap');
+      if (!res.ok) return;
+      const bootJson = (await res.json()) as EkasaDatabase;
+      setDb(bootJson);
+    } catch {
+      // Keep current state if transient network check fails
+    }
+  };
+
+  useEffect(() => {
+    if (!authUser || authUser.role === 'Client' || activePage !== 'home') return;
+    void refreshDatabase();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshDatabase();
+      }
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [activePage, authUser]);
+
+  const handleAuthenticated = async (result: {
+    token: string;
+    user: AuthSessionUser;
+  }) => {
+    if (result.user.role === 'Client') return;
+    setAuthToken(result.token);
+    setAuthUser(result.user);
+    setSuperAdminPreviewRole(null);
+    setSelectedMember(null);
+    setWorkbenchMemberId(undefined);
+    setReportMemberId(undefined);
+    setGlobalSearch('');
+
+    const allowed = getAllowedNavPages(result.user.role);
+    setActivePage(allowed[0] || 'home');
+    await loadStaffWorkspace();
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await apiFetch('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // Stateless token logout
+    }
+    hydratedKeyRef.current = null;
+    setCloudSyncState('idle');
+    setAuthToken(null);
+    setAuthUser(null);
+    setSuperAdminPreviewRole(null);
+    setDb(null);
+    setSelectedMember(null);
+    setLoadError(null);
+  };
+
+  const syncInCloud = useCallback(
+    (task: (u: User) => Promise<void>) => {
+      if (!workspaceUser) return;
+      void task(workspaceUser).catch((err) => {
+        console.error('Firestore cloud sync error:', err);
+        setCloudSyncState('error');
+      });
+    },
+    [workspaceUser]
+  );
+
+  const runBatchCloudWrites = async (tasks: Array<() => Promise<void>>) => {
+    for (let i = 0; i < tasks.length; i += 5) {
+      await Promise.all(tasks.slice(i, i + 5).map((fn) => fn()));
+    }
+  };
+
+  const runTwoWayCloudSync = useCallback(async (user: User, notify = false) => {
+    setCloudSyncState('syncing');
+    try {
+      const cloudSnapshot = await loadAllCloudRecordsFromFirestore(user);
+      const res = await apiFetch('/api/sync/hydrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cloudSnapshot),
+      });
+      if (!res.ok) {
+        throw new Error('Could not merge cloud records with workspace server.');
+      }
+      const json = (await res.json()) as {
+        database?: EkasaDatabase;
+        mergedCounts?: Record<string, number>;
+        toPush?: {
+          members?: Member[];
+          assessments?: Assessment[];
+          reports?: ReportRecord[];
+          counsellingSessions?: CounsellingSession[];
+          slotRequests?: SlotBookingRequest[];
+          activities?: ActivityItem[];
+          payments?: PaymentRecord[];
+          prospects?: ProspectRecord[];
+        };
+      };
+
+      if (json.database) {
+        setDb(json.database);
+        setSelectedMember((cur) =>
+          cur ? json.database!.members.find((m) => m.id === cur.id) || cur : cur
+        );
+      }
+
+      const pushTasks: Array<() => Promise<void>> = [];
+      for (const m of json.toPush?.members || []) {
+        pushTasks.push(() => saveMemberToFirestore(user, m));
+      }
+      for (const a of json.toPush?.assessments || []) {
+        pushTasks.push(() => saveAssessmentToFirestore(user, a));
+      }
+      for (const r of json.toPush?.reports || []) {
+        pushTasks.push(() => saveReportToFirestore(user, r));
+      }
+      for (const s of json.toPush?.counsellingSessions || []) {
+        pushTasks.push(() => saveCounsellingSessionToFirestore(user, s));
+      }
+      for (const sr of json.toPush?.slotRequests || []) {
+        pushTasks.push(() => saveSlotRequestToFirestore(user, sr));
+      }
+      for (const act of json.toPush?.activities || []) {
+        pushTasks.push(() => saveActivityToFirestore(user, act));
+      }
+      for (const pay of json.toPush?.payments || []) {
+        pushTasks.push(() => savePaymentToFirestore(user, pay));
+      }
+      for (const pros of json.toPush?.prospects || []) {
+        pushTasks.push(() => saveProspectToFirestore(user, pros));
+      }
+      if (pushTasks.length > 0) {
+        await runBatchCloudWrites(pushTasks);
+      }
+
+      setCloudSyncState('synced');
+      const restoredCount = Object.values(json.mergedCounts || {}).reduce((sum, n) => sum + (n || 0), 0);
+      if (notify || restoredCount > 0 || pushTasks.length > 0) {
+        const msgParts: string[] = [];
+        if (restoredCount > 0) msgParts.push(`restored ${restoredCount} cloud update(s)`);
+        if (pushTasks.length > 0) msgParts.push(`backed up ${pushTasks.length} local record(s)`);
+        if (msgParts.length > 0) {
+          setToastMsg(`Cloud Firestore sync: ${msgParts.join(' & ')}.`);
+        } else if (notify) {
+          setToastMsg('Cloud Firestore sync is up to date.');
+        }
+      }
+    } catch (err) {
+      console.error('Two-way cloud sync failed:', err);
+      setCloudSyncState('error');
+      if (notify) {
+        setToastMsg(err instanceof Error ? err.message : 'Cloud Firestore sync failed.');
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!authUser || authUser.role === 'Client' || !workspaceUser || !db) return;
+    const syncKey = `${authUser.id}:${workspaceUser.uid}`;
+    if (hydratedKeyRef.current === syncKey) return;
+    hydratedKeyRef.current = syncKey;
+    void runTwoWayCloudSync(workspaceUser, false);
+  }, [authUser, workspaceUser, db, runTwoWayCloudSync]);
 
   const todayIso = toIsoDate(new Date());
 
+  const canViewNotifications =
+    Boolean(authUser && authUser.role !== 'Client') &&
+    (hasCapability(effectiveRole, 'activity.read') ||
+      hasCapability(effectiveRole, 'prospect.read'));
+
   const dailyNotifications = useMemo(() => {
-    if (!db) return [];
+    if (!db || !canViewNotifications) return [];
     return buildDailyNotifications({
       members: db.members,
       activities: db.activities,
@@ -182,7 +445,7 @@ export default function App() {
       settings: db.settings,
       todayIso,
     });
-  }, [db, todayIso]);
+  }, [db, todayIso, canViewNotifications]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -190,18 +453,16 @@ export default function App() {
   };
 
   const handleToggleActivityDone = async (activityId: string) => {
-    if (!db) return;
+    if (!db || !hasCapability(effectiveRole, 'activity.write')) return;
     const current = db.activities.find((a) => a.id === activityId);
     if (!current) return;
     const nextStatus = current.status === 'Done' ? 'Pending' : 'Done';
-    const res = await fetch(`/api/activities/${activityId}`, {
+    const res = await apiFetch(`/api/activities/${activityId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         status: nextStatus,
         completedDate: nextStatus === 'Done' ? todayIso : undefined,
-        actor: role,
-        actorRole: role,
       }),
     });
     if (res.ok) {
@@ -214,6 +475,7 @@ export default function App() {
             }
           : prev
       );
+      syncInCloud((u) => saveActivityToFirestore(u, json.activity));
       showToast(
         nextStatus === 'Done'
           ? `Marked "${current.type}" completed for ${current.memberName}.`
@@ -224,11 +486,11 @@ export default function App() {
 
   const handleSnoozeNotification = async (item: TrackingNotificationItem, days: number) => {
     const newDue = addDaysISO(todayIso, days);
-    if (item.sourceType === 'activity') {
-      const res = await fetch(`/api/activities/${item.sourceId}`, {
+    if (item.sourceType === 'activity' && hasCapability(effectiveRole, 'activity.write')) {
+      const res = await apiFetch(`/api/activities/${item.sourceId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dueDate: newDue, actor: role, actorRole: role }),
+        body: JSON.stringify({ dueDate: newDue }),
       });
       if (res.ok) {
         const json = await res.json();
@@ -240,10 +502,11 @@ export default function App() {
               }
             : prev
         );
+        syncInCloud((u) => saveActivityToFirestore(u, json.activity));
         showToast(`Rescheduled "${item.title}" to ${formatDateIN(newDue)}.`);
       }
-    } else if (item.sourceType === 'prospect') {
-      const res = await fetch(`/api/prospects/${item.sourceId}`, {
+    } else if (item.sourceType === 'prospect' && hasCapability(effectiveRole, 'prospect.write')) {
+      const res = await apiFetch(`/api/prospects/${item.sourceId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nextFollowUp: newDue, status: 'Follow-up' }),
@@ -258,6 +521,7 @@ export default function App() {
               }
             : prev
         );
+        syncInCloud((u) => saveProspectToFirestore(u, json.prospect));
         showToast(`Snoozed prospect follow-up to ${formatDateIN(newDue)}.`);
       }
     }
@@ -265,18 +529,18 @@ export default function App() {
 
   const handleOpenNotificationTarget = (item: TrackingNotificationItem) => {
     if (!db) return;
-    if (item.sourceType === 'prospect') {
+    if (item.sourceType === 'prospect' && canAccessPage(effectiveRole, 'prospects')) {
       setActivePage('prospects');
       return;
     }
-    if (item.sourceType === 'payment') {
+    if (item.sourceType === 'payment' && canAccessPage(effectiveRole, 'payments')) {
       setActivePage('payments');
       return;
     }
     if (item.memberId) {
       const m = db.members.find((x) => x.id === item.memberId);
       if (m) {
-        if (item.sourceType === 'member-sla') {
+        if (item.sourceType === 'member-sla' && canAccessPage(effectiveRole, 'reports')) {
           setReportMemberId(m.id);
           setActivePage('reports');
           return;
@@ -285,7 +549,9 @@ export default function App() {
         return;
       }
     }
-    setActivePage('tasks');
+    if (canAccessPage(effectiveRole, 'tasks')) {
+      setActivePage('tasks');
+    }
   };
 
   const openSendEmailConfirm = (member: Member, report?: ReportRecord) => {
@@ -332,12 +598,10 @@ export default function App() {
       onConfirm: async () => {
         if (!to) throw new Error('Member email address is missing.');
         await sendGmailReportSummary({ to, subject, bodyText });
-        await fetch('/api/audit', {
+        await apiFetch('/api/audit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            actor: workspaceUser?.email || role,
-            role,
             action: 'GMAIL_SEND',
             targetType: 'Workspace',
             targetId: member.id,
@@ -368,12 +632,10 @@ export default function App() {
           dateIso,
           attendeeEmail: member.email,
         });
-        await fetch('/api/audit', {
+        await apiFetch('/api/audit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            actor: workspaceUser?.email || role,
-            role,
             action: 'CALENDAR_CREATE',
             targetType: 'Workspace',
             targetId: member.id,
@@ -386,7 +648,7 @@ export default function App() {
   };
 
   const openDriveBackupConfirm = () => {
-    if (!db) return;
+    if (!db || !hasCapability(effectiveRole, 'settings.write')) return;
     const fileName = `ekasa-backup-${todayIso}.json`;
     setConfirmError(null);
     setConfirmAction({
@@ -407,7 +669,7 @@ export default function App() {
           content: JSON.stringify(db, null, 2),
         });
         const nowIso = new Date().toISOString();
-        const res = await fetch('/api/settings', {
+        const res = await apiFetch('/api/settings', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lastDriveBackupAt: nowIso }),
@@ -438,14 +700,20 @@ export default function App() {
   const handleGoogleSignIn = async () => {
     setAuthBusy(true);
     try {
-      await signInWithGoogleWorkspace();
-      showToast('Connected to Google Workspace (Gmail, Calendar, Drive).');
+      const user = await signInWithGoogleAccount();
+      await upsertUserProfile(user, effectiveRole);
+      showToast(`Signed in as ${user.email || user.displayName} · Cloud Firestore connected.`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Google sign-in cancelled');
     } finally {
       setAuthBusy(false);
     }
   };
+
+  // Unauthenticated gate -> Direct Team & Franchise Sign-In
+  if (!authUser || authUser.role === 'Client') {
+    return <PortalLoginView onAuthenticated={handleAuthenticated} />;
+  }
 
   if (loading) {
     return <AppBootSkeleton />;
@@ -480,6 +748,55 @@ export default function App() {
         </div>
       )}
 
+      {/* Super Admin Preview Mode Banner */}
+      {authUser.role === 'Super Admin' &&
+        superAdminPreviewRole &&
+        superAdminPreviewRole !== 'Super Admin' && (
+          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A227]/40 bg-[#F6ECC9] px-4 py-1.5 text-[12.5px] text-[#4F1519]">
+            <span className="flex items-center gap-2 font-medium">
+              <Eye className="h-3.5 w-3.5 text-[#6B1E24]" />
+              Previewing <strong>{getRoleDisplayLabel(superAdminPreviewRole)}</strong> portal layout
+              (your live session remains Super Admin).
+            </span>
+            <button
+              type="button"
+              onClick={() => setSuperAdminPreviewRole(null)}
+              className="font-semibold text-[#6B1E24] underline"
+            >
+              Exit Preview
+            </button>
+          </div>
+        )}
+
+      {/* Cloud Firestore Sync Reminder Banner (when Google account not yet connected) */}
+      {!workspaceUser && !dismissedSyncBanner && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#D97706]/40 bg-[#FFFBEB] px-4 py-2 text-[12.5px] text-[#78350F]">
+          <div className="flex items-center gap-2">
+            <Cloud className="h-4 w-4 shrink-0 text-[#B45309]" />
+            <span>
+              <strong>Cloud Backup Paused:</strong> Connect your Google account once so new Assessments, Reports, and Members stay saved in Cloud Firestore across restarts &amp; re-logins.
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={authBusy}
+              onClick={handleGoogleSignIn}
+              className="rounded-lg bg-[#6B1E24] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#4F1519] disabled:opacity-50"
+            >
+              {authBusy ? 'Connecting…' : 'Connect Cloud Sync'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDismissedSyncBanner(true)}
+              className="text-[12px] font-medium underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-1">
         {/* Deep Maroon Sidebar */}
         <aside
@@ -492,7 +809,7 @@ export default function App() {
               <div className="min-w-0">
                 <ApwLogo variant="dark" className="h-11 w-auto" />
                 <p className="mt-1 text-[11px] font-medium tracking-wide text-[#C9A227]">
-                  EKASA Assessment Platform
+                  {getRoleDisplayLabel(effectiveRole)} Portal
                 </p>
               </div>
             ) : (
@@ -504,12 +821,16 @@ export default function App() {
               className="shrink-0 rounded-lg p-1.5 text-[#FAF6EF]/80 hover:bg-white/10"
               aria-label="Toggle sidebar"
             >
-              {sidebarCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+              {sidebarCollapsed ? (
+                <ChevronRight className="h-4 w-4" />
+              ) : (
+                <ChevronLeft className="h-4 w-4" />
+              )}
             </button>
           </div>
 
           <nav className="flex-1 space-y-1 p-2.5">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+            {visibleNavItems.map(({ id, label, icon: Icon }) => {
               const active = activePage === id;
               return (
                 <button
@@ -535,13 +856,6 @@ export default function App() {
               );
             })}
           </nav>
-
-          {!sidebarCollapsed && (
-            <div className="border-t border-white/10 p-4 text-[11.5px] text-[#FAF6EF]/75">
-              <p className="font-medium text-[#C9A227]">Sabka apna path, sabki apni manzil</p>
-              <p className="mt-1">Mansarovar, Jaipur · +91 96943 00555</p>
-            </div>
-          )}
         </aside>
 
         {/* Main Column */}
@@ -551,7 +865,9 @@ export default function App() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setActivePage('members');
+                if (canAccessPage(effectiveRole, 'members')) {
+                  setActivePage('members');
+                }
               }}
               className="relative w-full max-w-sm"
             >
@@ -566,55 +882,125 @@ export default function App() {
             </form>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              {/* Role Preview Switcher */}
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as UserRole)}
-                className="rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-2.5 py-1.5 text-[12.5px] font-medium text-[#1A1A1A]"
-                title="Active Role Preview"
-              >
-                {ROLES.map((r) => (
-                  <option key={r} value={r}>
-                    Role: {r}
-                  </option>
-                ))}
-              </select>
+              {/* Authenticated Session Badge */}
+              <div className="flex items-center gap-2 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-3 py-1.5 text-[12.5px]">
+                <ShieldCheck className="h-4 w-4 text-[#6B1E24]" />
+                <div className="leading-tight">
+                  <span className="font-semibold text-[#1A1A1A]">{authUser.name}</span>
+                  <span className="mx-1.5 text-[#8A7F72]">·</span>
+                  <span className="font-semibold text-[#6B1E24]">
+                    {getRoleDisplayLabel(authUser.role)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Super Admin Only: Portal Layout Preview Selector */}
+              {authUser.role === 'Super Admin' && (
+                <select
+                  value={superAdminPreviewRole || 'Super Admin'}
+                  onChange={(e) => {
+                    const next = e.target.value as UserRole;
+                    setSuperAdminPreviewRole(next === 'Super Admin' ? null : next);
+                  }}
+                  className="rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-2.5 py-1.5 text-[12.5px] font-medium text-[#1A1A1A]"
+                  title="Preview Portal View (Super Admin Only)"
+                >
+                  {STAFF_ROLES.map((r) => (
+                    <option key={r} value={r}>
+                      View: {getRoleDisplayLabel(r)}
+                    </option>
+                  ))}
+                </select>
+              )}
 
               {/* Unified Daily Client & Prospect Notifications */}
-              <NotificationCenter
-                notifications={dailyNotifications}
-                dismissedMap={dismissedNotifs}
-                onMarkActivityDone={handleToggleActivityDone}
-                onSnoozeNotification={handleSnoozeNotification}
-                onDismissForToday={(notifId) =>
-                  setDismissedNotifs(dismissNotificationUntilTomorrow(notifId))
-                }
-                onOpenTarget={handleOpenNotificationTarget}
-                onOpenTrackingHub={() => setActivePage('tasks')}
-              />
+              {canViewNotifications && (
+                <NotificationCenter
+                  notifications={dailyNotifications}
+                  dismissedMap={dismissedNotifs}
+                  onMarkActivityDone={handleToggleActivityDone}
+                  onSnoozeNotification={handleSnoozeNotification}
+                  onDismissForToday={(notifId) =>
+                    setDismissedNotifs(dismissNotificationUntilTomorrow(notifId))
+                  }
+                  onOpenTarget={handleOpenNotificationTarget}
+                  onOpenTrackingHub={() => {
+                    if (canAccessPage(effectiveRole, 'tasks')) setActivePage('tasks');
+                  }}
+                />
+              )}
 
-              <button
-                type="button"
-                onClick={() => setIntakeOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[#4F1519]"
-              >
-                <Plus className="h-4 w-4" />
-                New Member
-              </button>
+              {hasCapability(effectiveRole, 'ai.chat') && (
+                <button
+                  type="button"
+                  onClick={() => setActivePage('ai')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-medium whitespace-nowrap transition ${
+                    activePage === 'ai'
+                      ? 'border-[#6B1E24] bg-[#F3E6E4] text-[#6B1E24]'
+                      : 'border-[#E7DFCF] bg-[#FAF6EF] text-[#1A1A1A] hover:border-[#6B1E24]'
+                  }`}
+                >
+                  <MessageSquare className="h-4 w-4 text-[#6B1E24]" />
+                  AI Chat &amp; Voice
+                </button>
+              )}
 
-              {/* Official Google Identity Sign-In Button or Connected Profile */}
+              {hasCapability(effectiveRole, 'counselling.schedule') && (
+                <button
+                  type="button"
+                  onClick={() => setMeetModalState({ open: true })}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E7D4F]/50 bg-[#2E7D4F]/10 px-3 py-2 text-[13px] font-medium text-[#2E7D4F] hover:bg-[#2E7D4F] hover:text-white whitespace-nowrap"
+                >
+                  <Video className="h-4 w-4" />
+                  Google Meet
+                </button>
+              )}
+
+              {hasCapability(effectiveRole, 'member.create') && (
+                <button
+                  type="button"
+                  onClick={() => setIntakeOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#6B1E24] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[#4F1519] whitespace-nowrap"
+                >
+                  <Plus className="h-4 w-4" />
+                  {effectiveRole === 'Franchisee' ? 'Register Client' : 'New Member'}
+                </button>
+              )}
+
+              {/* Google Workspace & Cloud Firestore Sync button */}
               {workspaceUser ? (
                 <div className="flex items-center gap-2 rounded-lg border border-[#E7DFCF] bg-[#FAF6EF] px-2.5 py-1.5 text-[12.5px]">
                   {workspaceUser.photoURL && (
                     <img
                       src={workspaceUser.photoURL}
                       alt={workspaceUser.displayName || 'User'}
+                      referrerPolicy="no-referrer"
                       className="h-6 w-6 rounded-full"
                     />
                   )}
-                  <span className="max-w-[140px] truncate font-medium text-[#1A1A1A]">
+                  <span className="max-w-[120px] truncate font-medium text-[#1A1A1A]">
                     {workspaceUser.displayName || workspaceUser.email}
                   </span>
+                  <button
+                    type="button"
+                    disabled={cloudSyncState === 'syncing'}
+                    onClick={() => void runTwoWayCloudSync(workspaceUser, true)}
+                    className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold ${
+                      cloudSyncState === 'error'
+                        ? 'bg-[#FEF2F2] text-[#B42318]'
+                        : 'bg-[#2E7D4F]/10 text-[#2E7D4F]'
+                    }`}
+                    title="Sync EKASA workspace with Cloud Firestore"
+                  >
+                    <RefreshCw
+                      className={`h-3 w-3 ${cloudSyncState === 'syncing' ? 'animate-spin' : ''}`}
+                    />
+                    {cloudSyncState === 'syncing'
+                      ? 'Syncing…'
+                      : cloudSyncState === 'error'
+                        ? 'Retry Sync'
+                        : 'Synced'}
+                  </button>
                   <button
                     type="button"
                     onClick={() => signOutWorkspace()}
@@ -630,6 +1016,7 @@ export default function App() {
                   disabled={authBusy}
                   onClick={handleGoogleSignIn}
                   className="gsi-material-button"
+                  title="Connect Google account for Cloud Firestore Sync & Workspace tools"
                 >
                   <div className="gsi-material-button-content-wrapper">
                     <div className="gsi-material-button-icon">
@@ -653,11 +1040,21 @@ export default function App() {
                       </svg>
                     </div>
                     <span className="gsi-material-button-contents">
-                      {authBusy ? 'Connecting…' : 'Sign in with Google'}
+                      {authBusy ? 'Connecting…' : 'Connect Google Sync'}
                     </span>
                   </div>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DFCF] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#4F1519] hover:border-[#B42318] hover:text-[#B42318]"
+                title="Sign out of EKASA Portal"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sign Out
+              </button>
             </div>
           </header>
 
@@ -669,247 +1066,421 @@ export default function App() {
 
           {/* Main Workspace Body */}
           <main className="flex-1 p-6">
-            {loadError || !db ? (
-              <div className="rounded-xl border border-[#B42318]/40 bg-[#FEF2F2] p-6 text-[14px] text-[#B42318]">
-                {loadError || 'Database unavailable'}
-              </div>
-            ) : (
-              <>
-                {activePage === 'home' && (
-                  <HomeDashboard
-                    members={db.members}
-                    reports={db.reports}
-                    activities={db.activities}
-                    payments={db.payments}
-                    prospects={db.prospects}
-                    notifications={dailyNotifications}
-                    settings={db.settings}
-                    mapsApiKey={mapsApiKey}
-                    onSelectMember={(m) => setSelectedMember(m)}
-                    onToggleActivityDone={handleToggleActivityDone}
-                    onOpenNotificationTarget={handleOpenNotificationTarget}
-                    onNavigate={(p) => setActivePage(p)}
-                  />
-                )}
+            <ErrorBoundary>
+              {loadError || !db ? (
+                <div className="rounded-xl border border-[#B42318]/40 bg-[#FEF2F2] p-6 text-[14px] text-[#B42318]">
+                  {loadError || 'Database unavailable'}
+                </div>
+              ) : (
+                <>
+                  {activePage === 'home' && canAccessPage(effectiveRole, 'home') && (
+                    <HomeDashboard
+                      members={db.members}
+                      assessments={db.assessments}
+                      reports={db.reports}
+                      activities={db.activities}
+                      payments={db.payments}
+                      prospects={db.prospects}
+                      counsellingSessions={db.counsellingSessions}
+                      notifications={dailyNotifications}
+                      settings={db.settings}
+                      role={effectiveRole}
+                      franchiseCentre={authUser.franchiseCentre}
+                      mapsApiKey={mapsApiKey}
+                      onSelectMember={(m) => setSelectedMember(m)}
+                      onToggleActivityDone={handleToggleActivityDone}
+                      onOpenNotificationTarget={handleOpenNotificationTarget}
+                      onNavigate={(p) => {
+                        if (canAccessPage(effectiveRole, p)) setActivePage(p);
+                      }}
+                      onOpenNewMember={() => setIntakeOpen(true)}
+                      onOpenAssessmentForMember={(mId) => {
+                        if (canAccessPage(effectiveRole, 'assessments')) {
+                          setWorkbenchMemberId(mId);
+                          setActivePage('assessments');
+                        }
+                      }}
+                      onOpenMeetModal={(opts) =>
+                        setMeetModalState({
+                          open: true,
+                          member: opts.member,
+                          session: opts.session,
+                        })
+                      }
+                      onRefresh={refreshDatabase}
+                    />
+                  )}
 
-                {activePage === 'members' && (
-                  <MembersPage
-                    members={db.members}
-                    exceptions={db.exceptions}
-                    settings={db.settings}
-                    role={role}
-                    initialSearch={globalSearch}
-                    onSelectMember={(m) => setSelectedMember(m)}
-                    onOpenNewMember={() => setIntakeOpen(true)}
-                  />
-                )}
+                  {activePage === 'members' && canAccessPage(effectiveRole, 'members') && (
+                    <MembersPage
+                      members={db.members}
+                      exceptions={db.exceptions}
+                      settings={db.settings}
+                      role={effectiveRole}
+                      initialSearch={globalSearch}
+                      onSelectMember={(m) => setSelectedMember(m)}
+                      onOpenNewMember={() => setIntakeOpen(true)}
+                    />
+                  )}
 
-                {activePage === 'assessments' && (
-                  <AssessmentsPage
-                    members={db.members}
-                    assessments={db.assessments}
-                    settings={db.settings}
-                    selectedMemberId={workbenchMemberId}
-                    role={role}
-                    onAssessmentSaved={(assessment: Assessment, updatedMember: Member) => {
-                      setDb((prev) => {
-                        if (!prev) return prev;
-                        const exists = prev.assessments.some((a) => a.id === assessment.id);
-                        return {
-                          ...prev,
-                          assessments: exists
-                            ? prev.assessments.map((a) => (a.id === assessment.id ? assessment : a))
-                            : [assessment, ...prev.assessments],
-                          members: prev.members.map((m) =>
-                            m.id === updatedMember.id ? updatedMember : m
-                          ),
-                        };
-                      });
-                    }}
-                    onOpenReportForMember={(mId) => {
-                      setReportMemberId(mId);
-                      setActivePage('reports');
-                    }}
-                  />
-                )}
+                  {activePage === 'assessments' && canAccessPage(effectiveRole, 'assessments') && (
+                    <AssessmentsPage
+                      members={db.members}
+                      assessments={db.assessments}
+                      settings={db.settings}
+                      selectedMemberId={workbenchMemberId}
+                      role={effectiveRole}
+                      franchiseCentre={authUser.franchiseCentre}
+                      onOpenNewClient={() => setIntakeOpen(true)}
+                      onAssessmentSaved={(
+                        assessment: Assessment,
+                        updatedMember: Member,
+                        updatedReport?: ReportRecord
+                      ) => {
+                        setWorkbenchMemberId(updatedMember.id);
+                        setReportMemberId(updatedMember.id);
+                        setSelectedMember((cur) =>
+                          cur && cur.id === updatedMember.id ? updatedMember : cur
+                        );
+                        setDb((prev) => {
+                          if (!prev) return prev;
+                          const exists = prev.assessments.some((a) => a.id === assessment.id);
+                          const memberExists = prev.members.some((m) => m.id === updatedMember.id);
+                          const reportExists = updatedReport
+                            ? prev.reports.some((r) => r.id === updatedReport.id)
+                            : false;
+                          return {
+                            ...prev,
+                            assessments: exists
+                              ? prev.assessments.map((a) => (a.id === assessment.id ? assessment : a))
+                              : [assessment, ...prev.assessments],
+                            members: memberExists
+                              ? prev.members.map((m) =>
+                                  m.id === updatedMember.id ? updatedMember : m
+                                )
+                              : [updatedMember, ...prev.members],
+                            reports: updatedReport
+                              ? reportExists
+                                ? prev.reports.map((r) =>
+                                    r.id === updatedReport.id ? updatedReport : r
+                                  )
+                                : [updatedReport, ...prev.reports]
+                              : prev.reports,
+                          };
+                        });
+                        syncInCloud(async (u) => {
+                          await Promise.all([
+                            saveAssessmentToFirestore(u, assessment),
+                            saveMemberToFirestore(u, updatedMember),
+                            updatedReport ? saveReportToFirestore(u, updatedReport) : Promise.resolve(),
+                          ]);
+                        });
+                      }}
+                      onOpenReportForMember={(mId) => {
+                        if (canAccessPage(effectiveRole, 'reports')) {
+                          setReportMemberId(mId);
+                          setActivePage('reports');
+                        }
+                      }}
+                    />
+                  )}
 
-                {activePage === 'reports' && (
-                  <ReportsStudioPage
-                    members={db.members}
-                    assessments={db.assessments}
-                    reports={db.reports}
-                    settings={db.settings}
-                    selectedMemberId={reportMemberId}
-                    role={role}
-                    onReportSaved={(report: ReportRecord, updatedMember?: Member) => {
-                      setDb((prev) => {
-                        if (!prev) return prev;
-                        const exists = prev.reports.some((r) => r.id === report.id);
-                        return {
-                          ...prev,
-                          reports: exists
-                            ? prev.reports.map((r) => (r.id === report.id ? report : r))
-                            : [report, ...prev.reports],
-                          members: updatedMember
-                            ? prev.members.map((m) =>
-                                m.id === updatedMember.id ? updatedMember : m
-                              )
-                            : prev.members,
-                        };
-                      });
-                    }}
-                    onSendEmailConfirm={openSendEmailConfirm}
-                  />
-                )}
+                  {activePage === 'reports' && canAccessPage(effectiveRole, 'reports') && (
+                    <ReportsStudioPage
+                      members={db.members}
+                      assessments={db.assessments}
+                      reports={db.reports}
+                      settings={db.settings}
+                      selectedMemberId={reportMemberId}
+                      role={effectiveRole}
+                      onReportSaved={(report: ReportRecord, updatedMember?: Member) => {
+                        setDb((prev) => {
+                          if (!prev) return prev;
+                          const exists = prev.reports.some((r) => r.id === report.id);
+                          return {
+                            ...prev,
+                            reports: exists
+                              ? prev.reports.map((r) => (r.id === report.id ? report : r))
+                              : [report, ...prev.reports],
+                            members: updatedMember
+                              ? prev.members.map((m) =>
+                                  m.id === updatedMember.id ? updatedMember : m
+                                )
+                              : prev.members,
+                          };
+                        });
+                        syncInCloud(async (u) => {
+                          await Promise.all([
+                            saveReportToFirestore(u, report),
+                            updatedMember ? saveMemberToFirestore(u, updatedMember) : Promise.resolve(),
+                          ]);
+                        });
+                      }}
+                      onMemberUpdated={(
+                        updatedMember: Member,
+                        updatedAssessment?: Assessment,
+                        updatedReport?: ReportRecord
+                      ) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                members: prev.members.map((m) =>
+                                  m.id === updatedMember.id ? updatedMember : m
+                                ),
+                                assessments: updatedAssessment
+                                  ? prev.assessments.some((a) => a.id === updatedAssessment.id)
+                                    ? prev.assessments.map((a) =>
+                                        a.id === updatedAssessment.id ? updatedAssessment : a
+                                      )
+                                    : [updatedAssessment, ...prev.assessments]
+                                  : prev.assessments,
+                                reports: updatedReport
+                                  ? prev.reports.some((r) => r.id === updatedReport.id)
+                                    ? prev.reports.map((r) =>
+                                        r.id === updatedReport.id ? updatedReport : r
+                                      )
+                                    : [updatedReport, ...prev.reports]
+                                  : prev.reports,
+                              }
+                            : prev
+                        );
+                        syncInCloud(async (u) => {
+                          await Promise.all([
+                            saveMemberToFirestore(u, updatedMember),
+                            updatedAssessment
+                              ? saveAssessmentToFirestore(u, updatedAssessment)
+                              : Promise.resolve(),
+                            updatedReport ? saveReportToFirestore(u, updatedReport) : Promise.resolve(),
+                          ]);
+                        });
+                      }}
+                      onSendEmailConfirm={openSendEmailConfirm}
+                    />
+                  )}
 
-                {activePage === 'tasks' && (
-                  <ClientTrackingPage
-                    members={db.members}
-                    activities={db.activities}
-                    prospects={db.prospects}
-                    assessments={db.assessments}
-                    reports={db.reports}
-                    payments={db.payments}
-                    settings={db.settings}
-                    notifications={dailyNotifications}
-                    role={role}
-                    onSelectMember={(m) => setSelectedMember(m)}
-                    onToggleActivityDone={handleToggleActivityDone}
-                    onActivityCreated={(activity) => {
-                      setDb((prev) =>
-                        prev ? { ...prev, activities: [activity, ...prev.activities] } : prev
-                      );
-                      showToast(`Scheduled ${activity.type} for ${activity.memberName}`);
-                    }}
-                    onActivityUpdated={(activity) => {
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              activities: prev.activities.map((a) =>
-                                a.id === activity.id ? activity : a
-                              ),
-                            }
-                          : prev
-                      );
-                      showToast(`Updated follow-up for ${activity.memberName}`);
-                    }}
-                    onMemberUpdated={(updatedMember) => {
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              members: prev.members.map((m) =>
-                                m.id === updatedMember.id ? updatedMember : m
-                              ),
-                            }
-                          : prev
-                      );
-                      showToast(`Updated milestone progress for ${updatedMember.name}`);
-                    }}
-                    onProspectUpdated={(prospect) => {
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              prospects: prev.prospects.map((p) =>
-                                p.id === prospect.id ? prospect : p
-                              ),
-                            }
-                          : prev
-                      );
-                    }}
-                    onProspectConverted={(member: Member, pros: ProspectRecord) => {
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              members: [member, ...prev.members],
-                              prospects: prev.prospects.map((x) => (x.id === pros.id ? pros : x)),
-                            }
-                          : prev
-                      );
-                      showToast(`Converted ${pros.name} to Member ${member.memberNo}`);
-                    }}
-                    onScheduleCalendar={openCalendarConfirm}
-                    onOpenAssessment={(mId) => {
-                      setWorkbenchMemberId(mId);
-                      setActivePage('assessments');
-                    }}
-                    onOpenReport={(mId) => {
-                      setReportMemberId(mId);
-                      setActivePage('reports');
-                    }}
-                  />
-                )}
+                  {activePage === 'tasks' && canAccessPage(effectiveRole, 'tasks') && (
+                    <ClientTrackingPage
+                      members={db.members}
+                      activities={db.activities}
+                      prospects={db.prospects}
+                      assessments={db.assessments}
+                      reports={db.reports}
+                      payments={db.payments}
+                      counsellingSessions={db.counsellingSessions}
+                      slotRequests={db.slotRequests}
+                      settings={db.settings}
+                      notifications={dailyNotifications}
+                      role={effectiveRole}
+                      onSelectMember={(m) => setSelectedMember(m)}
+                      onSlotRequestUpdated={(req, updatedActivities) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                slotRequests: (prev.slotRequests || []).some((sr) => sr.id === req.id)
+                                  ? (prev.slotRequests || []).map((sr) =>
+                                      sr.id === req.id ? req : sr
+                                    )
+                                  : [req, ...(prev.slotRequests || [])],
+                                activities: updatedActivities || prev.activities,
+                              }
+                            : prev
+                        );
+                        syncInCloud((u) => saveSlotRequestToFirestore(u, req));
+                        showToast(
+                          `${req.serviceType} request for ${req.memberName} marked ${req.status}.`
+                        );
+                      }}
+                      onOpenGoogleMeetModal={(opts) =>
+                        setMeetModalState({
+                          open: true,
+                          member: opts.member,
+                          session: opts.session,
+                        })
+                      }
+                      onToggleActivityDone={handleToggleActivityDone}
+                      onActivityCreated={(activity) => {
+                        setDb((prev) =>
+                          prev ? { ...prev, activities: [activity, ...prev.activities] } : prev
+                        );
+                        syncInCloud((u) => saveActivityToFirestore(u, activity));
+                        showToast(`Scheduled ${activity.type} for ${activity.memberName}`);
+                      }}
+                      onActivityUpdated={(activity) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                activities: prev.activities.map((a) =>
+                                  a.id === activity.id ? activity : a
+                                ),
+                              }
+                            : prev
+                        );
+                        syncInCloud((u) => saveActivityToFirestore(u, activity));
+                        showToast(`Updated follow-up for ${activity.memberName}`);
+                      }}
+                      onMemberUpdated={(updatedMember, updatedActivities) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                members: prev.members.map((m) =>
+                                  m.id === updatedMember.id ? updatedMember : m
+                                ),
+                                activities: updatedActivities || prev.activities,
+                              }
+                            : prev
+                        );
+                        syncInCloud((u) => saveMemberToFirestore(u, updatedMember));
+                        showToast(
+                          updatedMember.isClosed
+                            ? `Marked ${updatedMember.name} as Closed (no pending actions).`
+                            : `Updated status for ${updatedMember.name}`
+                        );
+                      }}
+                      onProspectUpdated={(prospect) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                prospects: prev.prospects.map((p) =>
+                                  p.id === prospect.id ? prospect : p
+                                ),
+                              }
+                            : prev
+                        );
+                        syncInCloud((u) => saveProspectToFirestore(u, prospect));
+                      }}
+                      onProspectConverted={(member: Member, pros: ProspectRecord) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                members: [member, ...prev.members],
+                                prospects: prev.prospects.map((x) => (x.id === pros.id ? pros : x)),
+                              }
+                            : prev
+                        );
+                        syncInCloud(async (u) => {
+                          await Promise.all([
+                            saveMemberToFirestore(u, member),
+                            saveProspectToFirestore(u, pros),
+                          ]);
+                        });
+                        showToast(`Converted ${pros.name} to Member ${member.memberNo}`);
+                      }}
+                      onScheduleCalendar={openCalendarConfirm}
+                      onOpenAssessment={(mId) => {
+                        if (canAccessPage(effectiveRole, 'assessments')) {
+                          setWorkbenchMemberId(mId);
+                          setActivePage('assessments');
+                        }
+                      }}
+                      onOpenReport={(mId) => {
+                        if (canAccessPage(effectiveRole, 'reports')) {
+                          setReportMemberId(mId);
+                          setActivePage('reports');
+                        }
+                      }}
+                    />
+                  )}
 
-                {activePage === 'prospects' && (
-                  <ProspectsPage
-                    prospects={db.prospects}
-                    members={db.members}
-                    mapsApiKey={mapsApiKey}
-                    role={role}
-                    onProspectAdded={(p: ProspectRecord) =>
-                      setDb((prev) => (prev ? { ...prev, prospects: [p, ...prev.prospects] } : prev))
-                    }
-                    onProspectConverted={(member: Member, pros: ProspectRecord) => {
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              members: [member, ...prev.members],
-                              prospects: prev.prospects.map((x) => (x.id === pros.id ? pros : x)),
-                            }
-                          : prev
-                      );
-                      showToast(`Converted ${pros.name} to Member ${member.memberNo}`);
-                    }}
-                  />
-                )}
+                  {activePage === 'ai' && canAccessPage(effectiveRole, 'ai') && (
+                    <AiCounsellorHub
+                      members={db.members}
+                      assessments={db.assessments}
+                      workspaceUser={workspaceUser}
+                      onSignInGoogle={handleGoogleSignIn}
+                      onToast={showToast}
+                    />
+                  )}
 
-                {activePage === 'payments' && (
-                  <PaymentsPage
-                    payments={db.payments}
-                    role={role}
-                    onPaymentUpdated={(payment: PaymentRecord) =>
-                      setDb((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              payments: prev.payments.map((p) => (p.id === payment.id ? payment : p)),
-                            }
-                          : prev
-                      )
-                    }
-                    onPaymentCreated={(payment: PaymentRecord) =>
-                      setDb((prev) =>
-                        prev ? { ...prev, payments: [payment, ...prev.payments] } : prev
-                      )
-                    }
-                  />
-                )}
+                  {activePage === 'prospects' && canAccessPage(effectiveRole, 'prospects') && (
+                    <ProspectsPage
+                      prospects={db.prospects}
+                      members={db.members}
+                      mapsApiKey={mapsApiKey}
+                      role={effectiveRole}
+                      onProspectAdded={(p: ProspectRecord) => {
+                        setDb((prev) =>
+                          prev ? { ...prev, prospects: [p, ...prev.prospects] } : prev
+                        );
+                        syncInCloud((u) => saveProspectToFirestore(u, p));
+                      }}
+                      onProspectConverted={(member: Member, pros: ProspectRecord) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                members: [member, ...prev.members],
+                                prospects: prev.prospects.map((x) => (x.id === pros.id ? pros : x)),
+                              }
+                            : prev
+                        );
+                        syncInCloud(async (u) => {
+                          await Promise.all([
+                            saveMemberToFirestore(u, member),
+                            saveProspectToFirestore(u, pros),
+                          ]);
+                        });
+                        showToast(`Converted ${pros.name} to Member ${member.memberNo}`);
+                      }}
+                    />
+                  )}
 
-                {activePage === 'weekly' && (
-                  <WeeklyOverviewPage
-                    rows={db.weeklyOverview}
-                    onSaved={(rows: WeeklyOverviewRow[]) =>
-                      setDb((prev) => (prev ? { ...prev, weeklyOverview: rows } : prev))
-                    }
-                  />
-                )}
+                  {activePage === 'payments' && canAccessPage(effectiveRole, 'payments') && (
+                    <PaymentsPage
+                      payments={db.payments}
+                      role={effectiveRole}
+                      onPaymentUpdated={(payment: PaymentRecord) => {
+                        setDb((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                payments: prev.payments.map((p) =>
+                                  p.id === payment.id ? payment : p
+                                ),
+                              }
+                            : prev
+                        );
+                        syncInCloud((u) => savePaymentToFirestore(u, payment));
+                      }}
+                      onPaymentCreated={(payment: PaymentRecord) => {
+                        setDb((prev) =>
+                          prev ? { ...prev, payments: [payment, ...prev.payments] } : prev
+                        );
+                        syncInCloud((u) => savePaymentToFirestore(u, payment));
+                      }}
+                    />
+                  )}
 
-                {activePage === 'settings' && (
-                  <SettingsPage
-                    settings={db.settings}
-                    auditLog={db.auditLog}
-                    onSettingsUpdated={(s: SettingsConfig) =>
-                      setDb((prev) => (prev ? { ...prev, settings: s } : prev))
-                    }
-                    onTriggerDriveBackup={openDriveBackupConfirm}
-                  />
-                )}
-              </>
-            )}
+                  {activePage === 'weekly' && canAccessPage(effectiveRole, 'weekly') && (
+                    <WeeklyOverviewPage
+                      rows={db.weeklyOverview}
+                      role={effectiveRole}
+                      onSaved={(rows: WeeklyOverviewRow[]) =>
+                        setDb((prev) => (prev ? { ...prev, weeklyOverview: rows } : prev))
+                      }
+                    />
+                  )}
+
+                  {activePage === 'settings' && canAccessPage(effectiveRole, 'settings') && (
+                    <SettingsPage
+                      settings={db.settings}
+                      auditLog={db.auditLog}
+                      currentUser={authUser}
+                      onSettingsUpdated={(s: SettingsConfig) => {
+                        setDb((prev) => (prev ? { ...prev, settings: s } : prev));
+                        syncInCloud((u) => saveSettingsToFirestore(u, s));
+                      }}
+                      onTriggerDriveBackup={openDriveBackupConfirm}
+                    />
+                  )}
+                </>
+              )}
+            </ErrorBoundary>
           </main>
 
           {/* Brand Footer */}
@@ -934,11 +1505,14 @@ export default function App() {
             nextAutoId={db.exceptions.nextAutoId}
             settings={db.settings}
             mapsApiKey={mapsApiKey}
-            actorName={workspaceUser?.displayName || role}
-            actorRole={role}
+            actorName={authUser.name}
+            actorRole={effectiveRole}
             onCreated={(member) => {
               setDb((prev) => (prev ? { ...prev, members: [member, ...prev.members] } : prev));
               setSelectedMember(member);
+              setWorkbenchMemberId(member.id);
+              setReportMemberId(member.id);
+              syncInCloud((u) => saveMemberToFirestore(u, member));
               showToast(`Created Member ${member.name} (${member.memberNo})`);
             }}
           />
@@ -949,28 +1523,46 @@ export default function App() {
             report={db.reports.find((r) => r.memberId === selectedMember?.id)}
             activities={db.activities}
             payments={db.payments}
-            role={role}
+            counsellingSessions={db.counsellingSessions}
+            role={effectiveRole}
             onClose={() => setSelectedMember(null)}
             onOpenAssessment={(mId) => {
+              if (!canAccessPage(effectiveRole, 'assessments')) return;
               setSelectedMember(null);
               setWorkbenchMemberId(mId);
               setActivePage('assessments');
             }}
             onOpenReport={(mId) => {
+              if (!canAccessPage(effectiveRole, 'reports')) return;
               setSelectedMember(null);
               setReportMemberId(mId);
               setActivePage('reports');
             }}
             onSendEmailConfirm={openSendEmailConfirm}
             onCreateCalendarConfirm={openCalendarConfirm}
+            onOpenGoogleMeetModal={(opts) =>
+              setMeetModalState({
+                open: true,
+                member: opts.member,
+                session: opts.session,
+              })
+            }
             onToggleActivityDone={handleToggleActivityDone}
-            onMemberUpdated={(updated) => {
+            onMemberUpdated={(updated, updatedActivities) => {
               setSelectedMember(updated);
               setDb((prev) =>
                 prev
-                  ? { ...prev, members: prev.members.map((m) => (m.id === updated.id ? updated : m)) }
+                  ? {
+                      ...prev,
+                      members: prev.members.map((m) => (m.id === updated.id ? updated : m)),
+                      activities: updatedActivities || prev.activities,
+                    }
                   : prev
               );
+              syncInCloud((u) => saveMemberToFirestore(u, updated));
+              if (updated.isClosed) {
+                showToast(`Closed ${updated.name} (${updated.memberNo}) — no action needed.`);
+              }
             }}
             onMemberErased={(erased) => {
               setSelectedMember(null);
@@ -979,7 +1571,58 @@ export default function App() {
                   ? { ...prev, members: prev.members.map((m) => (m.id === erased.id ? erased : m)) }
                   : prev
               );
+              syncInCloud((u) => saveMemberToFirestore(u, erased));
               showToast(`DPDP erasure completed for ${erased.memberNo}.`);
+            }}
+          />
+
+          <GoogleMeetCounsellingModal
+            open={meetModalState.open}
+            members={db.members}
+            assessments={db.assessments}
+            initialMember={meetModalState.member}
+            initialSession={meetModalState.session}
+            defaultCounsellorName={authUser.name}
+            defaultCounsellorEmail={authUser.email}
+            onClose={() => setMeetModalState({ open: false })}
+            onRequestWorkspaceConfirm={(action) => {
+              setConfirmError(null);
+              setConfirmAction(action);
+            }}
+            onSessionSaved={(session, updatedMember) => {
+              setDb((prev) => {
+                if (!prev) return prev;
+                const existingIdx = (prev.counsellingSessions || []).findIndex(
+                  (s) => s.id === session.id
+                );
+                const nextSessions =
+                  existingIdx >= 0
+                    ? (prev.counsellingSessions || []).map((s) =>
+                        s.id === session.id ? session : s
+                      )
+                    : [session, ...(prev.counsellingSessions || [])];
+                return {
+                  ...prev,
+                  counsellingSessions: nextSessions,
+                  members: updatedMember
+                    ? prev.members.map((m) => (m.id === updatedMember.id ? updatedMember : m))
+                    : prev.members,
+                };
+              });
+              if (updatedMember && selectedMember?.id === updatedMember.id) {
+                setSelectedMember(updatedMember);
+              }
+              syncInCloud(async (u) => {
+                await Promise.all([
+                  saveCounsellingSessionToFirestore(u, session),
+                  updatedMember ? saveMemberToFirestore(u, updatedMember) : Promise.resolve(),
+                ]);
+              });
+              showToast(
+                session.status === 'Completed'
+                  ? `Completed online counselling Session #${session.sessionNumber} for ${session.memberName}.`
+                  : `Saved Google Meet counselling session for ${session.memberName}.`
+              );
             }}
           />
         </>

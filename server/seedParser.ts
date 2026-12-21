@@ -239,6 +239,11 @@ export function buildSeedDatabase(): EkasaDatabase {
   let highestSequenceNum = 0;
 
   // Row 0 = nav banner, Row 1 = group headers, Row 2 = column headers, Row 3+ = data
+  const mohitRow = trackerRows
+    .slice(3)
+    .find((r) => (r[3] || '').trim().toLowerCase() === 'mohit singh');
+  const mohitCutoffSno = mohitRow ? Number((mohitRow[0] || '').trim()) || 257 : 257;
+
   for (let i = 3; i < trackerRows.length; i++) {
     const r = trackerRows[i];
     const snoStr = (r[0] || '').trim();
@@ -287,8 +292,10 @@ export function buildSeedDatabase(): EkasaDatabase {
       refErrorCount += 1;
     }
 
+    const isPreMohitClosed = sno < mohitCutoffSno;
+
     const tat = computeTatMetrics(
-      { firstSessionDate, reportGivenDate, serviceTaken },
+      { firstSessionDate, reportGivenDate, serviceTaken, isClosed: isPreMohitClosed },
       DEFAULT_SETTINGS.tatTargetDays,
       DEFAULT_SETTINGS.tatPromiseDays,
       '2026-11-30'
@@ -363,12 +370,19 @@ export function buildSeedDatabase(): EkasaDatabase {
       createdAt: `${firstSessionDate || inquiryDate || '2025-01-01'}T09:00:00.000Z`,
       updatedAt: `${reportGivenDate || firstSessionDate || inquiryDate || '2026-11-20'}T12:00:00.000Z`,
       isUndatedLegacy: !firstSessionDate,
+      ...(isPreMohitClosed
+        ? {
+            isClosed: true,
+            closedAt: '2026-11-30T00:00:00.000Z',
+            closedReason: 'Closed prior to Mohit Singh (no enquiry, action, or update needed)',
+          }
+        : {}),
     };
 
     members.push(member);
 
-    // Derive activities for recent & follow-up tracking
-    if (reportGivenDate && firstSessionDate && firstSessionDate >= '2026-07-01') {
+    // Derive activities for recent & follow-up tracking (skip closed clients)
+    if (!isPreMohitClosed && reportGivenDate && firstSessionDate && firstSessionDate >= '2026-07-01') {
       const milestones: Array<{ days: number; type: ActivityItem['type']; doneFlag?: string }> = [
         { days: 7, type: 'Follow-up 7d', doneFlag: member.followUp7d },
         { days: 15, type: 'Follow-up 15d', doneFlag: member.followUp15d },
@@ -399,7 +413,7 @@ export function buildSeedDatabase(): EkasaDatabase {
       }
     }
 
-    if (firstSessionDate && firstSessionDate >= '2026-10-01' && member.counsellingCount === 0 && !serviceTaken.toLowerCase().includes('braintap')) {
+    if (!isPreMohitClosed && firstSessionDate && firstSessionDate >= '2026-10-01' && member.counsellingCount === 0 && !serviceTaken.toLowerCase().includes('braintap')) {
       activities.push({
         id: `act-${member.id}-c1`,
         memberId: member.id,

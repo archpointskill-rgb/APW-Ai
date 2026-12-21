@@ -1,34 +1,25 @@
-import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import {
-  getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
   onAuthStateChanged,
   type User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import { auth } from './firebase.ts';
 
 export const WORKSPACE_SCOPES = [
   'https://www.googleapis.com/auth/drive.file',
   'https://www.googleapis.com/auth/gmail.send',
   'https://www.googleapis.com/auth/gmail.readonly',
   'https://www.googleapis.com/auth/calendar.events',
+  'https://www.googleapis.com/auth/meetings.space.created',
 ];
 
-let appInstance: FirebaseApp | null = null;
 // Strictly in-memory OAuth access token (never persisted to localStorage/sessionStorage)
 let cachedAccessToken: string | null = null;
 
-function getFirebaseApp(): FirebaseApp {
-  if (!appInstance) {
-    appInstance = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
-  }
-  return appInstance;
-}
-
 export function getWorkspaceAuth() {
-  return getAuth(getFirebaseApp());
+  return auth;
 }
 
 export function getCachedWorkspaceToken(): string | null {
@@ -36,7 +27,6 @@ export function getCachedWorkspaceToken(): string | null {
 }
 
 export function subscribeWorkspaceAuth(callback: (user: User | null) => void): () => void {
-  const auth = getWorkspaceAuth();
   return onAuthStateChanged(auth, (user) => {
     if (!user) {
       cachedAccessToken = null;
@@ -45,8 +35,14 @@ export function subscribeWorkspaceAuth(callback: (user: User | null) => void): (
   });
 }
 
+export async function signInWithGoogleAccount(): Promise<User> {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  const result = await signInWithPopup(auth, provider);
+  return result.user;
+}
+
 export async function signInWithGoogleWorkspace(): Promise<{ user: User; accessToken: string }> {
-  const auth = getWorkspaceAuth();
   const provider = new GoogleAuthProvider();
   for (const scope of WORKSPACE_SCOPES) {
     provider.addScope(scope);
@@ -71,5 +67,5 @@ export async function ensureWorkspaceAccessToken(): Promise<string> {
 
 export async function signOutWorkspace(): Promise<void> {
   cachedAccessToken = null;
-  await signOut(getWorkspaceAuth());
+  await signOut(auth);
 }

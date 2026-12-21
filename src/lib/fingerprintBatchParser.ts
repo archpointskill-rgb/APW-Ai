@@ -218,37 +218,111 @@ export function pickBestAngle(
   return best;
 }
 
-export async function processBatchFingerprintFiles(
-  files: File[],
-  existingFingers: Record<FingerCode, FingerInput>,
-  preferredMode: 'best' | 'center' = 'best'
-): Promise<{
-  updatedFingers: Record<FingerCode, FingerInput>;
-  mappedCount: number;
-  fingerCount: number;
+/**
+ * Extracts all File objects from a drag-and-drop DataTransfer, including files nested inside dropped folders.
+ */
+export async function extractFilesFromDataTransfer(dt: DataTransfer): Promise<File[]> {
+  const items = dt.items ? Array.from(dt.items) : [];
+  const entries = items
+    .map((item) => (typeof item.webkitGetAsEntry === 'function' ? item.webkitGetAsEntry() : null))
+    .filter((e): e is FileSystemEntry => Boolean(e));
+
+  if (entries.length === 0) {
+    return Array.from(dt.files || []);
+  }
+
+  const collected: File[] = [];
+  const walkEntry = async (entry: FileSystemEntry): Promise<void> => {
+    if (entry.isFile) {
+      const fileEntry = entry as FileSystemFileEntry;
+      await new Promise<void>((resolve) => {
+        fileEntry.file(
+          (f) => {
+            collected.push(f);
+            resolve();
+          },
+          () => resolve()
+        );
+      });
+    } else if (entry.isDirectory) {
+      const dirEntry = entry as FileSystemDirectoryEntry;
+      const reader = dirEntry.createReader();
+      await new Promise<void>((resolve) => {
+        const readBatch = () => {
+          reader.readEntries(
+            async (batch) => {
+              if (!batch || batch.length === 0) {
+                resolve();
+                return;
+              }
+              for (const child of batch) {
+                await walkEntry(child);
+              }
+              readBatch();
+            },
+            () => resolve()
+          );
+        };
+        readBatch();
+      });
+    }
+  };
+
+  for (const entry of entries) {
+    await walkEntry(entry);
+  }
+  return collected.length > 0 ? collected : Array.from(dt.files || []);
+}
+
+export interface StagedBatchScan {
+  id: string;
+  filename: string;
+  assignedFinger: FingerCode;
+  assignedAngle: FingerAngle;
+  autoDetectedFinger: FingerCode | null;
+  autoDetectedAngle: FingerAngle;
+  imageDataUrl: string;
+  enhancedImageDataUrl: string;
+  quality: NonNullable<FingerInput['quality']>;
+  verified: boolean;
+}
+
+export async function stageBatchFingerprintFiles(files: File[]): Promise<{
+  staged: StagedBatchScan[];
   unmatchedFiles: string[];
 }> {
   const imageFiles = files.filter(
     (f) => f.type.startsWith('image/') || /\.(png|jpe?g|bmp|webp|gif|tif?f)$/i.test(f.name)
   );
 
-  // Sort alphabetically so fallback sequential order aligns L1..R5 C/L/R if filenames lack tags
-  const sorted = [...imageFiles].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-  const nextFingers: Record<FingerCode, FingerInput> = { ...existingFingers };
+  // Sort naturally so fallback sequential order aligns L1..R5 C/L/R if filenames lack tags
+  const sorted = [...imageFiles].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { numeric: true })
+  );
 
   const unmatchedFiles: string[] = [];
-  const parsedEntries: Array<{ file: File; finger: FingerCode; angle: FingerAngle }> = [];
+  const parsedEntries: Array<{
+    file: File;
+    finger: FingerCode;
+    angle: FingerAngle;
+    autoDetectedFinger: FingerCode | null;
+  }> = [];
 
   for (const file of sorted) {
     const parsed = parseScannerFilename(file.name);
     if (parsed) {
-      parsedEntries.push({ file, finger: parsed.finger, angle: parsed.angle });
+      parsedEntries.push({
+        file,
+        finger: parsed.finger,
+        angle: parsed.angle,
+        autoDetectedFinger: parsed.finger,
+      });
     } else {
       unmatchedFiles.push(file.name);
     }
   }
 
-  // If user uploaded exact 30 (or 10) unnamed files sequentially, map them cleanly L1..R5
+  // Fallback sequential assignment for unnamed scanner dumps (10 or 30 files)
   if (parsedEntries.length === 0 && sorted.length > 0) {
     const perFinger = sorted.length >= 20 ? 3 : 1;
     const angleSeq: FingerAngle[] = ['C', 'L', 'R'];
@@ -259,38 +333,104 @@ export async function processBatchFingerprintFiles(
         file,
         finger: FINGER_SEQUENCE[fIdx],
         angle: angleSeq[aIdx],
+        autoDetectedFinger: null,
       });
     });
     unmatchedFiles.length = 0;
+  } else if (unmatchedFiles.length > 0 && parsedEntries.length < 30) {
+    // Also stage leftover unmatched images into open slots so user can reassign in carousel
+    const usedSlots = new Set(parsedEntries.map((e) => `${e.finger}-${e.angle}`));
+    const openSlots: Array<{ finger: FingerCode; angle: FingerAngle }> = [];
+    for (const f of FINGER_SEQUENCE) {
+      for (const a of ['C', 'L', 'R'] as FingerAngle[]) {
+        if (!usedSlots.has(`${f}-${a}`)) openSlots.push({ finger: f, angle: a });
+      }
+    }
+    const stillSkipped: string[] = [];
+    for (const file of sorted) {
+      if (parseScannerFilename(file.name)) continue;
+      const slot = openSlots.shift();
+      if (slot) {
+        parsedEntries.push({
+          file,
+          finger: slot.finger,
+          angle: slot.angle,
+          autoDetectedFinger: null,
+        });
+      } else {
+        stillSkipped.push(file.name);
+      }
+    }
+    unmatchedFiles.length = 0;
+    unmatchedFiles.push(...stillSkipped);
   }
 
-  const touchedFingers = new Set<FingerCode>();
-
-  for (const entry of parsedEntries) {
+  const staged: StagedBatchScan[] = [];
+  for (let i = 0; i < parsedEntries.length; i++) {
+    const entry = parsedEntries[i];
     try {
       const processed = await readAndNormalizeScanFile(entry.file);
-      const current = nextFingers[entry.finger];
-      const nextAngles: Partial<Record<FingerAngle, FingerAngleScan>> = {
-        ...(current.angles || {}),
-        [entry.angle]: {
-          angle: entry.angle,
-          filename: entry.file.name,
-          imageDataUrl: processed.imageDataUrl,
-          enhancedImageDataUrl: processed.enhancedImageDataUrl,
-          quality: processed.quality,
-        },
-      };
-      nextFingers[entry.finger] = {
-        ...current,
-        angles: nextAngles,
-      };
-      touchedFingers.add(entry.finger);
+      staged.push({
+        id: `staged-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+        filename: entry.file.name,
+        assignedFinger: entry.finger,
+        assignedAngle: entry.angle,
+        autoDetectedFinger: entry.autoDetectedFinger,
+        autoDetectedAngle: entry.angle,
+        imageDataUrl: processed.imageDataUrl,
+        enhancedImageDataUrl: processed.enhancedImageDataUrl,
+        quality: processed.quality,
+        verified: Boolean(entry.autoDetectedFinger),
+      });
     } catch {
       unmatchedFiles.push(entry.file.name);
     }
   }
 
-  // Finalize bestAngle and active display image for every touched finger
+  return { staged, unmatchedFiles };
+}
+
+export function finalizeStagedScansIntoFingers(
+  staged: StagedBatchScan[],
+  existingFingers: Record<FingerCode, FingerInput>,
+  preferredMode: 'best' | 'center' = 'best'
+): {
+  updatedFingers: Record<FingerCode, FingerInput>;
+  mappedCount: number;
+  fingerCount: number;
+} {
+  const nextFingers: Record<FingerCode, FingerInput> = { ...existingFingers };
+  const touchedFingers = new Set<FingerCode>();
+
+  // Reset angle maps on fingers touched in this finalized batch so reassignments replace cleanly
+  staged.forEach((item) => {
+    if (!touchedFingers.has(item.assignedFinger)) {
+      nextFingers[item.assignedFinger] = {
+        ...nextFingers[item.assignedFinger],
+        angles: {},
+      };
+      touchedFingers.add(item.assignedFinger);
+    }
+  });
+
+  for (const item of staged) {
+    const cur = nextFingers[item.assignedFinger];
+    const nextAngles: Partial<Record<FingerAngle, FingerAngleScan>> = {
+      ...(cur.angles || {}),
+      [item.assignedAngle]: {
+        angle: item.assignedAngle,
+        filename: item.filename,
+        imageDataUrl: item.imageDataUrl,
+        enhancedImageDataUrl: item.enhancedImageDataUrl,
+        quality: item.quality,
+      },
+    };
+    nextFingers[item.assignedFinger] = {
+      ...cur,
+      angles: nextAngles,
+    };
+  }
+
   touchedFingers.forEach((code) => {
     const cur = nextFingers[code];
     const bestAng = pickBestAngle(cur.angles);
@@ -306,14 +446,34 @@ export async function processBatchFingerprintFiles(
         imageDataUrl: chosenScan.imageDataUrl,
         enhancedImageDataUrl: chosenScan.enhancedImageDataUrl,
         quality: chosenScan.quality,
+        delta2XY: null,
       };
     }
   });
 
   return {
     updatedFingers: nextFingers,
-    mappedCount: parsedEntries.length,
+    mappedCount: staged.length,
     fingerCount: touchedFingers.size,
+  };
+}
+
+export async function processBatchFingerprintFiles(
+  files: File[],
+  existingFingers: Record<FingerCode, FingerInput>,
+  preferredMode: 'best' | 'center' = 'best'
+): Promise<{
+  updatedFingers: Record<FingerCode, FingerInput>;
+  mappedCount: number;
+  fingerCount: number;
+  unmatchedFiles: string[];
+}> {
+  const { staged, unmatchedFiles } = await stageBatchFingerprintFiles(files);
+  const finalized = finalizeStagedScansIntoFingers(staged, existingFingers, preferredMode);
+  return {
+    updatedFingers: finalized.updatedFingers,
+    mappedCount: finalized.mappedCount,
+    fingerCount: finalized.fingerCount,
     unmatchedFiles,
   };
 }

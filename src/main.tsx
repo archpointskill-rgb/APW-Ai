@@ -1,6 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { installAuthenticatedFetchInterceptor } from './lib/apiClient.ts';
+
+installAuthenticatedFetchInterceptor();
 
 // Register Google Maps quota / auth failure listeners BEFORE React mounts (Case A: GHP Demo Key)
 if (typeof window !== 'undefined') {

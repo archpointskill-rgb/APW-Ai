@@ -54,6 +54,7 @@ export interface ClientJourneyRow {
   nextMilestoneLabel: string;
   tatLabel: string;
   tatBucket: string;
+  isClosed: boolean;
 }
 
 const ACK_STORAGE_KEY = 'ekasa_daily_notif_ack_v1';
@@ -115,7 +116,15 @@ export function buildDailyNotifications(params: {
   const todayIso = params.todayIso || toIsoDate(new Date());
   const upcomingCutoff = addDaysISO(todayIso, 3);
   const memberById = new Map<string, Member>();
-  params.members.forEach((m) => memberById.set(m.id, m));
+  const closedMemberIds = new Set<string>();
+  const closedMemberNos = new Set<string>();
+  params.members.forEach((m) => {
+    memberById.set(m.id, m);
+    if (m.isClosed) {
+      closedMemberIds.add(m.id);
+      if (m.memberNo) closedMemberNos.add(m.memberNo.trim().toUpperCase());
+    }
+  });
 
   const items: TrackingNotificationItem[] = [];
   const activeCounsellingMembers = new Set<string>();
@@ -127,7 +136,15 @@ export function buildDailyNotifications(params: {
     if (dueDate > upcomingCutoff) continue;
 
     const m = act.memberId ? memberById.get(act.memberId) : undefined;
-    if (m?.dpdpDeleted) continue;
+    const normalizedActNo = (act.memberNo || '').trim().toUpperCase();
+    if (
+      m?.dpdpDeleted ||
+      m?.isClosed ||
+      (act.memberId && closedMemberIds.has(act.memberId)) ||
+      (normalizedActNo && closedMemberNos.has(normalizedActNo))
+    ) {
+      continue;
+    }
 
     const isCounsellingOrBt =
       act.type.startsWith('Counselling') || act.type.startsWith('BrainTap');
@@ -169,6 +186,7 @@ export function buildDailyNotifications(params: {
   // 2. Prospects needing follow-up today, overdue, or unscheduled hot leads
   for (const p of params.prospects) {
     if (p.status === 'Converted' || p.status === 'Cold') continue;
+    if (p.convertedMemberNo && closedMemberNos.has(p.convertedMemberNo.trim().toUpperCase())) continue;
     const dueDate = p.nextFollowUp || todayIso;
     if (p.nextFollowUp && p.nextFollowUp > upcomingCutoff) continue;
 
@@ -194,9 +212,9 @@ export function buildDailyNotifications(params: {
     });
   }
 
-  // 3. Members needing Counselling 1 or Report TAT SLA follow-through
+  // 3. Members needing Counselling 1 or Report TAT SLA follow-through (exclude closed clients)
   const recentDatedMembers = params.members.filter(
-    (m) => !m.dpdpDeleted && (m.firstSessionDate || m.inquiryDate)
+    (m) => !m.dpdpDeleted && !m.isClosed && (m.firstSessionDate || m.inquiryDate)
   );
   for (const m of recentDatedMembers) {
     const tat = computeTatMetrics(m, params.settings.tatTargetDays, params.settings.tatPromiseDays, todayIso);
@@ -254,8 +272,10 @@ export function buildDailyNotifications(params: {
     }
   }
 
-  // 4. Pending APW / Amit Sir / member payment dues (show top pending settlements)
+  // 4. Pending APW / Amit Sir / member payment dues (exclude closed clients)
   for (const pay of params.payments) {
+    const payNo = (pay.memberNo || '').trim().toUpperCase();
+    if (payNo && closedMemberNos.has(payNo)) continue;
     if (pay.paymentStatus === 'Amit Sir to pay' && !pay.amitSirPaid) {
       items.push({
         id: `notif-pay-${pay.id}`,
@@ -330,7 +350,9 @@ export function buildClientJourneyRows(params: {
       if (followUpsDone > 0) completedStages += 1;
       if (hasTestimonial) completedStages += 1;
 
-      const nextMilestoneLabel = !asm
+      const nextMilestoneLabel = m.isClosed
+        ? 'Closed · No Action'
+        : !asm
         ? 'Capture Fingerprints'
         : !asm.locked
         ? 'Lock Assessment'
@@ -356,10 +378,11 @@ export function buildClientJourneyRows(params: {
         hasTestimonial,
         paymentSettled,
         completedStages,
-        nextDueActivity,
+        nextDueActivity: m.isClosed ? undefined : nextDueActivity,
         nextMilestoneLabel,
         tatLabel: tat.label,
         tatBucket: tat.bucket,
+        isClosed: Boolean(m.isClosed),
       };
     })
     .sort((a, b) => {
